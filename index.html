@@ -202,6 +202,20 @@
       .leaflet-popup-content {
         margin: 0;
       }
+      .leaflet-tooltip.znt-hover-tooltip {
+        background: #0f172a;
+        color: #ffffff;
+        border: 1px solid #334155;
+        border-radius: 10px;
+        padding: 6px 10px;
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.28);
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        font-size: 11px;
+        line-height: 1.35;
+      }
+      .leaflet-tooltip.znt-hover-tooltip::before {
+        border-top-color: #0f172a;
+      }
       .leaflet-control-zoom {
         border: none !important;
         box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12) !important;
@@ -216,6 +230,54 @@
       }
       .leaflet-control-zoom a:hover {
         background: #ecfdf5 !important;
+      }
+
+      .znt-color-swatch-bar {
+        width: 100%;
+        height: 38px;
+        border-radius: 6px;
+        border: 1px solid #000000;
+        transition: background-color 0.2s ease;
+      }
+      .znt-class-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        width: 100%;
+        padding: 9px 10px;
+        border-radius: 10px;
+        border: 1px solid transparent;
+        background: transparent;
+        text-align: left;
+        cursor: pointer;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+      }
+      .znt-class-row:hover {
+        background: #f1f5f9;
+      }
+      .znt-class-row.active {
+        background: #ecfdf5;
+        border-color: #047857;
+      }
+      .znt-class-box {
+        width: 18px;
+        height: 18px;
+        border-radius: 4px;
+        border: 1px solid rgba(15, 23, 42, 0.22);
+        flex-shrink: 0;
+      }
+      .znt-class-count {
+        min-width: 26px;
+        text-align: center;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        font-weight: 700;
+        color: #334155;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        padding: 2px 6px;
       }
     </style>
   </head>
@@ -680,25 +742,111 @@
           class="hidden absolute inset-0 sm:inset-y-0 sm:left-auto sm:right-0 z-[1250] w-full sm:w-[430px] h-full bg-white border-l border-slate-300 shadow-2xl flex flex-col"
         >
           <div
-            class="px-5 py-4 bg-slate-100 border-b border-slate-300 flex items-center justify-between shrink-0"
+            class="px-5 py-4 bg-white border-b border-slate-200 flex items-center justify-between shrink-0"
           >
             <div>
-              <h3 class="text-base font-extrabold text-black">
+              <h3 class="text-base font-extrabold text-slate-900">
                 Digitasi ZNT & GIS (SHP / GeoJSON)
               </h3>
-              <p class="text-xs text-slate-700">
+              <p class="text-xs text-slate-600">
                 Gambar batas, ukur luas, ekspor & impor
               </p>
             </div>
             <button
               type="button"
               id="closeZNTPanelBtn"
-              class="px-3 py-1.5 rounded-lg border border-black bg-white hover:bg-slate-200 text-black text-xs font-bold"
+              class="px-3 py-1.5 rounded-lg border border-slate-900 bg-white hover:bg-slate-100 text-slate-900 text-xs font-bold"
             >
               Tutup ✕
             </button>
           </div>
-          <div class="flex-1 overflow-y-auto custom-scroll p-5 space-y-4">
+          <div class="flex-1 overflow-y-auto custom-scroll p-4 space-y-4">
+            <section
+              class="rounded-2xl border border-slate-900 bg-white p-4 space-y-3.5 shadow-sm"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-xs font-extrabold text-slate-900">
+                  Form Rentang Nilai Tanah (Rp/m²)
+                </h4>
+                <span
+                  id="zntRangeSummaryBadge"
+                  class="px-2.5 py-1 rounded-md bg-emerald-600 text-white font-mono text-[11px] font-bold"
+                >
+                  53.300 - 322.806
+                </span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <label class="text-xs font-bold text-slate-800">
+                  Nilai Min (Rp/m²)
+                  <input
+                    id="zntRangeMin"
+                    type="number"
+                    min="0"
+                    step="100"
+                    value="53300"
+                    class="mt-1.5 w-full px-3 py-2 text-sm font-mono font-bold"
+                  />
+                </label>
+                <label class="text-xs font-bold text-slate-800">
+                  Nilai Max (Rp/m²)
+                  <input
+                    id="zntRangeMax"
+                    type="number"
+                    min="0"
+                    step="100"
+                    value="322806"
+                    class="mt-1.5 w-full px-3 py-2 text-sm font-mono font-bold"
+                  />
+                </label>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 items-end">
+                <label class="text-xs font-bold text-slate-800">
+                  Nilai tanah acuan (Rp/m²)
+                  <input
+                    id="zntAnchorValue"
+                    type="number"
+                    min="0"
+                    step="100"
+                    value="188053"
+                    class="mt-1.5 w-full px-3 py-2 text-sm font-mono font-bold"
+                  />
+                </label>
+                <div>
+                  <span class="block text-xs font-bold text-slate-800 mb-1.5">
+                    Warna zona
+                  </span>
+                  <div
+                    id="zntColorPreviewBar"
+                    class="znt-color-swatch-bar"
+                    style="background-color: #2e8b3c"
+                    title="Warna acuan berdasarkan nilai tanah"
+                  ></div>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-slate-200 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <h5 class="text-xs font-extrabold text-slate-900">
+                    Filter Harga Zona (Klik Warna)
+                  </h5>
+                  <button
+                    type="button"
+                    id="zntColorFilterAllBtn"
+                    class="text-xs font-bold text-slate-700 hover:text-slate-950 font-mono"
+                  >
+                    Semua (<span id="zntColorTotalCount">0</span>)
+                  </button>
+                </div>
+
+                <div
+                  id="zntColorFilterList"
+                  class="rounded-xl border border-slate-200 bg-white p-1.5 divide-y divide-slate-100"
+                ></div>
+              </div>
+            </section>
+
             <div class="grid grid-cols-2 gap-3">
               <label class="text-xs font-semibold text-black"
                 >Kode zona<input
@@ -767,8 +915,15 @@
               </div>
             </div>
             <div class="pt-3 border-t border-slate-200 space-y-3">
-              <div class="text-xs font-bold text-black">
-                Ekspor & Impor GeoJSON
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-xs font-bold text-black">
+                  Ekspor & Impor GeoJSON
+                </div>
+                <span
+                  id="zntDbSyncStatus"
+                  class="text-[10px] font-mono text-slate-500"
+                  >DB: siap</span
+                >
               </div>
               <div class="grid grid-cols-2 gap-2.5">
                 <button
@@ -1585,6 +1740,9 @@
           maximumFractionDigits: 0,
         }).format(Number(n) || 0);
       }
+      function formatIDNumber(n) {
+        return Math.round(Number(n) || 0).toLocaleString("id-ID");
+      }
       function formatShortPrice(a) {
         return a >= 1e9
           ? `Rp ${(a / 1e9).toFixed(a % 1e9 === 0 ? 0 : 1).replace(".", ",")} M`
@@ -1666,13 +1824,31 @@
         zntLayer = L.featureGroup().addTo(map),
         zntDraftLayer = L.layerGroup().addTo(map);
 
-      // Imported GIS layer starts detached; Leaflet's layer control owns its visibility.
       const importedGISLayer = L.featureGroup();
       let importedIsPurbalinggaZNT = false;
       let bundledZNTWasVisibleBeforeImport = false;
-      // Shared ZNT renderer and selection panel for database and imported GIS data.
       let selectedZNTFeature = null;
       let selectedZNTLayer = null;
+
+      let zntZones = [],
+        zntDrawing = false,
+        zntPoints = [],
+        zntEditingId = null;
+
+      const ZNT_COLOR_CLASSES = [
+        { id: "c1", color: "#2e8b3c", min: 53300, max: 322806 },
+        { id: "c2", color: "#58b938", min: 322807, max: 528812 },
+        { id: "c3", color: "#8ed43c", min: 528813, max: 798846 },
+        { id: "c4", color: "#c2df3b", min: 798847, max: 1249049 },
+        { id: "c5", color: "#f6cb38", min: 1249050, max: 1893962 },
+        { id: "c6", color: "#f48b3b", min: 1893963, max: 3088493 },
+        { id: "c7", color: "#f04c52", min: 3088494, max: 5066638 },
+        { id: "c8", color: "#e40058", min: 5066639, max: 9897292 },
+      ];
+
+      let activeZNTColorClassId = "all";
+      let zntRangeEditedManually = false;
+
       const zntColor = (value) => {
         const v = Number(value || 0);
         return v < 150000
@@ -1689,23 +1865,53 @@
                     ? "#fa654b"
                     : "#e6004c";
       };
+
+      const zntProperty = (p, ...keys) => {
+        if (!p || typeof p !== "object") return "—";
+        for (const key of keys)
+          if (p[key] !== undefined && p[key] !== null && p[key] !== "")
+            return p[key];
+        return "—";
+      };
+
+      const getZNTNumericValue = (properties = {}) => {
+        const raw = zntProperty(
+          properties,
+          "price_text",
+          "NILBULAT",
+          "NILAIZN",
+          "NILAI_ZNT",
+          "price_value",
+        );
+        if (typeof raw === "number") return raw;
+        const parsed = Number(
+          String(raw)
+            .replace(/[^0-9,-]/g, "")
+            .replace(/\./g, "")
+            .replace(",", "."),
+        );
+        return Number.isFinite(parsed) ? parsed : 0;
+      };
+
+      const getZNTColorClassByValue = (value) => {
+        const v = Number(value || 0);
+        for (let i = 0; i < ZNT_COLOR_CLASSES.length; i++) {
+          const cls = ZNT_COLOR_CLASSES[i];
+          const isLast = i === ZNT_COLOR_CLASSES.length - 1;
+          if (isLast ? v >= cls.min : v >= cls.min && v <= cls.max) {
+            return cls;
+          }
+        }
+        return v < ZNT_COLOR_CLASSES[0].min
+          ? ZNT_COLOR_CLASSES[0]
+          : ZNT_COLOR_CLASSES[ZNT_COLOR_CLASSES.length - 1];
+      };
+
       const zntStyle = (feature) => {
         const p = feature?.properties || {};
-        const value =
-          p.NILAIZN ??
-          p.NILBULAT ??
-          p.price_value ??
-          p.price_text ??
-          p.nilai_znt ??
-          0;
-        const color = zntColor(
-          typeof value === "string"
-            ? value
-                .replace(/[^0-9,-]/g, "")
-                .replace(/\./g, "")
-                .replace(",", ".")
-            : value,
-        );
+        const value = getZNTNumericValue(p);
+        const cls = getZNTColorClassByValue(value);
+        const color = value > 0 ? cls.color : zntColor(0);
         return {
           color,
           weight: 0.65,
@@ -1714,6 +1920,7 @@
           fillOpacity: 0.66,
         };
       };
+
       const formatZNTMoney = (n) => {
         if (typeof n === "string" && /rp/i.test(n)) return n;
         const value =
@@ -1733,12 +1940,7 @@
             })
           : "Tidak tersedia";
       };
-      const zntProperty = (p, ...keys) => {
-        for (const key of keys)
-          if (p[key] !== undefined && p[key] !== null && p[key] !== "")
-            return p[key];
-        return "—";
-      };
+
       const selectZNTFeature = (
         feature,
         layer,
@@ -1813,16 +2015,46 @@
         const popup = `<div style="min-width:220px;max-width:280px;font-family:inherit;line-height:1.45"><b style="font-size:13px">Zona ${escapeHTML(zone)} · ${escapeHTML(usage)}</b><div style="font-size:18px;font-weight:800;color:#047857;margin:7px 0">${escapeHTML(formatZNTMoney(price))} / m²</div><div>Penggunaan: <b>${escapeHTML(usage)}</b></div><div>Luas zona: ${Number.isFinite(area) && area > 0 ? area.toLocaleString("id-ID") + " m²" : "—"}</div><div>Wilayah: ${escapeHTML([district, province].filter((v) => v !== "—").join(", ") || "—")}</div><div>Tahun nilai: ${escapeHTML(year)}</div><div style="margin-top:6px;color:#64748b;font-size:10px">Nilai indikasi ZNT, bukan harga transaksi.</div></div>`;
         if (layer) layer.bindPopup(popup).openPopup();
       };
+
       const bindZNTInfo = (feature, layer, sourceLabel = "ZNT") => {
+        const p = feature?.properties || {};
+        const zone = zntProperty(p, "zone_number", "NOZN", "NO_ZONA", "id", "ID");
+        const usage = zntProperty(p, "usage_type", "PENGGUNAAN", "JENIS_PENGGUNAAN");
+        const rawPrice = zntProperty(
+          p,
+          "price_text",
+          "NILBULAT",
+          "NILAIZN",
+          "NILAI_ZNT",
+          "price_value",
+        );
+        const priceLabel =
+          rawPrice !== "—" ? `${formatZNTMoney(rawPrice)} / m²` : "Harga tidak tersedia";
+
+        layer.bindTooltip(
+          `<div><span style="opacity:.75;font-size:10px">Zona ${escapeHTML(zone)}${usage !== "—" ? ` · ${escapeHTML(usage)}` : ""}</span><div style="font-weight:800;font-family:'JetBrains Mono',monospace">${escapeHTML(priceLabel)}</div></div>`,
+          {
+            sticky: true,
+            direction: "top",
+            offset: [0, -8],
+            opacity: 1,
+            className: "znt-hover-tooltip",
+          },
+        );
+
         layer.on("click", () => selectZNTFeature(feature, layer, sourceLabel));
         layer.on("mouseover", () => {
-          if (layer !== selectedZNTLayer)
-            layer.setStyle({ weight: 1.8, fillOpacity: 0.8 });
+          if (layer !== selectedZNTLayer && layer.setStyle)
+            layer.setStyle({ weight: 1.8, fillOpacity: 0.82 });
+          layer.openTooltip();
         });
         layer.on("mouseout", () => {
-          if (layer !== selectedZNTLayer) layer.setStyle(zntStyle(feature));
+          layer.closeTooltip();
+          if (layer !== selectedZNTLayer && layer.setStyle)
+            layer.setStyle(zntStyle(feature));
         });
       };
+
       document
         .getElementById("clearSelectedZNT")
         .addEventListener("click", () => {
@@ -1832,32 +2064,129 @@
           selectedZNTLayer = null;
           document.getElementById("selectedZNTPanel").classList.add("hidden");
         });
+
       const allZNTLayers = [];
       const purbalinggaZNTLayer = L.geoJSON(null, {
         style: zntStyle,
         onEachFeature: (feature, layer) => {
           allZNTLayers.push(layer);
-          bindZNTInfo(feature, layer);
+          bindZNTInfo(feature, layer, "Database ZNT");
         },
       }).addTo(map);
 
-      const getZNTNumericValue = (properties = {}) => {
-        const raw = zntProperty(
-          properties,
-          "price_text",
-          "NILBULAT",
-          "NILAIZN",
-          "price_value",
+      function syncRangeFormWithData() {
+        const values = allZNTLayers
+          .map((l) => getZNTNumericValue(l.feature?.properties || {}))
+          .filter((v) => Number.isFinite(v) && v > 0);
+        if (!values.length || zntRangeEditedManually) return;
+
+        const minVal = Math.min(...values);
+        const maxVal = Math.max(...values);
+        const step = (maxVal - minVal) / ZNT_COLOR_CLASSES.length;
+
+        if (step > 0) {
+          for (let i = 0; i < ZNT_COLOR_CLASSES.length; i++) {
+            const cMin = i === 0 ? minVal : Math.round(minVal + step * i) + 1;
+            const cMax =
+              i === ZNT_COLOR_CLASSES.length - 1
+                ? maxVal
+                : Math.round(minVal + step * (i + 1));
+            ZNT_COLOR_CLASSES[i].min = cMin;
+            ZNT_COLOR_CLASSES[i].max = Math.max(cMin, cMax);
+          }
+        }
+
+        const first = ZNT_COLOR_CLASSES[0];
+        const anchor = Math.round((first.min + first.max) / 2);
+        document.getElementById("zntRangeMin").value = first.min;
+        document.getElementById("zntRangeMax").value = first.max;
+        document.getElementById("zntAnchorValue").value = anchor;
+        updateRangeFormPreview(false);
+      }
+
+      function updateRangeFormPreview(syncZoneValue = true) {
+        const minInput = document.getElementById("zntRangeMin");
+        const maxInput = document.getElementById("zntRangeMax");
+        const anchorInput = document.getElementById("zntAnchorValue");
+        const badge = document.getElementById("zntRangeSummaryBadge");
+        const bar = document.getElementById("zntColorPreviewBar");
+
+        const minV = Math.max(0, Number(minInput.value) || 0);
+        const maxV = Math.max(minV, Number(maxInput.value) || 0);
+        const anchorV =
+          Number(anchorInput.value) || Math.round((minV + maxV) / 2);
+
+        badge.textContent = `${formatIDNumber(minV)} - ${formatIDNumber(maxV)}`;
+        const matchedClass = getZNTColorClassByValue(anchorV);
+        bar.style.backgroundColor = matchedClass.color;
+        document.getElementById("zntColor").value = matchedClass.color;
+        if (syncZoneValue && anchorV > 0) {
+          document.getElementById("zntValue").value = anchorV;
+        }
+        if (typeof refreshZNTDraft === "function" && zntDrawing) {
+          refreshZNTDraft();
+        }
+      }
+
+      function renderZNTColorFilterList() {
+        const listEl = document.getElementById("zntColorFilterList");
+        const counts = Object.fromEntries(
+          ZNT_COLOR_CLASSES.map((c) => [c.id, 0]),
         );
-        if (typeof raw === "number") return raw;
-        const parsed = Number(
-          String(raw)
-            .replace(/[^0-9,-]/g, "")
-            .replace(/\./g, "")
-            .replace(",", "."),
-        );
-        return Number.isFinite(parsed) ? parsed : 0;
-      };
+
+        allZNTLayers.forEach((layer) => {
+          const val = getZNTNumericValue(layer.feature?.properties || {});
+          const cls = getZNTColorClassByValue(val);
+          counts[cls.id] = (counts[cls.id] || 0) + 1;
+        });
+
+        document.getElementById("zntColorTotalCount").textContent =
+          allZNTLayers.length;
+        document
+          .getElementById("zntColorFilterAllBtn")
+          .classList.toggle("underline", activeZNTColorClassId !== "all");
+
+        listEl.innerHTML = ZNT_COLOR_CLASSES.map((cls) => {
+          const isActive = activeZNTColorClassId === cls.id;
+          return `
+            <button
+              type="button"
+              data-znt-class="${cls.id}"
+              class="znt-class-row ${isActive ? "active" : ""}"
+            >
+              <span class="flex items-center gap-3 min-w-0">
+                <span class="znt-class-box" style="background-color:${cls.color}"></span>
+                <span class="font-mono text-xs font-bold text-slate-800 truncate">
+                  ${formatIDNumber(cls.min)} - ${formatIDNumber(cls.max)}
+                </span>
+              </span>
+              <span class="znt-class-count">${counts[cls.id] || 0}</span>
+            </button>
+          `;
+        }).join("");
+
+        listEl.querySelectorAll("[data-znt-class]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-znt-class");
+            activeZNTColorClassId = activeZNTColorClassId === id ? "all" : id;
+            const selected = ZNT_COLOR_CLASSES.find(
+              (c) => c.id === activeZNTColorClassId,
+            );
+            if (selected) {
+              zntRangeEditedManually = true;
+              document.getElementById("zntRangeMin").value = selected.min;
+              document.getElementById("zntRangeMax").value = selected.max;
+              document.getElementById("zntAnchorValue").value = Math.round(
+                (selected.min + selected.max) / 2,
+              );
+              updateRangeFormPreview();
+            }
+            renderZNTColorFilterList();
+            applyZNTFilters();
+          });
+        });
+      }
+
       function populateZNTFilterOptions() {
         const years = new Set(),
           usages = new Set();
@@ -1893,11 +2222,19 @@
                 `<option value="${escapeHTML(v)}">${escapeHTML(v)}</option>`,
             )
             .join("");
+        syncRangeFormWithData();
+        renderZNTColorFilterList();
       }
+
       function applyZNTFilters() {
         const year = document.getElementById("zntFilterYear").value;
         const usage = document.getElementById("zntFilterUsage").value;
         const valueRange = document.getElementById("zntFilterValue").value;
+        const activeColorClass =
+          activeZNTColorClassId !== "all"
+            ? ZNT_COLOR_CLASSES.find((c) => c.id === activeZNTColorClassId)
+            : null;
+
         let visible = 0;
         allZNTLayers.forEach((layer) => {
           const p = layer.feature?.properties || {};
@@ -1913,12 +2250,17 @@
             const [min, max] = valueRange.split("-").map(Number);
             priceMatch = price >= min && price < max;
           }
+          const colorMatch =
+            !activeColorClass ||
+            getZNTColorClassByValue(price).id === activeColorClass.id;
+
           const matches =
             (year === "all" || layerYear === year) &&
             (usage === "all" ||
               layerUsage.toLocaleLowerCase("id") ===
                 usage.toLocaleLowerCase("id")) &&
-            priceMatch;
+            priceMatch &&
+            colorMatch;
           if (matches) {
             if (!purbalinggaZNTLayer.hasLayer(layer))
               purbalinggaZNTLayer.addLayer(layer);
@@ -1929,7 +2271,10 @@
           }
         });
         const active =
-          year !== "all" || usage !== "all" || valueRange !== "all";
+          year !== "all" ||
+          usage !== "all" ||
+          valueRange !== "all" ||
+          activeZNTColorClassId !== "all";
         const resetButton = document.getElementById("resetFiltersBtn");
         if (resetButton && active) resetButton.classList.remove("hidden");
         showToast(
@@ -1938,9 +2283,43 @@
             : `Semua ${visible} zona ZNT ditampilkan.`,
         );
       }
+
       ["zntFilterYear", "zntFilterUsage", "zntFilterValue"].forEach((id) => {
         document.getElementById(id).addEventListener("change", applyZNTFilters);
       });
+
+      document.getElementById("zntRangeMin").addEventListener("input", () => {
+        zntRangeEditedManually = true;
+        const minV = Number(document.getElementById("zntRangeMin").value) || 0;
+        const maxV = Number(document.getElementById("zntRangeMax").value) || 0;
+        document.getElementById("zntAnchorValue").value = Math.round(
+          (minV + maxV) / 2,
+        );
+        updateRangeFormPreview();
+      });
+      document.getElementById("zntRangeMax").addEventListener("input", () => {
+        zntRangeEditedManually = true;
+        const minV = Number(document.getElementById("zntRangeMin").value) || 0;
+        const maxV = Number(document.getElementById("zntRangeMax").value) || 0;
+        document.getElementById("zntAnchorValue").value = Math.round(
+          (minV + maxV) / 2,
+        );
+        updateRangeFormPreview();
+      });
+      document
+        .getElementById("zntAnchorValue")
+        .addEventListener("input", () => updateRangeFormPreview(true));
+
+      document
+        .getElementById("zntColorFilterAllBtn")
+        .addEventListener("click", () => {
+          activeZNTColorClassId = "all";
+          zntRangeEditedManually = false;
+          renderZNTColorFilterList();
+          syncRangeFormWithData();
+          applyZNTFilters();
+        });
+
       L.control
         .layers(
           null,
@@ -1952,9 +2331,6 @@
         )
         .addTo(map);
 
-      // Keep the two Purbalingga representations from obscuring one another.
-      // Turning the imported layer off restores the bundled layer; turning it on
-      // suppresses the bundled layer again. Other imported regions remain independent.
       map.on("overlayadd", (event) => {
         if (event.layer === importedGISLayer && importedIsPurbalinggaZNT) {
           if (map.hasLayer(purbalinggaZNTLayer)) {
@@ -1973,48 +2349,61 @@
         }
       });
 
+      function applyGeoJSONToZNTLayer(geojson, sourceLabel = "Database ZNT") {
+        purbalinggaZNTLayer.clearLayers();
+        allZNTLayers.length = 0;
+        const tempLayer = L.geoJSON(geojson, {
+          style: zntStyle,
+          onEachFeature: (feature, layer) => {
+            allZNTLayers.push(layer);
+            bindZNTInfo(feature, layer, sourceLabel);
+            purbalinggaZNTLayer.addLayer(layer);
+          },
+        });
+        populateZNTFilterOptions();
+        return tempLayer.getLayers().length;
+      }
+
+      async function reloadZNTFromDatabase(fit = false) {
+        const response = await fetch("/api/znt?limit=1000");
+        if (!response.ok) throw new Error(`API ZNT HTTP ${response.status}`);
+        const payload = await response.json();
+        const geojson =
+          payload?.type === "FeatureCollection" ? payload : payload?.data;
+        if (!geojson || !Array.isArray(geojson.features))
+          throw new Error("API tidak mengembalikan fitur GeoJSON.");
+
+        const count = applyGeoJSONToZNTLayer(geojson, "Database ZNT");
+        if (fit && purbalinggaZNTLayer.getLayers().length) {
+          const b = purbalinggaZNTLayer.getBounds();
+          if (b.isValid()) map.fitBounds(b, { padding: [24, 24] });
+        }
+        return count;
+      }
+
       async function loadPurbalinggaZNT() {
+        const syncEl = document.getElementById("zntDbSyncStatus");
         try {
-          // Primary source: MySQL-backed API. Keep GeoJSON as a safe fallback.
-          const response = await fetch("/api/znt?limit=1000");
-          if (!response.ok) throw new Error(`API ZNT HTTP ${response.status}`);
-          const payload = await response.json();
-          const geojson =
-            payload?.type === "FeatureCollection" ? payload : payload?.data;
-          if (
-            !geojson ||
-            !Array.isArray(geojson.features) ||
-            !geojson.features.length
-          )
-            throw new Error("API tidak mengembalikan fitur GeoJSON.");
-          purbalinggaZNTLayer.addData(geojson);
-          populateZNTFilterOptions();
-          if (purbalinggaZNTLayer.getLayers().length)
-            map.fitBounds(purbalinggaZNTLayer.getBounds(), {
-              padding: [24, 24],
-            });
-          showToast(
-            `Data ZNT dari database dimuat: ${purbalinggaZNTLayer.getLayers().length} zona.`,
-          );
+          const count = await reloadZNTFromDatabase(true);
+          if (syncEl) syncEl.textContent = `DB: ${count} zona`;
+          showToast(`Data ZNT dari database dimuat: ${count} zona.`);
         } catch (apiError) {
           console.warn(
             "API ZNT tidak tersedia, mencoba GeoJSON lokal:",
             apiError,
           );
+          if (syncEl) syncEl.textContent = "DB: offline";
           try {
             const response = await fetch("/data/purbalingga-znt-2026.geojson");
             if (!response.ok)
               throw new Error("File GeoJSON lokal tidak ditemukan.");
             const geojson = await response.json();
-            purbalinggaZNTLayer.addData(geojson);
-            populateZNTFilterOptions();
-            if (purbalinggaZNTLayer.getLayers().length)
-              map.fitBounds(purbalinggaZNTLayer.getBounds(), {
-                padding: [24, 24],
-              });
-            showToast(
-              `Data ZNT GeoJSON lokal dimuat: ${purbalinggaZNTLayer.getLayers().length} zona.`,
-            );
+            const count = applyGeoJSONToZNTLayer(geojson, "GeoJSON lokal");
+            if (purbalinggaZNTLayer.getLayers().length) {
+              const b = purbalinggaZNTLayer.getBounds();
+              if (b.isValid()) map.fitBounds(b, { padding: [24, 24] });
+            }
+            showToast(`Data ZNT GeoJSON lokal dimuat: ${count} zona.`);
           } catch (fallbackError) {
             console.error(
               "Gagal memuat ZNT dari API dan GeoJSON:",
@@ -2026,6 +2415,7 @@
         }
       }
       loadPurbalinggaZNT();
+
       let activeListingId = null,
         isPickingLocation = false,
         isStreetViewMode = false,
@@ -2290,10 +2680,6 @@
         ]);
       }
 
-      let zntZones = [],
-        zntDrawing = false,
-        zntPoints = [],
-        zntEditingId = null;
       try {
         zntZones = JSON.parse(localStorage.getItem(ZNT_STORAGE_KEY) || "[]");
       } catch {
@@ -2332,26 +2718,28 @@
       }
       function refreshZNTDraft() {
         zntDraftLayer.clearLayers();
+        const activeColor =
+          document.getElementById("zntColor")?.value || "#f43f5e";
         zntPoints.forEach((p) =>
           L.circleMarker(p, {
-            radius: 4.5,
-            color: "#fff",
+            radius: 5,
+            color: "#ffffff",
             weight: 2,
-            fillColor: "#e11d48",
+            fillColor: activeColor,
             fillOpacity: 1,
           }).addTo(zntDraftLayer),
         );
         if (zntPoints.length >= 3)
           L.polygon(zntPoints, {
-            color: "#e11d48",
+            color: activeColor,
             weight: 2.5,
             dashArray: "6 4",
-            fillColor: "#f43f5e",
-            fillOpacity: 0.2,
+            fillColor: activeColor,
+            fillOpacity: 0.24,
           }).addTo(zntDraftLayer);
         else if (zntPoints.length === 2)
           L.polyline(zntPoints, {
-            color: "#e11d48",
+            color: activeColor,
             weight: 3,
             dashArray: "7 5",
           }).addTo(zntDraftLayer);
@@ -2366,6 +2754,11 @@
             ? formatAreaBoth(calculatePolygonAreaM2(zntPoints))
             : "— (min. 3 titik)";
       }
+      document.getElementById("zntColor").addEventListener("input", () => {
+        document.getElementById("zntColorPreviewBar").style.backgroundColor =
+          document.getElementById("zntColor").value;
+        if (zntDrawing) refreshZNTDraft();
+      });
       function startZNTDrawing() {
         toggleStreetViewMode(false);
         if (
@@ -2510,23 +2903,61 @@
       });
       renderZNTZones();
 
-      function showImportedGeoJSON(geojson, sourceName) {
+      async function syncImportedGeoJSONToDatabase(geojson, sourceName) {
+        const syncEl = document.getElementById("zntDbSyncStatus");
+        if (syncEl) syncEl.textContent = "DB: menyinkronkan...";
+        try {
+          const res = await fetch("/api/znt/import", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ source_name: sourceName, geojson }),
+          });
+          if (res.status === 404) {
+            const features = geojson.features || [];
+            for (const feature of features) {
+              const r = await fetch("/api/znt", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ source_name: sourceName, feature }),
+              });
+              if (!r.ok) throw new Error(`HTTP ${r.status}`);
+            }
+          } else if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+          }
+
+          await reloadZNTFromDatabase(false);
+          if (syncEl) syncEl.textContent = `DB: tersinkron (${sourceName})`;
+          showToast(
+            `Database phpMyAdmin otomatis diperbarui dari ${sourceName}.`,
+          );
+        } catch (err) {
+          console.warn("Sinkronisasi otomatis ke database gagal:", err);
+          if (syncEl) syncEl.textContent = "DB: gagal sync";
+          showToast(
+            "Data tampil di peta, tetapi gagal sinkron ke API phpMyAdmin.",
+          );
+        }
+      }
+
+      async function showImportedGeoJSON(geojson, sourceName) {
         if (!geojson || !Array.isArray(geojson.features))
           throw new Error("Data GIS kosong atau tidak valid.");
         importedGISLayer.clearLayers();
         const firstProps =
           geojson.features.find((f) => f && f.properties)?.properties || {};
-        const hasZNTAttributes = ["NILAIZN", "NILAI_ZNT", "NILAI"].some(
-          (key) => firstProps[key] !== undefined,
-        );
+        const hasZNTAttributes = [
+          "NILAIZN",
+          "NILAI_ZNT",
+          "NILBULAT",
+          "NILAI",
+        ].some((key) => firstProps[key] !== undefined);
         const isPurbalinggaZNT =
           hasZNTAttributes &&
           String(firstProps.WADMKK || firstProps.KABUPATEN || "")
             .toLowerCase()
             .includes("purbalingga");
 
-        // Update the imported layer identity before attaching it to the map.
-        // The overlayadd handler above synchronizes the bundled layer visibility.
         importedIsPurbalinggaZNT = isPurbalinggaZNT;
         if (!isPurbalinggaZNT && bundledZNTWasVisibleBeforeImport) {
           if (!map.hasLayer(purbalinggaZNTLayer))
@@ -2553,6 +2984,7 @@
             }),
           onEachFeature: (feature, featureLayer) => {
             if (hasZNTAttributes) {
+              allZNTLayers.push(featureLayer);
               bindZNTInfo(feature, featureLayer, sourceName);
               return;
             }
@@ -2569,11 +3001,11 @@
             );
           },
         }).addTo(importedGISLayer);
-        // Make a newly imported dataset visible by default. Once attached, the
-        // Leaflet layer control checkbox reflects the real map state and can toggle it.
+
+        if (hasZNTAttributes) {
+          populateZNTFilterOptions();
+        }
         if (!map.hasLayer(importedGISLayer)) importedGISLayer.addTo(map);
-        // If the imported group was already visible, overlayadd will not fire again;
-        // synchronize the bundled layer explicitly for a newly replaced dataset.
         if (
           isPurbalinggaZNT &&
           map.hasLayer(importedGISLayer) &&
@@ -2591,6 +3023,8 @@
         showToast(
           `GIS berhasil diimpor: ${layer.getLayers().length} fitur${hasZNTAttributes ? " ZNT dengan simbolisasi nilai tanah" : ""}.`,
         );
+
+        await syncImportedGeoJSONToDatabase(geojson, sourceName);
       }
 
       document
@@ -2599,7 +3033,7 @@
           const file = event.target.files?.[0];
           if (!file) return;
           try {
-            showImportedGeoJSON(JSON.parse(await file.text()), file.name);
+            await showImportedGeoJSON(JSON.parse(await file.text()), file.name);
           } catch (error) {
             console.error(error);
             showToast(
@@ -2625,7 +3059,7 @@
                   features: result.flatMap((item) => item.features || []),
                 }
               : result;
-            showImportedGeoJSON(geojson, file.name);
+            await showImportedGeoJSON(geojson, file.name);
           } catch (error) {
             console.error(error);
             showToast(
@@ -2690,7 +3124,6 @@
         const rawQuery = String(query || "")
           .toLocaleLowerCase("id-ID")
           .trim();
-        // Accept natural inputs such as "Zona 473", "ZNT 473", or simply "473".
         const zoneQuery = rawQuery.replace(/^(zona|znt|zone)\s*/i, "").trim();
         const normalizedQuery = normalizeZNTSearchText(zoneQuery);
         if (!normalizedQuery || !purbalinggaZNTLayer) return [];
@@ -2723,8 +3156,6 @@
               p.NILAIZN,
             ].join(" "),
           );
-          // A numeric zone query must match the zone identifier, not an unrelated
-          // number in a price, area, year, or GIS attribute.
           if (/^\d+$/.test(normalizedQuery)) return zone === normalizedQuery;
           return searchable.includes(normalizedQuery);
         });
@@ -2769,8 +3200,6 @@
           )
           .slice(0, 5);
         let places = [];
-        // "Zona 473" is an explicit ZNT lookup; do not dilute it with
-        // similarly named but unrelated OpenStreetMap place results.
         const isExplicitZoneLookup =
           /^(zona|znt|zone)\s*\d+$/i.test(q) || /^\d+$/.test(q);
         if (!isExplicitZoneLookup) {
@@ -2784,7 +3213,6 @@
             console.warn("Pencarian lokasi gagal:", error);
           }
         }
-        // Ignore stale responses when the user has typed a newer query.
         if (getActiveSearchQuery() !== queryAtStart.toLocaleLowerCase("id-ID"))
           return;
         lastSearchResults = places;
@@ -2939,6 +3367,7 @@
               document.getElementById("zntFilterYear").value !== "all" ||
               document.getElementById("zntFilterUsage").value !== "all" ||
               document.getElementById("zntFilterValue").value !== "all" ||
+              activeZNTColorClassId !== "all" ||
               showFavoritesOnly
             ),
           );
@@ -3029,7 +3458,6 @@
         }
       };
 
-      let landPanoramaViewer = null;
       window.deleteCustomListing = (id) => {
         customListings = customListings.filter((i) => i.id !== id);
         saveCustomListings(customListings);
@@ -3285,6 +3713,10 @@
           ["zntFilterYear", "zntFilterUsage", "zntFilterValue"].forEach(
             (id) => (document.getElementById(id).value = "all"),
           );
+          activeZNTColorClassId = "all";
+          zntRangeEditedManually = false;
+          renderZNTColorFilterList();
+          syncRangeFormWithData();
           applyZNTFilters();
           showFavoritesOnly = false;
           clearSearchBoundsOverlay();
@@ -3307,6 +3739,8 @@
 
       window.addEventListener("load", () => {
         updateFavBadge();
+        updateRangeFormPreview(false);
+        renderZNTColorFilterList();
         renderAll();
         map.invalidateSize();
         lucide.createIcons();
