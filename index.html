@@ -279,6 +279,15 @@
         border-radius: 6px;
         padding: 2px 6px;
       }
+
+      #listingsSidebar.is-collapsed-desktop {
+        width: 0 !important;
+        min-width: 0 !important;
+        border-right-width: 0 !important;
+        overflow: hidden !important;
+        opacity: 0;
+        pointer-events: none;
+      }
     </style>
   </head>
   <body class="bg-slate-50 text-slate-900 flex flex-col h-screen">
@@ -291,7 +300,9 @@
             id="toggleSidebarBtn"
             type="button"
             class="lg:hidden p-2 rounded-xl hover:bg-slate-100 text-slate-700"
-            title="Tampilkan Daftar"
+            title="Buka / Tutup Daftar Bidang Tanah"
+            aria-expanded="false"
+            aria-controls="listingsSidebar"
           >
             <i data-lucide="panel-left" class="w-5 h-5"></i>
           </button>
@@ -547,26 +558,46 @@
     <main class="flex-1 flex relative overflow-hidden">
       <aside
         id="listingsSidebar"
-        class="w-full sm:w-80 lg:w-96 bg-white border-r border-slate-200 flex flex-col z-20 absolute lg:relative inset-y-0 left-0 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 shadow-xl lg:shadow-none"
+        class="w-full sm:w-80 lg:w-96 bg-white border-r border-slate-200 flex flex-col z-20 absolute lg:relative inset-y-0 left-0 transform -translate-x-full lg:translate-x-0 transition-all duration-300 shadow-xl lg:shadow-none shrink-0"
+        aria-label="Sidebar Daftar Bidang Tanah"
       >
         <div
-          class="px-4 py-3 border-b border-slate-100 flex items-center justify-between bg-slate-50/80"
+          class="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-2 bg-slate-50/80"
         >
-          <div>
-            <h2 class="text-sm font-extrabold text-slate-900">
+          <div class="min-w-0">
+            <h2 class="text-sm font-extrabold text-slate-900 truncate">
               Daftar Bidang Tanah
             </h2>
             <p id="resultsCount" class="text-xs text-slate-500">
               Menampilkan 0 iklan
             </p>
           </div>
-          <button
-            id="closeSidebarBtn"
-            type="button"
-            class="lg:hidden p-1.5 rounded-lg hover:bg-slate-200 text-slate-500"
-          >
-            <i data-lucide="x" class="w-4 h-4"></i>
-          </button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button
+              id="desktopSidebarToggleBtn"
+              type="button"
+              class="hidden lg:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold transition"
+              title="Tutup sidebar Daftar Bidang Tanah"
+              aria-expanded="true"
+              aria-controls="listingsSidebar"
+            >
+              <i
+                id="desktopSidebarToggleIcon"
+                data-lucide="panel-left-close"
+                class="w-4 h-4"
+              ></i>
+              <span id="desktopSidebarToggleLabel">Tutup</span>
+            </button>
+            <button
+              id="closeSidebarBtn"
+              type="button"
+              class="lg:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold"
+              title="Tutup sidebar Daftar Bidang Tanah"
+            >
+              <i data-lucide="x" class="w-4 h-4"></i>
+              <span>Tutup</span>
+            </button>
+          </div>
         </div>
         <div class="md:hidden p-3 border-b border-slate-100 relative">
           <div class="relative">
@@ -675,6 +706,18 @@
 
       <div class="flex-1 relative h-full">
         <div id="map"></div>
+
+        <button
+          id="reopenSidebarFab"
+          type="button"
+          class="hidden absolute top-4 left-3 z-[1040] inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/95 hover:bg-brand-50 text-slate-900 border border-slate-300 shadow-lg text-xs font-extrabold transition"
+          title="Buka sidebar Daftar Bidang Tanah"
+          aria-expanded="false"
+          aria-controls="listingsSidebar"
+        >
+          <i data-lucide="panel-left-open" class="w-4 h-4 text-brand-700"></i>
+          <span>Daftar Tanah</span>
+        </button>
 
         <div
           id="streetViewBanner"
@@ -2012,6 +2055,7 @@
         document.getElementById("selectedZNTSource").textContent =
           `Sumber: ${sourceLabel}`;
         document.getElementById("selectedZNTPanel").classList.remove("hidden");
+        setListingsSidebarState(true);
         const popup = `<div style="min-width:220px;max-width:280px;font-family:inherit;line-height:1.45"><b style="font-size:13px">Zona ${escapeHTML(zone)} · ${escapeHTML(usage)}</b><div style="font-size:18px;font-weight:800;color:#047857;margin:7px 0">${escapeHTML(formatZNTMoney(price))} / m²</div><div>Penggunaan: <b>${escapeHTML(usage)}</b></div><div>Luas zona: ${Number.isFinite(area) && area > 0 ? area.toLocaleString("id-ID") + " m²" : "—"}</div><div>Wilayah: ${escapeHTML([district, province].filter((v) => v !== "—").join(", ") || "—")}</div><div>Tahun nilai: ${escapeHTML(year)}</div><div style="margin-top:6px;color:#64748b;font-size:10px">Nilai indikasi ZNT, bukan harga transaksi.</div></div>`;
         if (layer) layer.bindPopup(popup).openPopup();
       };
@@ -3476,9 +3520,7 @@
         if (!item) return;
         activeListingId = id;
         renderAll();
-        document
-          .getElementById("listingsSidebar")
-          .classList.add("-translate-x-full");
+        setListingsSidebarState(false);
         map.flyTo([item.lat, item.lng], Math.max(map.getZoom(), 15), {
           duration: 0.7,
         });
@@ -3722,26 +3764,105 @@
           clearSearchBoundsOverlay();
           renderAll();
         });
-      document
-        .getElementById("toggleSidebarBtn")
-        .addEventListener("click", () =>
-          document
-            .getElementById("listingsSidebar")
-            .classList.toggle("-translate-x-full"),
+
+      const listingsSidebarEl = document.getElementById("listingsSidebar");
+      const desktopSidebarToggleBtn = document.getElementById(
+        "desktopSidebarToggleBtn",
+      );
+      const desktopSidebarToggleLabel = document.getElementById(
+        "desktopSidebarToggleLabel",
+      );
+      const reopenSidebarFab = document.getElementById("reopenSidebarFab");
+      const mobileToggleSidebarBtn = document.getElementById("toggleSidebarBtn");
+      let isDesktopSidebarOpen = true;
+      let isMobileSidebarOpen = false;
+
+      function syncSidebarUI() {
+        const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
+        const isOpen = isDesktop ? isDesktopSidebarOpen : isMobileSidebarOpen;
+
+        listingsSidebarEl.classList.toggle(
+          "is-collapsed-desktop",
+          !isDesktopSidebarOpen,
         );
+        listingsSidebarEl.classList.toggle(
+          "-translate-x-full",
+          !isMobileSidebarOpen,
+        );
+
+        if (desktopSidebarToggleBtn) {
+          desktopSidebarToggleBtn.setAttribute(
+            "aria-expanded",
+            String(isDesktopSidebarOpen),
+          );
+          desktopSidebarToggleBtn.setAttribute(
+            "title",
+            isDesktopSidebarOpen
+              ? "Tutup sidebar Daftar Bidang Tanah"
+              : "Buka sidebar Daftar Bidang Tanah",
+          );
+        }
+        if (desktopSidebarToggleLabel) {
+          desktopSidebarToggleLabel.textContent = isDesktopSidebarOpen
+            ? "Tutup"
+            : "Buka";
+        }
+        const desktopIcon = document.getElementById("desktopSidebarToggleIcon");
+        if (desktopIcon) {
+          desktopIcon.setAttribute(
+            "data-lucide",
+            isDesktopSidebarOpen ? "panel-left-close" : "panel-left-open",
+          );
+        }
+
+        if (mobileToggleSidebarBtn) {
+          mobileToggleSidebarBtn.setAttribute(
+            "aria-expanded",
+            String(isMobileSidebarOpen),
+          );
+        }
+
+        if (reopenSidebarFab) {
+          reopenSidebarFab.classList.toggle("hidden", isOpen);
+          reopenSidebarFab.setAttribute("aria-expanded", String(isOpen));
+        }
+
+        lucide.createIcons();
+        setTimeout(() => map.invalidateSize(), 320);
+      }
+
+      function setListingsSidebarState(open) {
+        const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
+        if (isDesktop) {
+          isDesktopSidebarOpen = Boolean(open);
+        } else {
+          isMobileSidebarOpen = Boolean(open);
+        }
+        syncSidebarUI();
+      }
+
+      desktopSidebarToggleBtn.addEventListener("click", () => {
+        isDesktopSidebarOpen = !isDesktopSidebarOpen;
+        syncSidebarUI();
+      });
+      mobileToggleSidebarBtn.addEventListener("click", () => {
+        isMobileSidebarOpen = !isMobileSidebarOpen;
+        syncSidebarUI();
+      });
       document
         .getElementById("closeSidebarBtn")
-        .addEventListener("click", () =>
-          document
-            .getElementById("listingsSidebar")
-            .classList.add("-translate-x-full"),
-        );
+        .addEventListener("click", () => setListingsSidebarState(false));
+      reopenSidebarFab.addEventListener("click", () =>
+        setListingsSidebarState(true),
+      );
+      window.addEventListener("resize", syncSidebarUI);
 
       window.addEventListener("load", () => {
         updateFavBadge();
         updateRangeFormPreview(false);
         renderZNTColorFilterList();
         renderAll();
+        syncSidebarUI();
         map.invalidateSize();
         lucide.createIcons();
       });
