@@ -585,17 +585,28 @@
           </div>
 
           <div class="md:hidden p-3 border-b border-slate-100">
-            <div
-              class="flex items-center bg-white border border-slate-300 rounded-lg px-2.5"
-            >
-              <i data-lucide="search" class="w-4 h-4 text-slate-400 shrink-0"></i>
-              <input
-                id="searchInputMobile"
-                type="text"
-                autocomplete="off"
-                placeholder="Telusuri kota atau lokasi..."
-                class="flex-1 min-w-0 pl-2 py-2 text-xs text-black"
-              />
+            <div class="relative">
+              <div
+                class="flex items-center bg-white border border-slate-300 rounded-lg px-2.5"
+              >
+                <i
+                  data-lucide="search"
+                  class="w-4 h-4 text-slate-400 shrink-0"
+                ></i>
+                <input
+                  id="searchInputMobile"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="Telusuri kota atau lokasi..."
+                  class="flex-1 min-w-0 pl-2 py-2 text-xs text-black"
+                />
+              </div>
+              <div
+                id="searchDropdownMobile"
+                class="hidden absolute left-0 right-0 top-[calc(100%+6px)] bg-white border border-slate-200 rounded-xl shadow-2xl z-[2500] max-h-80 overflow-y-auto custom-scroll"
+              >
+                <div id="searchDropdownResultsMobile"></div>
+              </div>
             </div>
           </div>
 
@@ -609,7 +620,9 @@
                 Dijual</span
               >
               <span class="flex items-center gap-1"
-                ><span class="w-2.5 h-2.5 rounded-full bg-terracotta-600"></span>
+                ><span
+                  class="w-2.5 h-2.5 rounded-full bg-terracotta-600"
+                ></span>
                 Nego</span
               >
               <span class="flex items-center gap-1"
@@ -892,8 +905,9 @@
             >
               <div class="font-bold text-black">Panduan Digitasi</div>
               <p class="leading-relaxed">
-                1. Isi nama dan nilai zona, lalu tekan <b>Mulai</b>.<br />2. Klik
-                peta untuk menambah titik sudut.<br />3. Tekan <b>Selesai</b>
+                1. Isi nama dan nilai zona, lalu tekan <b>Mulai</b>.<br />2.
+                Klik peta untuk menambah titik sudut.<br />3. Tekan
+                <b>Selesai</b>
                 setelah minimal 3 titik.
               </p>
               <div
@@ -1382,610 +1396,4530 @@
       const GMAPS_EMBED_KEY_STORAGE = "tanahkita_gmaps_embed_key_v1";
 
       const INDONESIA_REGIONS_CATALOG = [
-  // Sumatera
-  { name: "Aceh", type: "Provinsi", parent: "Indonesia", lat: 4.6951, lng: 96.7494, zoom: 7 },
-  { name: "Aceh Barat", type: "Kabupaten", parent: "Aceh", lat: 4.45, lng: 96.1833, zoom: 10 },
-  { name: "Aceh Barat Daya", type: "Kabupaten", parent: "Aceh", lat: 3.8167, lng: 96.8333, zoom: 10 },
-  { name: "Aceh Besar", type: "Kabupaten", parent: "Aceh", lat: 5.3833, lng: 95.5167, zoom: 10 },
-  { name: "Aceh Jaya", type: "Kabupaten", parent: "Aceh", lat: 4.7167, lng: 95.65, zoom: 10 },
-  { name: "Aceh Selatan", type: "Kabupaten", parent: "Aceh", lat: 3.2667, lng: 97.2833, zoom: 10 },
-  { name: "Aceh Singkil", type: "Kabupaten", parent: "Aceh", lat: 2.3833, lng: 97.8167, zoom: 10 },
-  { name: "Aceh Tamiang", type: "Kabupaten", parent: "Aceh", lat: 4.3, lng: 97.95, zoom: 10 },
-  { name: "Aceh Tengah", type: "Kabupaten", parent: "Aceh", lat: 4.5833, lng: 96.8667, zoom: 10 },
-  { name: "Aceh Tenggara", type: "Kabupaten", parent: "Aceh", lat: 3.5167, lng: 97.7, zoom: 10 },
-  { name: "Aceh Timur", type: "Kabupaten", parent: "Aceh", lat: 4.7833, lng: 97.6, zoom: 10 },
-  { name: "Aceh Utara", type: "Kabupaten", parent: "Aceh", lat: 4.9833, lng: 97.15, zoom: 10 },
-  { name: "Bener Meriah", type: "Kabupaten", parent: "Aceh", lat: 4.7333, lng: 96.8333, zoom: 10 },
-  { name: "Bireuen", type: "Kabupaten", parent: "Aceh", lat: 5.1, lng: 96.6, zoom: 10 },
-  { name: "Gayo Lues", type: "Kabupaten", parent: "Aceh", lat: 3.9833, lng: 97.35, zoom: 10 },
-  { name: "Nagan Raya", type: "Kabupaten", parent: "Aceh", lat: 4.1667, lng: 96.4667, zoom: 10 },
-  { name: "Pidie", type: "Kabupaten", parent: "Aceh", lat: 5.0667, lng: 96.0167, zoom: 10 },
-  { name: "Pidie Jaya", type: "Kabupaten", parent: "Aceh", lat: 5.1333, lng: 96.2333, zoom: 10 },
-  { name: "Simeulue", type: "Kabupaten", parent: "Aceh", lat: 2.6167, lng: 96.0833, zoom: 10 },
-  { name: "Banda Aceh", type: "Kota", parent: "Aceh", lat: 5.5483, lng: 95.3238, zoom: 12 },
-  { name: "Langsa", type: "Kota", parent: "Aceh", lat: 4.4683, lng: 97.9683, zoom: 12 },
-  { name: "Lhokseumawe", type: "Kota", parent: "Aceh", lat: 5.1801, lng: 97.1507, zoom: 12 },
-  { name: "Sabang", type: "Kota", parent: "Aceh", lat: 5.8942, lng: 95.3222, zoom: 12 },
-  { name: "Subulussalam", type: "Kota", parent: "Aceh", lat: 2.6333, lng: 98.0, zoom: 12 },
+        // Sumatera
+        {
+          name: "Aceh",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: 4.6951,
+          lng: 96.7494,
+          zoom: 7,
+        },
+        {
+          name: "Aceh Barat",
+          type: "Kabupaten",
+          parent: "Aceh",
+          lat: 4.45,
+          lng: 96.1833,
+          zoom: 10,
+        },
+        {
+          name: "Aceh Barat Daya",
+          type: "Kabupaten",
+          parent: "Aceh",
+          lat: 3.8167,
+          lng: 96.8333,
+          zoom: 10,
+        },
+        {
+          name: "Aceh Besar",
+          type: "Kabupaten",
+          parent: "Aceh",
+          lat: 5.3833,
+          lng: 95.5167,
+          zoom: 10,
+        },
+        {
+          name: "Aceh Jaya",
+          type: "Kabupaten",
+          parent: "Aceh",
+          lat: 4.7167,
+          lng: 95.65,
+          zoom: 10,
+        },
+        {
+          name: "Aceh Selatan",
+          type: "Kabupaten",
+          parent: "Aceh",
+          lat: 3.2667,
+          lng: 97.2833,
+          zoom: 10,
+        },
+        {
+          name: "Aceh Singkil",
+          type: "Kabupaten",
+          parent: "Aceh",
+          lat: 2.3833,
+          lng: 97.8167,
+          zoom: 10,
+        },
+        {
+          name: "Aceh Tamiang",
+          type: "Kabupaten",
+          parent: "Aceh",
+          lat: 4.3,
+          lng: 97.95,
+          zoom: 10,
+        },
+        {
+          name: "Aceh Tengah",
+          type: "Kabupaten",
+          parent: "Aceh",
+          lat: 4.5833,
+          lng: 96.8667,
+          zoom: 10,
+        },
+        {
+          name: "Aceh Tenggara",
+          type: "Kabupaten",
+          parent: "Aceh",
+          lat: 3.5167,
+          lng: 97.7,
+          zoom: 10,
+        },
+        {
+          name: "Aceh Timur",
+          type: "Kabupaten",
+          parent: "Aceh",
+          lat: 4.7833,
+          lng: 97.6,
+          zoom: 10,
+        },
+        {
+          name: "Aceh Utara",
+          type: "Kabupaten",
+          parent: "Aceh",
+          lat: 4.9833,
+          lng: 97.15,
+          zoom: 10,
+        },
+        {
+          name: "Bener Meriah",
+          type: "Kabupaten",
+          parent: "Aceh",
+          lat: 4.7333,
+          lng: 96.8333,
+          zoom: 10,
+        },
+        {
+          name: "Bireuen",
+          type: "Kabupaten",
+          parent: "Aceh",
+          lat: 5.1,
+          lng: 96.6,
+          zoom: 10,
+        },
+        {
+          name: "Gayo Lues",
+          type: "Kabupaten",
+          parent: "Aceh",
+          lat: 3.9833,
+          lng: 97.35,
+          zoom: 10,
+        },
+        {
+          name: "Nagan Raya",
+          type: "Kabupaten",
+          parent: "Aceh",
+          lat: 4.1667,
+          lng: 96.4667,
+          zoom: 10,
+        },
+        {
+          name: "Pidie",
+          type: "Kabupaten",
+          parent: "Aceh",
+          lat: 5.0667,
+          lng: 96.0167,
+          zoom: 10,
+        },
+        {
+          name: "Pidie Jaya",
+          type: "Kabupaten",
+          parent: "Aceh",
+          lat: 5.1333,
+          lng: 96.2333,
+          zoom: 10,
+        },
+        {
+          name: "Simeulue",
+          type: "Kabupaten",
+          parent: "Aceh",
+          lat: 2.6167,
+          lng: 96.0833,
+          zoom: 10,
+        },
+        {
+          name: "Banda Aceh",
+          type: "Kota",
+          parent: "Aceh",
+          lat: 5.5483,
+          lng: 95.3238,
+          zoom: 12,
+        },
+        {
+          name: "Langsa",
+          type: "Kota",
+          parent: "Aceh",
+          lat: 4.4683,
+          lng: 97.9683,
+          zoom: 12,
+        },
+        {
+          name: "Lhokseumawe",
+          type: "Kota",
+          parent: "Aceh",
+          lat: 5.1801,
+          lng: 97.1507,
+          zoom: 12,
+        },
+        {
+          name: "Sabang",
+          type: "Kota",
+          parent: "Aceh",
+          lat: 5.8942,
+          lng: 95.3222,
+          zoom: 12,
+        },
+        {
+          name: "Subulussalam",
+          type: "Kota",
+          parent: "Aceh",
+          lat: 2.6333,
+          lng: 98.0,
+          zoom: 12,
+        },
 
-  { name: "Sumatera Utara", type: "Provinsi", parent: "Indonesia", lat: 2.1154, lng: 99.5451, zoom: 7 },
-  { name: "Asahan", type: "Kabupaten", parent: "Sumatera Utara", lat: 2.8667, lng: 99.55, zoom: 10 },
-  { name: "Batu Bara", type: "Kabupaten", parent: "Sumatera Utara", lat: 3.1667, lng: 99.5, zoom: 10 },
-  { name: "Dairi", type: "Kabupaten", parent: "Sumatera Utara", lat: 2.8333, lng: 98.2833, zoom: 10 },
-  { name: "Deli Serdang", type: "Kabupaten", parent: "Sumatera Utara", lat: 3.4508, lng: 98.7586, zoom: 10 },
-  { name: "Humbang Hasundutan", type: "Kabupaten", parent: "Sumatera Utara", lat: 2.2667, lng: 98.7, zoom: 10 },
-  { name: "Karo", type: "Kabupaten", parent: "Sumatera Utara", lat: 3.1167, lng: 98.2667, zoom: 10 },
-  { name: "Labuhanbatu", type: "Kabupaten", parent: "Sumatera Utara", lat: 2.25, lng: 100.0, zoom: 10 },
-  { name: "Labuhanbatu Selatan", type: "Kabupaten", parent: "Sumatera Utara", lat: 1.9833, lng: 100.0833, zoom: 10 },
-  { name: "Labuhanbatu Utara", type: "Kabupaten", parent: "Sumatera Utara", lat: 2.4167, lng: 99.7833, zoom: 10 },
-  { name: "Langkat", type: "Kabupaten", parent: "Sumatera Utara", lat: 3.7667, lng: 98.2833, zoom: 10 },
-  { name: "Mandailing Natal", type: "Kabupaten", parent: "Sumatera Utara", lat: 0.85, lng: 99.55, zoom: 10 },
-  { name: "Nias", type: "Kabupaten", parent: "Sumatera Utara", lat: 1.15, lng: 97.65, zoom: 10 },
-  { name: "Nias Barat", type: "Kabupaten", parent: "Sumatera Utara", lat: 1.0833, lng: 97.4167, zoom: 10 },
-  { name: "Nias Selatan", type: "Kabupaten", parent: "Sumatera Utara", lat: 0.9, lng: 97.8, zoom: 10 },
-  { name: "Nias Utara", type: "Kabupaten", parent: "Sumatera Utara", lat: 1.3833, lng: 97.2833, zoom: 10 },
-  { name: "Padang Lawas", type: "Kabupaten", parent: "Sumatera Utara", lat: 1.4667, lng: 99.8333, zoom: 10 },
-  { name: "Padang Lawas Utara", type: "Kabupaten", parent: "Sumatera Utara", lat: 1.4833, lng: 99.65, zoom: 10 },
-  { name: "Pakpak Bharat", type: "Kabupaten", parent: "Sumatera Utara", lat: 2.5833, lng: 98.25, zoom: 10 },
-  { name: "Samosir", type: "Kabupaten", parent: "Sumatera Utara", lat: 2.6, lng: 98.7667, zoom: 10 },
-  { name: "Serdang Bedagai", type: "Kabupaten", parent: "Sumatera Utara", lat: 3.3833, lng: 99.1333, zoom: 10 },
-  { name: "Simalungun", type: "Kabupaten", parent: "Sumatera Utara", lat: 2.9333, lng: 99.0, zoom: 10 },
-  { name: "Tapanuli Selatan", type: "Kabupaten", parent: "Sumatera Utara", lat: 1.5167, lng: 99.2667, zoom: 10 },
-  { name: "Tapanuli Tengah", type: "Kabupaten", parent: "Sumatera Utara", lat: 1.85, lng: 98.7, zoom: 10 },
-  { name: "Tapanuli Utara", type: "Kabupaten", parent: "Sumatera Utara", lat: 2.05, lng: 99.0167, zoom: 10 },
-  { name: "Toba", type: "Kabupaten", parent: "Sumatera Utara", lat: 2.4167, lng: 99.1667, zoom: 10 },
-  { name: "Binjai", type: "Kota", parent: "Sumatera Utara", lat: 3.6001, lng: 98.4854, zoom: 12 },
-  { name: "Gunungsitoli", type: "Kota", parent: "Sumatera Utara", lat: 1.2833, lng: 97.6167, zoom: 12 },
-  { name: "Medan", type: "Kota", parent: "Sumatera Utara", lat: 3.5952, lng: 98.6722, zoom: 12 },
-  { name: "Padangsidimpuan", type: "Kota", parent: "Sumatera Utara", lat: 1.3782, lng: 99.2725, zoom: 12 },
-  { name: "Pematangsiantar", type: "Kota", parent: "Sumatera Utara", lat: 2.9595, lng: 99.0687, zoom: 12 },
-  { name: "Sibolga", type: "Kota", parent: "Sumatera Utara", lat: 1.7427, lng: 98.7792, zoom: 12 },
-  { name: "Tanjungbalai", type: "Kota", parent: "Sumatera Utara", lat: 2.965, lng: 99.7966, zoom: 12 },
-  { name: "Tebing Tinggi", type: "Kota", parent: "Sumatera Utara", lat: 3.3285, lng: 99.1625, zoom: 12 },
+        {
+          name: "Sumatera Utara",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: 2.1154,
+          lng: 99.5451,
+          zoom: 7,
+        },
+        {
+          name: "Asahan",
+          type: "Kabupaten",
+          parent: "Sumatera Utara",
+          lat: 2.8667,
+          lng: 99.55,
+          zoom: 10,
+        },
+        {
+          name: "Batu Bara",
+          type: "Kabupaten",
+          parent: "Sumatera Utara",
+          lat: 3.1667,
+          lng: 99.5,
+          zoom: 10,
+        },
+        {
+          name: "Dairi",
+          type: "Kabupaten",
+          parent: "Sumatera Utara",
+          lat: 2.8333,
+          lng: 98.2833,
+          zoom: 10,
+        },
+        {
+          name: "Deli Serdang",
+          type: "Kabupaten",
+          parent: "Sumatera Utara",
+          lat: 3.4508,
+          lng: 98.7586,
+          zoom: 10,
+        },
+        {
+          name: "Humbang Hasundutan",
+          type: "Kabupaten",
+          parent: "Sumatera Utara",
+          lat: 2.2667,
+          lng: 98.7,
+          zoom: 10,
+        },
+        {
+          name: "Karo",
+          type: "Kabupaten",
+          parent: "Sumatera Utara",
+          lat: 3.1167,
+          lng: 98.2667,
+          zoom: 10,
+        },
+        {
+          name: "Labuhanbatu",
+          type: "Kabupaten",
+          parent: "Sumatera Utara",
+          lat: 2.25,
+          lng: 100.0,
+          zoom: 10,
+        },
+        {
+          name: "Labuhanbatu Selatan",
+          type: "Kabupaten",
+          parent: "Sumatera Utara",
+          lat: 1.9833,
+          lng: 100.0833,
+          zoom: 10,
+        },
+        {
+          name: "Labuhanbatu Utara",
+          type: "Kabupaten",
+          parent: "Sumatera Utara",
+          lat: 2.4167,
+          lng: 99.7833,
+          zoom: 10,
+        },
+        {
+          name: "Langkat",
+          type: "Kabupaten",
+          parent: "Sumatera Utara",
+          lat: 3.7667,
+          lng: 98.2833,
+          zoom: 10,
+        },
+        {
+          name: "Mandailing Natal",
+          type: "Kabupaten",
+          parent: "Sumatera Utara",
+          lat: 0.85,
+          lng: 99.55,
+          zoom: 10,
+        },
+        {
+          name: "Nias",
+          type: "Kabupaten",
+          parent: "Sumatera Utara",
+          lat: 1.15,
+          lng: 97.65,
+          zoom: 10,
+        },
+        {
+          name: "Nias Barat",
+          type: "Kabupaten",
+          parent: "Sumatera Utara",
+          lat: 1.0833,
+          lng: 97.4167,
+          zoom: 10,
+        },
+        {
+          name: "Nias Selatan",
+          type: "Kabupaten",
+          parent: "Sumatera Utara",
+          lat: 0.9,
+          lng: 97.8,
+          zoom: 10,
+        },
+        {
+          name: "Nias Utara",
+          type: "Kabupaten",
+          parent: "Sumatera Utara",
+          lat: 1.3833,
+          lng: 97.2833,
+          zoom: 10,
+        },
+        {
+          name: "Padang Lawas",
+          type: "Kabupaten",
+          parent: "Sumatera Utara",
+          lat: 1.4667,
+          lng: 99.8333,
+          zoom: 10,
+        },
+        {
+          name: "Padang Lawas Utara",
+          type: "Kabupaten",
+          parent: "Sumatera Utara",
+          lat: 1.4833,
+          lng: 99.65,
+          zoom: 10,
+        },
+        {
+          name: "Pakpak Bharat",
+          type: "Kabupaten",
+          parent: "Sumatera Utara",
+          lat: 2.5833,
+          lng: 98.25,
+          zoom: 10,
+        },
+        {
+          name: "Samosir",
+          type: "Kabupaten",
+          parent: "Sumatera Utara",
+          lat: 2.6,
+          lng: 98.7667,
+          zoom: 10,
+        },
+        {
+          name: "Serdang Bedagai",
+          type: "Kabupaten",
+          parent: "Sumatera Utara",
+          lat: 3.3833,
+          lng: 99.1333,
+          zoom: 10,
+        },
+        {
+          name: "Simalungun",
+          type: "Kabupaten",
+          parent: "Sumatera Utara",
+          lat: 2.9333,
+          lng: 99.0,
+          zoom: 10,
+        },
+        {
+          name: "Tapanuli Selatan",
+          type: "Kabupaten",
+          parent: "Sumatera Utara",
+          lat: 1.5167,
+          lng: 99.2667,
+          zoom: 10,
+        },
+        {
+          name: "Tapanuli Tengah",
+          type: "Kabupaten",
+          parent: "Sumatera Utara",
+          lat: 1.85,
+          lng: 98.7,
+          zoom: 10,
+        },
+        {
+          name: "Tapanuli Utara",
+          type: "Kabupaten",
+          parent: "Sumatera Utara",
+          lat: 2.05,
+          lng: 99.0167,
+          zoom: 10,
+        },
+        {
+          name: "Toba",
+          type: "Kabupaten",
+          parent: "Sumatera Utara",
+          lat: 2.4167,
+          lng: 99.1667,
+          zoom: 10,
+        },
+        {
+          name: "Binjai",
+          type: "Kota",
+          parent: "Sumatera Utara",
+          lat: 3.6001,
+          lng: 98.4854,
+          zoom: 12,
+        },
+        {
+          name: "Gunungsitoli",
+          type: "Kota",
+          parent: "Sumatera Utara",
+          lat: 1.2833,
+          lng: 97.6167,
+          zoom: 12,
+        },
+        {
+          name: "Medan",
+          type: "Kota",
+          parent: "Sumatera Utara",
+          lat: 3.5952,
+          lng: 98.6722,
+          zoom: 12,
+        },
+        {
+          name: "Padangsidimpuan",
+          type: "Kota",
+          parent: "Sumatera Utara",
+          lat: 1.3782,
+          lng: 99.2725,
+          zoom: 12,
+        },
+        {
+          name: "Pematangsiantar",
+          type: "Kota",
+          parent: "Sumatera Utara",
+          lat: 2.9595,
+          lng: 99.0687,
+          zoom: 12,
+        },
+        {
+          name: "Sibolga",
+          type: "Kota",
+          parent: "Sumatera Utara",
+          lat: 1.7427,
+          lng: 98.7792,
+          zoom: 12,
+        },
+        {
+          name: "Tanjungbalai",
+          type: "Kota",
+          parent: "Sumatera Utara",
+          lat: 2.965,
+          lng: 99.7966,
+          zoom: 12,
+        },
+        {
+          name: "Tebing Tinggi",
+          type: "Kota",
+          parent: "Sumatera Utara",
+          lat: 3.3285,
+          lng: 99.1625,
+          zoom: 12,
+        },
 
-  { name: "Sumatera Barat", type: "Provinsi", parent: "Indonesia", lat: -0.7399, lng: 100.8, zoom: 8 },
-  { name: "Agam", type: "Kabupaten", parent: "Sumatera Barat", lat: -0.2833, lng: 100.1667, zoom: 10 },
-  { name: "Dharmasraya", type: "Kabupaten", parent: "Sumatera Barat", lat: -1.05, lng: 101.4667, zoom: 10 },
-  { name: "Kepulauan Mentawai", type: "Kabupaten", parent: "Sumatera Barat", lat: -2.0667, lng: 99.6, zoom: 10 },
-  { name: "Lima Puluh Kota", type: "Kabupaten", parent: "Sumatera Barat", lat: -0.1833, lng: 100.5833, zoom: 10 },
-  { name: "Padang Pariaman", type: "Kabupaten", parent: "Sumatera Barat", lat: -0.6333, lng: 100.2833, zoom: 10 },
-  { name: "Pasaman", type: "Kabupaten", parent: "Sumatera Barat", lat: 0.4333, lng: 100.0667, zoom: 10 },
-  { name: "Pasaman Barat", type: "Kabupaten", parent: "Sumatera Barat", lat: 0.25, lng: 99.75, zoom: 10 },
-  { name: "Pesisir Selatan", type: "Kabupaten", parent: "Sumatera Barat", lat: -1.5333, lng: 100.75, zoom: 10 },
-  { name: "Sijunjung", type: "Kabupaten", parent: "Sumatera Barat", lat: -0.7, lng: 101.0333, zoom: 10 },
-  { name: "Solok", type: "Kabupaten", parent: "Sumatera Barat", lat: -1.0333, lng: 100.7833, zoom: 10 },
-  { name: "Solok Selatan", type: "Kabupaten", parent: "Sumatera Barat", lat: -1.4833, lng: 101.2833, zoom: 10 },
-  { name: "Tanah Datar", type: "Kabupaten", parent: "Sumatera Barat", lat: -0.4667, lng: 100.5833, zoom: 10 },
-  { name: "Bukittinggi", type: "Kota", parent: "Sumatera Barat", lat: -0.3056, lng: 100.3692, zoom: 12 },
-  { name: "Padang", type: "Kota", parent: "Sumatera Barat", lat: -0.9471, lng: 100.4172, zoom: 12 },
-  { name: "Padang Panjang", type: "Kota", parent: "Sumatera Barat", lat: -0.4667, lng: 100.4, zoom: 12 },
-  { name: "Pariaman", type: "Kota", parent: "Sumatera Barat", lat: -0.6269, lng: 100.12, zoom: 12 },
-  { name: "Payakumbuh", type: "Kota", parent: "Sumatera Barat", lat: -0.2203, lng: 100.6301, zoom: 12 },
-  { name: "Sawahlunto", type: "Kota", parent: "Sumatera Barat", lat: -0.6833, lng: 100.7667, zoom: 12 },
-  { name: "Solok", type: "Kota", parent: "Sumatera Barat", lat: -0.8222, lng: 100.6586, zoom: 12 },
+        {
+          name: "Sumatera Barat",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: -0.7399,
+          lng: 100.8,
+          zoom: 8,
+        },
+        {
+          name: "Agam",
+          type: "Kabupaten",
+          parent: "Sumatera Barat",
+          lat: -0.2833,
+          lng: 100.1667,
+          zoom: 10,
+        },
+        {
+          name: "Dharmasraya",
+          type: "Kabupaten",
+          parent: "Sumatera Barat",
+          lat: -1.05,
+          lng: 101.4667,
+          zoom: 10,
+        },
+        {
+          name: "Kepulauan Mentawai",
+          type: "Kabupaten",
+          parent: "Sumatera Barat",
+          lat: -2.0667,
+          lng: 99.6,
+          zoom: 10,
+        },
+        {
+          name: "Lima Puluh Kota",
+          type: "Kabupaten",
+          parent: "Sumatera Barat",
+          lat: -0.1833,
+          lng: 100.5833,
+          zoom: 10,
+        },
+        {
+          name: "Padang Pariaman",
+          type: "Kabupaten",
+          parent: "Sumatera Barat",
+          lat: -0.6333,
+          lng: 100.2833,
+          zoom: 10,
+        },
+        {
+          name: "Pasaman",
+          type: "Kabupaten",
+          parent: "Sumatera Barat",
+          lat: 0.4333,
+          lng: 100.0667,
+          zoom: 10,
+        },
+        {
+          name: "Pasaman Barat",
+          type: "Kabupaten",
+          parent: "Sumatera Barat",
+          lat: 0.25,
+          lng: 99.75,
+          zoom: 10,
+        },
+        {
+          name: "Pesisir Selatan",
+          type: "Kabupaten",
+          parent: "Sumatera Barat",
+          lat: -1.5333,
+          lng: 100.75,
+          zoom: 10,
+        },
+        {
+          name: "Sijunjung",
+          type: "Kabupaten",
+          parent: "Sumatera Barat",
+          lat: -0.7,
+          lng: 101.0333,
+          zoom: 10,
+        },
+        {
+          name: "Solok",
+          type: "Kabupaten",
+          parent: "Sumatera Barat",
+          lat: -1.0333,
+          lng: 100.7833,
+          zoom: 10,
+        },
+        {
+          name: "Solok Selatan",
+          type: "Kabupaten",
+          parent: "Sumatera Barat",
+          lat: -1.4833,
+          lng: 101.2833,
+          zoom: 10,
+        },
+        {
+          name: "Tanah Datar",
+          type: "Kabupaten",
+          parent: "Sumatera Barat",
+          lat: -0.4667,
+          lng: 100.5833,
+          zoom: 10,
+        },
+        {
+          name: "Bukittinggi",
+          type: "Kota",
+          parent: "Sumatera Barat",
+          lat: -0.3056,
+          lng: 100.3692,
+          zoom: 12,
+        },
+        {
+          name: "Padang",
+          type: "Kota",
+          parent: "Sumatera Barat",
+          lat: -0.9471,
+          lng: 100.4172,
+          zoom: 12,
+        },
+        {
+          name: "Padang Panjang",
+          type: "Kota",
+          parent: "Sumatera Barat",
+          lat: -0.4667,
+          lng: 100.4,
+          zoom: 12,
+        },
+        {
+          name: "Pariaman",
+          type: "Kota",
+          parent: "Sumatera Barat",
+          lat: -0.6269,
+          lng: 100.12,
+          zoom: 12,
+        },
+        {
+          name: "Payakumbuh",
+          type: "Kota",
+          parent: "Sumatera Barat",
+          lat: -0.2203,
+          lng: 100.6301,
+          zoom: 12,
+        },
+        {
+          name: "Sawahlunto",
+          type: "Kota",
+          parent: "Sumatera Barat",
+          lat: -0.6833,
+          lng: 100.7667,
+          zoom: 12,
+        },
+        {
+          name: "Solok",
+          type: "Kota",
+          parent: "Sumatera Barat",
+          lat: -0.8222,
+          lng: 100.6586,
+          zoom: 12,
+        },
 
-  { name: "Riau", type: "Provinsi", parent: "Indonesia", lat: 0.2933, lng: 101.7068, zoom: 7 },
-  { name: "Bengkalis", type: "Kabupaten", parent: "Riau", lat: 1.4667, lng: 102.1167, zoom: 10 },
-  { name: "Indragiri Hilir", type: "Kabupaten", parent: "Riau", lat: -0.3333, lng: 103.1667, zoom: 10 },
-  { name: "Indragiri Hulu", type: "Kabupaten", parent: "Riau", lat: -0.5667, lng: 102.3167, zoom: 10 },
-  { name: "Kampar", type: "Kabupaten", parent: "Riau", lat: 0.35, lng: 101.0833, zoom: 10 },
-  { name: "Kepulauan Meranti", type: "Kabupaten", parent: "Riau", lat: 0.9833, lng: 102.7167, zoom: 10 },
-  { name: "Kuantan Singingi", type: "Kabupaten", parent: "Riau", lat: -0.5167, lng: 101.55, zoom: 10 },
-  { name: "Pelalawan", type: "Kabupaten", parent: "Riau", lat: 0.25, lng: 102.2, zoom: 10 },
-  { name: "Rokan Hilir", type: "Kabupaten", parent: "Riau", lat: 2.1667, lng: 100.8333, zoom: 10 },
-  { name: "Rokan Hulu", type: "Kabupaten", parent: "Riau", lat: 0.8833, lng: 100.4333, zoom: 10 },
-  { name: "Siak", type: "Kabupaten", parent: "Riau", lat: 0.8, lng: 102.05, zoom: 10 },
-  { name: "Dumai", type: "Kota", parent: "Riau", lat: 1.6667, lng: 101.45, zoom: 12 },
-  { name: "Pekanbaru", type: "Kota", parent: "Riau", lat: 0.5071, lng: 101.4478, zoom: 12 },
+        {
+          name: "Riau",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: 0.2933,
+          lng: 101.7068,
+          zoom: 7,
+        },
+        {
+          name: "Bengkalis",
+          type: "Kabupaten",
+          parent: "Riau",
+          lat: 1.4667,
+          lng: 102.1167,
+          zoom: 10,
+        },
+        {
+          name: "Indragiri Hilir",
+          type: "Kabupaten",
+          parent: "Riau",
+          lat: -0.3333,
+          lng: 103.1667,
+          zoom: 10,
+        },
+        {
+          name: "Indragiri Hulu",
+          type: "Kabupaten",
+          parent: "Riau",
+          lat: -0.5667,
+          lng: 102.3167,
+          zoom: 10,
+        },
+        {
+          name: "Kampar",
+          type: "Kabupaten",
+          parent: "Riau",
+          lat: 0.35,
+          lng: 101.0833,
+          zoom: 10,
+        },
+        {
+          name: "Kepulauan Meranti",
+          type: "Kabupaten",
+          parent: "Riau",
+          lat: 0.9833,
+          lng: 102.7167,
+          zoom: 10,
+        },
+        {
+          name: "Kuantan Singingi",
+          type: "Kabupaten",
+          parent: "Riau",
+          lat: -0.5167,
+          lng: 101.55,
+          zoom: 10,
+        },
+        {
+          name: "Pelalawan",
+          type: "Kabupaten",
+          parent: "Riau",
+          lat: 0.25,
+          lng: 102.2,
+          zoom: 10,
+        },
+        {
+          name: "Rokan Hilir",
+          type: "Kabupaten",
+          parent: "Riau",
+          lat: 2.1667,
+          lng: 100.8333,
+          zoom: 10,
+        },
+        {
+          name: "Rokan Hulu",
+          type: "Kabupaten",
+          parent: "Riau",
+          lat: 0.8833,
+          lng: 100.4333,
+          zoom: 10,
+        },
+        {
+          name: "Siak",
+          type: "Kabupaten",
+          parent: "Riau",
+          lat: 0.8,
+          lng: 102.05,
+          zoom: 10,
+        },
+        {
+          name: "Dumai",
+          type: "Kota",
+          parent: "Riau",
+          lat: 1.6667,
+          lng: 101.45,
+          zoom: 12,
+        },
+        {
+          name: "Pekanbaru",
+          type: "Kota",
+          parent: "Riau",
+          lat: 0.5071,
+          lng: 101.4478,
+          zoom: 12,
+        },
 
-  { name: "Kepulauan Riau", type: "Provinsi", parent: "Indonesia", lat: 3.9457, lng: 108.1429, zoom: 7 },
-  { name: "Bintan", type: "Kabupaten", parent: "Kepulauan Riau", lat: 1.0667, lng: 104.4667, zoom: 10 },
-  { name: "Karimun", type: "Kabupaten", parent: "Kepulauan Riau", lat: 0.9833, lng: 103.4333, zoom: 10 },
-  { name: "Kepulauan Anambas", type: "Kabupaten", parent: "Kepulauan Riau", lat: 3.2333, lng: 106.2333, zoom: 10 },
-  { name: "Lingga", type: "Kabupaten", parent: "Kepulauan Riau", lat: -0.2, lng: 104.6167, zoom: 10 },
-  { name: "Natuna", type: "Kabupaten", parent: "Kepulauan Riau", lat: 3.9333, lng: 108.3833, zoom: 10 },
-  { name: "Batam", type: "Kota", parent: "Kepulauan Riau", lat: 1.0456, lng: 104.0305, zoom: 11 },
-  { name: "Tanjungpinang", type: "Kota", parent: "Kepulauan Riau", lat: 0.9167, lng: 104.45, zoom: 12 },
+        {
+          name: "Kepulauan Riau",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: 3.9457,
+          lng: 108.1429,
+          zoom: 7,
+        },
+        {
+          name: "Bintan",
+          type: "Kabupaten",
+          parent: "Kepulauan Riau",
+          lat: 1.0667,
+          lng: 104.4667,
+          zoom: 10,
+        },
+        {
+          name: "Karimun",
+          type: "Kabupaten",
+          parent: "Kepulauan Riau",
+          lat: 0.9833,
+          lng: 103.4333,
+          zoom: 10,
+        },
+        {
+          name: "Kepulauan Anambas",
+          type: "Kabupaten",
+          parent: "Kepulauan Riau",
+          lat: 3.2333,
+          lng: 106.2333,
+          zoom: 10,
+        },
+        {
+          name: "Lingga",
+          type: "Kabupaten",
+          parent: "Kepulauan Riau",
+          lat: -0.2,
+          lng: 104.6167,
+          zoom: 10,
+        },
+        {
+          name: "Natuna",
+          type: "Kabupaten",
+          parent: "Kepulauan Riau",
+          lat: 3.9333,
+          lng: 108.3833,
+          zoom: 10,
+        },
+        {
+          name: "Batam",
+          type: "Kota",
+          parent: "Kepulauan Riau",
+          lat: 1.0456,
+          lng: 104.0305,
+          zoom: 11,
+        },
+        {
+          name: "Tanjungpinang",
+          type: "Kota",
+          parent: "Kepulauan Riau",
+          lat: 0.9167,
+          lng: 104.45,
+          zoom: 12,
+        },
 
-  { name: "Jambi", type: "Provinsi", parent: "Indonesia", lat: -1.6101, lng: 103.6131, zoom: 8 },
-  { name: "Batanghari", type: "Kabupaten", parent: "Jambi", lat: -1.75, lng: 103.1167, zoom: 10 },
-  { name: "Bungo", type: "Kabupaten", parent: "Jambi", lat: -1.5, lng: 102.1167, zoom: 10 },
-  { name: "Kerinci", type: "Kabupaten", parent: "Jambi", lat: -2.0667, lng: 101.4833, zoom: 10 },
-  { name: "Merangin", type: "Kabupaten", parent: "Jambi", lat: -2.0667, lng: 102.1833, zoom: 10 },
-  { name: "Muaro Jambi", type: "Kabupaten", parent: "Jambi", lat: -1.6, lng: 103.8, zoom: 10 },
-  { name: "Sarolangun", type: "Kabupaten", parent: "Jambi", lat: -2.3, lng: 102.65, zoom: 10 },
-  { name: "Tanjung Jabung Barat", type: "Kabupaten", parent: "Jambi", lat: -1.1667, lng: 103.2833, zoom: 10 },
-  { name: "Tanjung Jabung Timur", type: "Kabupaten", parent: "Jambi", lat: -1.1333, lng: 103.9, zoom: 10 },
-  { name: "Tebo", type: "Kabupaten", parent: "Jambi", lat: -1.4667, lng: 102.4333, zoom: 10 },
-  { name: "Jambi", type: "Kota", parent: "Jambi", lat: -1.6099, lng: 103.6073, zoom: 12 },
-  { name: "Sungai Penuh", type: "Kota", parent: "Jambi", lat: -2.0667, lng: 101.3833, zoom: 12 },
+        {
+          name: "Jambi",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: -1.6101,
+          lng: 103.6131,
+          zoom: 8,
+        },
+        {
+          name: "Batanghari",
+          type: "Kabupaten",
+          parent: "Jambi",
+          lat: -1.75,
+          lng: 103.1167,
+          zoom: 10,
+        },
+        {
+          name: "Bungo",
+          type: "Kabupaten",
+          parent: "Jambi",
+          lat: -1.5,
+          lng: 102.1167,
+          zoom: 10,
+        },
+        {
+          name: "Kerinci",
+          type: "Kabupaten",
+          parent: "Jambi",
+          lat: -2.0667,
+          lng: 101.4833,
+          zoom: 10,
+        },
+        {
+          name: "Merangin",
+          type: "Kabupaten",
+          parent: "Jambi",
+          lat: -2.0667,
+          lng: 102.1833,
+          zoom: 10,
+        },
+        {
+          name: "Muaro Jambi",
+          type: "Kabupaten",
+          parent: "Jambi",
+          lat: -1.6,
+          lng: 103.8,
+          zoom: 10,
+        },
+        {
+          name: "Sarolangun",
+          type: "Kabupaten",
+          parent: "Jambi",
+          lat: -2.3,
+          lng: 102.65,
+          zoom: 10,
+        },
+        {
+          name: "Tanjung Jabung Barat",
+          type: "Kabupaten",
+          parent: "Jambi",
+          lat: -1.1667,
+          lng: 103.2833,
+          zoom: 10,
+        },
+        {
+          name: "Tanjung Jabung Timur",
+          type: "Kabupaten",
+          parent: "Jambi",
+          lat: -1.1333,
+          lng: 103.9,
+          zoom: 10,
+        },
+        {
+          name: "Tebo",
+          type: "Kabupaten",
+          parent: "Jambi",
+          lat: -1.4667,
+          lng: 102.4333,
+          zoom: 10,
+        },
+        {
+          name: "Jambi",
+          type: "Kota",
+          parent: "Jambi",
+          lat: -1.6099,
+          lng: 103.6073,
+          zoom: 12,
+        },
+        {
+          name: "Sungai Penuh",
+          type: "Kota",
+          parent: "Jambi",
+          lat: -2.0667,
+          lng: 101.3833,
+          zoom: 12,
+        },
 
-  { name: "Sumatera Selatan", type: "Provinsi", parent: "Indonesia", lat: -3.3194, lng: 104.9145, zoom: 7 },
-  { name: "Banyuasin", type: "Kabupaten", parent: "Sumatera Selatan", lat: -2.8833, lng: 104.3833, zoom: 10 },
-  { name: "Empat Lawang", type: "Kabupaten", parent: "Sumatera Selatan", lat: -3.7667, lng: 103.0667, zoom: 10 },
-  { name: "Lahat", type: "Kabupaten", parent: "Sumatera Selatan", lat: -3.7833, lng: 103.5333, zoom: 10 },
-  { name: "Muara Enim", type: "Kabupaten", parent: "Sumatera Selatan", lat: -3.65, lng: 103.7833, zoom: 10 },
-  { name: "Musi Banyuasin", type: "Kabupaten", parent: "Sumatera Selatan", lat: -2.4167, lng: 103.85, zoom: 10 },
-  { name: "Musi Rawas", type: "Kabupaten", parent: "Sumatera Selatan", lat: -3.1333, lng: 103.1167, zoom: 10 },
-  { name: "Musi Rawas Utara", type: "Kabupaten", parent: "Sumatera Selatan", lat: -2.65, lng: 102.9833, zoom: 10 },
-  { name: "Ogan Ilir", type: "Kabupaten", parent: "Sumatera Selatan", lat: -3.3667, lng: 104.65, zoom: 10 },
-  { name: "Ogan Komering Ilir", type: "Kabupaten", parent: "Sumatera Selatan", lat: -3.3833, lng: 105.3333, zoom: 10 },
-  { name: "Ogan Komering Ulu", type: "Kabupaten", parent: "Sumatera Selatan", lat: -4.1333, lng: 104.1667, zoom: 10 },
-  { name: "Ogan Komering Ulu Selatan", type: "Kabupaten", parent: "Sumatera Selatan", lat: -4.55, lng: 103.9333, zoom: 10 },
-  { name: "Ogan Komering Ulu Timur", type: "Kabupaten", parent: "Sumatera Selatan", lat: -4.1167, lng: 104.5833, zoom: 10 },
-  { name: "Penukal Abab Lematang Ilir", type: "Kabupaten", parent: "Sumatera Selatan", lat: -3.2167, lng: 103.8833, zoom: 10 },
-  { name: "Lubuklinggau", type: "Kota", parent: "Sumatera Selatan", lat: -3.295, lng: 102.8619, zoom: 12 },
-  { name: "Pagar Alam", type: "Kota", parent: "Sumatera Selatan", lat: -4.0286, lng: 103.235, zoom: 12 },
-  { name: "Palembang", type: "Kota", parent: "Sumatera Selatan", lat: -2.9761, lng: 104.7754, zoom: 12 },
-  { name: "Prabumulih", type: "Kota", parent: "Sumatera Selatan", lat: -3.4328, lng: 104.2358, zoom: 12 },
+        {
+          name: "Sumatera Selatan",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: -3.3194,
+          lng: 104.9145,
+          zoom: 7,
+        },
+        {
+          name: "Banyuasin",
+          type: "Kabupaten",
+          parent: "Sumatera Selatan",
+          lat: -2.8833,
+          lng: 104.3833,
+          zoom: 10,
+        },
+        {
+          name: "Empat Lawang",
+          type: "Kabupaten",
+          parent: "Sumatera Selatan",
+          lat: -3.7667,
+          lng: 103.0667,
+          zoom: 10,
+        },
+        {
+          name: "Lahat",
+          type: "Kabupaten",
+          parent: "Sumatera Selatan",
+          lat: -3.7833,
+          lng: 103.5333,
+          zoom: 10,
+        },
+        {
+          name: "Muara Enim",
+          type: "Kabupaten",
+          parent: "Sumatera Selatan",
+          lat: -3.65,
+          lng: 103.7833,
+          zoom: 10,
+        },
+        {
+          name: "Musi Banyuasin",
+          type: "Kabupaten",
+          parent: "Sumatera Selatan",
+          lat: -2.4167,
+          lng: 103.85,
+          zoom: 10,
+        },
+        {
+          name: "Musi Rawas",
+          type: "Kabupaten",
+          parent: "Sumatera Selatan",
+          lat: -3.1333,
+          lng: 103.1167,
+          zoom: 10,
+        },
+        {
+          name: "Musi Rawas Utara",
+          type: "Kabupaten",
+          parent: "Sumatera Selatan",
+          lat: -2.65,
+          lng: 102.9833,
+          zoom: 10,
+        },
+        {
+          name: "Ogan Ilir",
+          type: "Kabupaten",
+          parent: "Sumatera Selatan",
+          lat: -3.3667,
+          lng: 104.65,
+          zoom: 10,
+        },
+        {
+          name: "Ogan Komering Ilir",
+          type: "Kabupaten",
+          parent: "Sumatera Selatan",
+          lat: -3.3833,
+          lng: 105.3333,
+          zoom: 10,
+        },
+        {
+          name: "Ogan Komering Ulu",
+          type: "Kabupaten",
+          parent: "Sumatera Selatan",
+          lat: -4.1333,
+          lng: 104.1667,
+          zoom: 10,
+        },
+        {
+          name: "Ogan Komering Ulu Selatan",
+          type: "Kabupaten",
+          parent: "Sumatera Selatan",
+          lat: -4.55,
+          lng: 103.9333,
+          zoom: 10,
+        },
+        {
+          name: "Ogan Komering Ulu Timur",
+          type: "Kabupaten",
+          parent: "Sumatera Selatan",
+          lat: -4.1167,
+          lng: 104.5833,
+          zoom: 10,
+        },
+        {
+          name: "Penukal Abab Lematang Ilir",
+          type: "Kabupaten",
+          parent: "Sumatera Selatan",
+          lat: -3.2167,
+          lng: 103.8833,
+          zoom: 10,
+        },
+        {
+          name: "Lubuklinggau",
+          type: "Kota",
+          parent: "Sumatera Selatan",
+          lat: -3.295,
+          lng: 102.8619,
+          zoom: 12,
+        },
+        {
+          name: "Pagar Alam",
+          type: "Kota",
+          parent: "Sumatera Selatan",
+          lat: -4.0286,
+          lng: 103.235,
+          zoom: 12,
+        },
+        {
+          name: "Palembang",
+          type: "Kota",
+          parent: "Sumatera Selatan",
+          lat: -2.9761,
+          lng: 104.7754,
+          zoom: 12,
+        },
+        {
+          name: "Prabumulih",
+          type: "Kota",
+          parent: "Sumatera Selatan",
+          lat: -3.4328,
+          lng: 104.2358,
+          zoom: 12,
+        },
 
-  { name: "Bengkulu", type: "Provinsi", parent: "Indonesia", lat: -3.7928, lng: 102.2608, zoom: 8 },
-  { name: "Bengkulu Selatan", type: "Kabupaten", parent: "Bengkulu", lat: -4.35, lng: 103.0333, zoom: 10 },
-  { name: "Bengkulu Tengah", type: "Kabupaten", parent: "Bengkulu", lat: -3.7167, lng: 102.4167, zoom: 10 },
-  { name: "Bengkulu Utara", type: "Kabupaten", parent: "Bengkulu", lat: -3.4333, lng: 102.1833, zoom: 10 },
-  { name: "Kaur", type: "Kabupaten", parent: "Bengkulu", lat: -4.7667, lng: 103.35, zoom: 10 },
-  { name: "Kepahiang", type: "Kabupaten", parent: "Bengkulu", lat: -3.65, lng: 102.5833, zoom: 10 },
-  { name: "Lebong", type: "Kabupaten", parent: "Bengkulu", lat: -3.1833, lng: 102.2333, zoom: 10 },
-  { name: "Mukomuko", type: "Kabupaten", parent: "Bengkulu", lat: -2.6, lng: 101.1833, zoom: 10 },
-  { name: "Rejang Lebong", type: "Kabupaten", parent: "Bengkulu", lat: -3.4667, lng: 102.5333, zoom: 10 },
-  { name: "Seluma", type: "Kabupaten", parent: "Bengkulu", lat: -4.0833, lng: 102.6333, zoom: 10 },
-  { name: "Bengkulu", type: "Kota", parent: "Bengkulu", lat: -3.7956, lng: 102.2592, zoom: 12 },
+        {
+          name: "Bengkulu",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: -3.7928,
+          lng: 102.2608,
+          zoom: 8,
+        },
+        {
+          name: "Bengkulu Selatan",
+          type: "Kabupaten",
+          parent: "Bengkulu",
+          lat: -4.35,
+          lng: 103.0333,
+          zoom: 10,
+        },
+        {
+          name: "Bengkulu Tengah",
+          type: "Kabupaten",
+          parent: "Bengkulu",
+          lat: -3.7167,
+          lng: 102.4167,
+          zoom: 10,
+        },
+        {
+          name: "Bengkulu Utara",
+          type: "Kabupaten",
+          parent: "Bengkulu",
+          lat: -3.4333,
+          lng: 102.1833,
+          zoom: 10,
+        },
+        {
+          name: "Kaur",
+          type: "Kabupaten",
+          parent: "Bengkulu",
+          lat: -4.7667,
+          lng: 103.35,
+          zoom: 10,
+        },
+        {
+          name: "Kepahiang",
+          type: "Kabupaten",
+          parent: "Bengkulu",
+          lat: -3.65,
+          lng: 102.5833,
+          zoom: 10,
+        },
+        {
+          name: "Lebong",
+          type: "Kabupaten",
+          parent: "Bengkulu",
+          lat: -3.1833,
+          lng: 102.2333,
+          zoom: 10,
+        },
+        {
+          name: "Mukomuko",
+          type: "Kabupaten",
+          parent: "Bengkulu",
+          lat: -2.6,
+          lng: 101.1833,
+          zoom: 10,
+        },
+        {
+          name: "Rejang Lebong",
+          type: "Kabupaten",
+          parent: "Bengkulu",
+          lat: -3.4667,
+          lng: 102.5333,
+          zoom: 10,
+        },
+        {
+          name: "Seluma",
+          type: "Kabupaten",
+          parent: "Bengkulu",
+          lat: -4.0833,
+          lng: 102.6333,
+          zoom: 10,
+        },
+        {
+          name: "Bengkulu",
+          type: "Kota",
+          parent: "Bengkulu",
+          lat: -3.7956,
+          lng: 102.2592,
+          zoom: 12,
+        },
 
-  { name: "Lampung", type: "Provinsi", parent: "Indonesia", lat: -4.5586, lng: 105.4068, zoom: 8 },
-  { name: "Lampung Barat", type: "Kabupaten", parent: "Lampung", lat: -5.0333, lng: 104.0667, zoom: 10 },
-  { name: "Lampung Selatan", type: "Kabupaten", parent: "Lampung", lat: -5.5833, lng: 105.5833, zoom: 10 },
-  { name: "Lampung Tengah", type: "Kabupaten", parent: "Lampung", lat: -4.8667, lng: 105.2833, zoom: 10 },
-  { name: "Lampung Timur", type: "Kabupaten", parent: "Lampung", lat: -5.1167, lng: 105.6833, zoom: 10 },
-  { name: "Lampung Utara", type: "Kabupaten", parent: "Lampung", lat: -4.8333, lng: 104.8833, zoom: 10 },
-  { name: "Mesuji", type: "Kabupaten", parent: "Lampung", lat: -4.0333, lng: 105.35, zoom: 10 },
-  { name: "Pesawaran", type: "Kabupaten", parent: "Lampung", lat: -5.45, lng: 105.0667, zoom: 10 },
-  { name: "Pesisir Barat", type: "Kabupaten", parent: "Lampung", lat: -5.1833, lng: 103.9333, zoom: 10 },
-  { name: "Pringsewu", type: "Kabupaten", parent: "Lampung", lat: -5.35, lng: 104.9667, zoom: 10 },
-  { name: "Tanggamus", type: "Kabupaten", parent: "Lampung", lat: -5.45, lng: 104.6167, zoom: 10 },
-  { name: "Tulang Bawang", type: "Kabupaten", parent: "Lampung", lat: -4.4667, lng: 105.25, zoom: 10 },
-  { name: "Tulang Bawang Barat", type: "Kabupaten", parent: "Lampung", lat: -4.4333, lng: 105.0333, zoom: 10 },
-  { name: "Way Kanan", type: "Kabupaten", parent: "Lampung", lat: -4.4667, lng: 104.6833, zoom: 10 },
-  { name: "Bandar Lampung", type: "Kota", parent: "Lampung", lat: -5.3971, lng: 105.2668, zoom: 12 },
-  { name: "Metro", type: "Kota", parent: "Lampung", lat: -5.1131, lng: 105.3067, zoom: 12 },
+        {
+          name: "Lampung",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: -4.5586,
+          lng: 105.4068,
+          zoom: 8,
+        },
+        {
+          name: "Lampung Barat",
+          type: "Kabupaten",
+          parent: "Lampung",
+          lat: -5.0333,
+          lng: 104.0667,
+          zoom: 10,
+        },
+        {
+          name: "Lampung Selatan",
+          type: "Kabupaten",
+          parent: "Lampung",
+          lat: -5.5833,
+          lng: 105.5833,
+          zoom: 10,
+        },
+        {
+          name: "Lampung Tengah",
+          type: "Kabupaten",
+          parent: "Lampung",
+          lat: -4.8667,
+          lng: 105.2833,
+          zoom: 10,
+        },
+        {
+          name: "Lampung Timur",
+          type: "Kabupaten",
+          parent: "Lampung",
+          lat: -5.1167,
+          lng: 105.6833,
+          zoom: 10,
+        },
+        {
+          name: "Lampung Utara",
+          type: "Kabupaten",
+          parent: "Lampung",
+          lat: -4.8333,
+          lng: 104.8833,
+          zoom: 10,
+        },
+        {
+          name: "Mesuji",
+          type: "Kabupaten",
+          parent: "Lampung",
+          lat: -4.0333,
+          lng: 105.35,
+          zoom: 10,
+        },
+        {
+          name: "Pesawaran",
+          type: "Kabupaten",
+          parent: "Lampung",
+          lat: -5.45,
+          lng: 105.0667,
+          zoom: 10,
+        },
+        {
+          name: "Pesisir Barat",
+          type: "Kabupaten",
+          parent: "Lampung",
+          lat: -5.1833,
+          lng: 103.9333,
+          zoom: 10,
+        },
+        {
+          name: "Pringsewu",
+          type: "Kabupaten",
+          parent: "Lampung",
+          lat: -5.35,
+          lng: 104.9667,
+          zoom: 10,
+        },
+        {
+          name: "Tanggamus",
+          type: "Kabupaten",
+          parent: "Lampung",
+          lat: -5.45,
+          lng: 104.6167,
+          zoom: 10,
+        },
+        {
+          name: "Tulang Bawang",
+          type: "Kabupaten",
+          parent: "Lampung",
+          lat: -4.4667,
+          lng: 105.25,
+          zoom: 10,
+        },
+        {
+          name: "Tulang Bawang Barat",
+          type: "Kabupaten",
+          parent: "Lampung",
+          lat: -4.4333,
+          lng: 105.0333,
+          zoom: 10,
+        },
+        {
+          name: "Way Kanan",
+          type: "Kabupaten",
+          parent: "Lampung",
+          lat: -4.4667,
+          lng: 104.6833,
+          zoom: 10,
+        },
+        {
+          name: "Bandar Lampung",
+          type: "Kota",
+          parent: "Lampung",
+          lat: -5.3971,
+          lng: 105.2668,
+          zoom: 12,
+        },
+        {
+          name: "Metro",
+          type: "Kota",
+          parent: "Lampung",
+          lat: -5.1131,
+          lng: 105.3067,
+          zoom: 12,
+        },
 
-  { name: "Kepulauan Bangka Belitung", type: "Provinsi", parent: "Indonesia", lat: -2.7411, lng: 106.4406, zoom: 8 },
-  { name: "Bangka", type: "Kabupaten", parent: "Kepulauan Bangka Belitung", lat: -1.9167, lng: 105.9333, zoom: 10 },
-  { name: "Bangka Barat", type: "Kabupaten", parent: "Kepulauan Bangka Belitung", lat: -1.9667, lng: 105.4, zoom: 10 },
-  { name: "Bangka Selatan", type: "Kabupaten", parent: "Kepulauan Bangka Belitung", lat: -2.75, lng: 106.0833, zoom: 10 },
-  { name: "Bangka Tengah", type: "Kabupaten", parent: "Kepulauan Bangka Belitung", lat: -2.35, lng: 106.1333, zoom: 10 },
-  { name: "Belitung", type: "Kabupaten", parent: "Kepulauan Bangka Belitung", lat: -2.8667, lng: 107.8833, zoom: 10 },
-  { name: "Belitung Timur", type: "Kabupaten", parent: "Kepulauan Bangka Belitung", lat: -2.9667, lng: 108.15, zoom: 10 },
-  { name: "Pangkalpinang", type: "Kota", parent: "Kepulauan Bangka Belitung", lat: -2.1316, lng: 106.1069, zoom: 12 },
+        {
+          name: "Kepulauan Bangka Belitung",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: -2.7411,
+          lng: 106.4406,
+          zoom: 8,
+        },
+        {
+          name: "Bangka",
+          type: "Kabupaten",
+          parent: "Kepulauan Bangka Belitung",
+          lat: -1.9167,
+          lng: 105.9333,
+          zoom: 10,
+        },
+        {
+          name: "Bangka Barat",
+          type: "Kabupaten",
+          parent: "Kepulauan Bangka Belitung",
+          lat: -1.9667,
+          lng: 105.4,
+          zoom: 10,
+        },
+        {
+          name: "Bangka Selatan",
+          type: "Kabupaten",
+          parent: "Kepulauan Bangka Belitung",
+          lat: -2.75,
+          lng: 106.0833,
+          zoom: 10,
+        },
+        {
+          name: "Bangka Tengah",
+          type: "Kabupaten",
+          parent: "Kepulauan Bangka Belitung",
+          lat: -2.35,
+          lng: 106.1333,
+          zoom: 10,
+        },
+        {
+          name: "Belitung",
+          type: "Kabupaten",
+          parent: "Kepulauan Bangka Belitung",
+          lat: -2.8667,
+          lng: 107.8833,
+          zoom: 10,
+        },
+        {
+          name: "Belitung Timur",
+          type: "Kabupaten",
+          parent: "Kepulauan Bangka Belitung",
+          lat: -2.9667,
+          lng: 108.15,
+          zoom: 10,
+        },
+        {
+          name: "Pangkalpinang",
+          type: "Kota",
+          parent: "Kepulauan Bangka Belitung",
+          lat: -2.1316,
+          lng: 106.1069,
+          zoom: 12,
+        },
 
-  // Jawa
-  { name: "DKI Jakarta", type: "Provinsi", parent: "Indonesia", lat: -6.2088, lng: 106.8456, zoom: 11 },
-  { name: "Kepulauan Seribu", type: "Kabupaten", parent: "DKI Jakarta", lat: -5.6085, lng: 106.565, zoom: 10 },
-  { name: "Jakarta Pusat", type: "Kota", parent: "DKI Jakarta", lat: -6.1862, lng: 106.8341, zoom: 12 },
-  { name: "Jakarta Utara", type: "Kota", parent: "DKI Jakarta", lat: -6.1214, lng: 106.9004, zoom: 12 },
-  { name: "Jakarta Barat", type: "Kota", parent: "DKI Jakarta", lat: -6.1683, lng: 106.7588, zoom: 12 },
-  { name: "Jakarta Selatan", type: "Kota", parent: "DKI Jakarta", lat: -6.2615, lng: 106.8106, zoom: 12 },
-  { name: "Kemang", type: "Kecamatan", parent: "Jakarta Selatan, DKI Jakarta", lat: -6.2652, lng: 106.8215, zoom: 15 },
-  { name: "Jakarta Timur", type: "Kota", parent: "DKI Jakarta", lat: -6.225, lng: 106.9004, zoom: 12 },
+        // Jawa
+        {
+          name: "DKI Jakarta",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: -6.2088,
+          lng: 106.8456,
+          zoom: 11,
+        },
+        {
+          name: "Kepulauan Seribu",
+          type: "Kabupaten",
+          parent: "DKI Jakarta",
+          lat: -5.6085,
+          lng: 106.565,
+          zoom: 10,
+        },
+        {
+          name: "Jakarta Pusat",
+          type: "Kota",
+          parent: "DKI Jakarta",
+          lat: -6.1862,
+          lng: 106.8341,
+          zoom: 12,
+        },
+        {
+          name: "Jakarta Utara",
+          type: "Kota",
+          parent: "DKI Jakarta",
+          lat: -6.1214,
+          lng: 106.9004,
+          zoom: 12,
+        },
+        {
+          name: "Jakarta Barat",
+          type: "Kota",
+          parent: "DKI Jakarta",
+          lat: -6.1683,
+          lng: 106.7588,
+          zoom: 12,
+        },
+        {
+          name: "Jakarta Selatan",
+          type: "Kota",
+          parent: "DKI Jakarta",
+          lat: -6.2615,
+          lng: 106.8106,
+          zoom: 12,
+        },
+        {
+          name: "Kemang",
+          type: "Kecamatan",
+          parent: "Jakarta Selatan, DKI Jakarta",
+          lat: -6.2652,
+          lng: 106.8215,
+          zoom: 15,
+        },
+        {
+          name: "Jakarta Timur",
+          type: "Kota",
+          parent: "DKI Jakarta",
+          lat: -6.225,
+          lng: 106.9004,
+          zoom: 12,
+        },
 
-  { name: "Banten", type: "Provinsi", parent: "Indonesia", lat: -6.4058, lng: 106.064, zoom: 9 },
-  { name: "Lebak", type: "Kabupaten", parent: "Banten", lat: -6.65, lng: 106.2167, zoom: 10 },
-  { name: "Pandeglang", type: "Kabupaten", parent: "Banten", lat: -6.6333, lng: 105.8, zoom: 10 },
-  { name: "Serang", type: "Kabupaten", parent: "Banten", lat: -6.1833, lng: 106.15, zoom: 10 },
-  { name: "Tangerang", type: "Kabupaten", parent: "Banten", lat: -6.2, lng: 106.4667, zoom: 10 },
-  { name: "Cilegon", type: "Kota", parent: "Banten", lat: -6.0024, lng: 106.0111, zoom: 12 },
-  { name: "Serang", type: "Kota", parent: "Banten", lat: -6.1202, lng: 106.1503, zoom: 12 },
-  { name: "Tangerang", type: "Kota", parent: "Banten", lat: -6.1783, lng: 106.6319, zoom: 12 },
-  { name: "Tangerang Selatan", type: "Kota", parent: "Banten", lat: -6.2886, lng: 106.7179, zoom: 12 },
-  { name: "BSD City", type: "Kawasan", parent: "Tangerang Selatan, Banten", lat: -6.3018, lng: 106.6435, zoom: 14 },
+        {
+          name: "Banten",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: -6.4058,
+          lng: 106.064,
+          zoom: 9,
+        },
+        {
+          name: "Lebak",
+          type: "Kabupaten",
+          parent: "Banten",
+          lat: -6.65,
+          lng: 106.2167,
+          zoom: 10,
+        },
+        {
+          name: "Pandeglang",
+          type: "Kabupaten",
+          parent: "Banten",
+          lat: -6.6333,
+          lng: 105.8,
+          zoom: 10,
+        },
+        {
+          name: "Serang",
+          type: "Kabupaten",
+          parent: "Banten",
+          lat: -6.1833,
+          lng: 106.15,
+          zoom: 10,
+        },
+        {
+          name: "Tangerang",
+          type: "Kabupaten",
+          parent: "Banten",
+          lat: -6.2,
+          lng: 106.4667,
+          zoom: 10,
+        },
+        {
+          name: "Cilegon",
+          type: "Kota",
+          parent: "Banten",
+          lat: -6.0024,
+          lng: 106.0111,
+          zoom: 12,
+        },
+        {
+          name: "Serang",
+          type: "Kota",
+          parent: "Banten",
+          lat: -6.1202,
+          lng: 106.1503,
+          zoom: 12,
+        },
+        {
+          name: "Tangerang",
+          type: "Kota",
+          parent: "Banten",
+          lat: -6.1783,
+          lng: 106.6319,
+          zoom: 12,
+        },
+        {
+          name: "Tangerang Selatan",
+          type: "Kota",
+          parent: "Banten",
+          lat: -6.2886,
+          lng: 106.7179,
+          zoom: 12,
+        },
+        {
+          name: "BSD City",
+          type: "Kawasan",
+          parent: "Tangerang Selatan, Banten",
+          lat: -6.3018,
+          lng: 106.6435,
+          zoom: 14,
+        },
 
-  { name: "Jawa Barat", type: "Provinsi", parent: "Indonesia", lat: -6.9175, lng: 107.6191, zoom: 8 },
-  { name: "Bandung", type: "Kabupaten", parent: "Jawa Barat", lat: -7.0226, lng: 107.529, zoom: 11 },
-  { name: "Margaasih", type: "Kecamatan", parent: "Kabupaten Bandung, Jawa Barat", lat: -6.9532, lng: 107.5471, zoom: 14 },
-  { name: "Bandung Barat", type: "Kabupaten", parent: "Jawa Barat", lat: -6.8473, lng: 107.4796, zoom: 11 },
-  { name: "Lembang", type: "Kecamatan", parent: "Bandung Barat, Jawa Barat", lat: -6.8142, lng: 107.6185, zoom: 13 },
-  { name: "Bekasi", type: "Kabupaten", parent: "Jawa Barat", lat: -6.2667, lng: 107.1833, zoom: 10 },
-  { name: "Bogor", type: "Kabupaten", parent: "Jawa Barat", lat: -6.5833, lng: 106.7167, zoom: 10 },
-  { name: "Ciamis", type: "Kabupaten", parent: "Jawa Barat", lat: -7.3333, lng: 108.35, zoom: 10 },
-  { name: "Cianjur", type: "Kabupaten", parent: "Jawa Barat", lat: -6.8167, lng: 107.1333, zoom: 10 },
-  { name: "Cirebon", type: "Kabupaten", parent: "Jawa Barat", lat: -6.7667, lng: 108.4667, zoom: 10 },
-  { name: "Garut", type: "Kabupaten", parent: "Jawa Barat", lat: -7.2278, lng: 107.9087, zoom: 11 },
-  { name: "Indramayu", type: "Kabupaten", parent: "Jawa Barat", lat: -6.3264, lng: 108.32, zoom: 10 },
-  { name: "Karawang", type: "Kabupaten", parent: "Jawa Barat", lat: -6.305, lng: 107.3025, zoom: 10 },
-  { name: "Kuningan", type: "Kabupaten", parent: "Jawa Barat", lat: -6.9756, lng: 108.4831, zoom: 10 },
-  { name: "Majalengka", type: "Kabupaten", parent: "Jawa Barat", lat: -6.8364, lng: 108.2278, zoom: 10 },
-  { name: "Pangandaran", type: "Kabupaten", parent: "Jawa Barat", lat: -7.6833, lng: 108.65, zoom: 10 },
-  { name: "Purwakarta", type: "Kabupaten", parent: "Jawa Barat", lat: -6.5569, lng: 107.4436, zoom: 10 },
-  { name: "Subang", type: "Kabupaten", parent: "Jawa Barat", lat: -6.5717, lng: 107.7586, zoom: 10 },
-  { name: "Sukabumi", type: "Kabupaten", parent: "Jawa Barat", lat: -7.0833, lng: 106.7667, zoom: 10 },
-  { name: "Sumedang", type: "Kabupaten", parent: "Jawa Barat", lat: -6.85, lng: 107.9167, zoom: 10 },
-  { name: "Tasikmalaya", type: "Kabupaten", parent: "Jawa Barat", lat: -7.3667, lng: 108.1, zoom: 10 },
-  { name: "Bandung", type: "Kota", parent: "Jawa Barat", lat: -6.9175, lng: 107.6191, zoom: 12 },
-  { name: "Cibiru", type: "Kecamatan", parent: "Bandung, Jawa Barat", lat: -6.9295, lng: 107.7215, zoom: 14 },
-  { name: "Banjar", type: "Kota", parent: "Jawa Barat", lat: -7.3667, lng: 108.5333, zoom: 12 },
-  { name: "Bekasi", type: "Kota", parent: "Jawa Barat", lat: -6.2383, lng: 106.9756, zoom: 12 },
-  { name: "Bogor", type: "Kota", parent: "Jawa Barat", lat: -6.5971, lng: 106.806, zoom: 12 },
-  { name: "Cimahi", type: "Kota", parent: "Jawa Barat", lat: -6.8722, lng: 107.5423, zoom: 13 },
-  { name: "Cirebon", type: "Kota", parent: "Jawa Barat", lat: -6.732, lng: 108.5523, zoom: 12 },
-  { name: "Depok", type: "Kota", parent: "Jawa Barat", lat: -6.4025, lng: 106.7942, zoom: 12 },
-  { name: "Sukabumi", type: "Kota", parent: "Jawa Barat", lat: -6.9277, lng: 106.93, zoom: 12 },
-  { name: "Tasikmalaya", type: "Kota", parent: "Jawa Barat", lat: -7.3274, lng: 108.2207, zoom: 12 },
+        {
+          name: "Jawa Barat",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: -6.9175,
+          lng: 107.6191,
+          zoom: 8,
+        },
+        {
+          name: "Bandung",
+          type: "Kabupaten",
+          parent: "Jawa Barat",
+          lat: -7.0226,
+          lng: 107.529,
+          zoom: 11,
+        },
+        {
+          name: "Margaasih",
+          type: "Kecamatan",
+          parent: "Kabupaten Bandung, Jawa Barat",
+          lat: -6.9532,
+          lng: 107.5471,
+          zoom: 14,
+        },
+        {
+          name: "Bandung Barat",
+          type: "Kabupaten",
+          parent: "Jawa Barat",
+          lat: -6.8473,
+          lng: 107.4796,
+          zoom: 11,
+        },
+        {
+          name: "Lembang",
+          type: "Kecamatan",
+          parent: "Bandung Barat, Jawa Barat",
+          lat: -6.8142,
+          lng: 107.6185,
+          zoom: 13,
+        },
+        {
+          name: "Bekasi",
+          type: "Kabupaten",
+          parent: "Jawa Barat",
+          lat: -6.2667,
+          lng: 107.1833,
+          zoom: 10,
+        },
+        {
+          name: "Bogor",
+          type: "Kabupaten",
+          parent: "Jawa Barat",
+          lat: -6.5833,
+          lng: 106.7167,
+          zoom: 10,
+        },
+        {
+          name: "Ciamis",
+          type: "Kabupaten",
+          parent: "Jawa Barat",
+          lat: -7.3333,
+          lng: 108.35,
+          zoom: 10,
+        },
+        {
+          name: "Cianjur",
+          type: "Kabupaten",
+          parent: "Jawa Barat",
+          lat: -6.8167,
+          lng: 107.1333,
+          zoom: 10,
+        },
+        {
+          name: "Cirebon",
+          type: "Kabupaten",
+          parent: "Jawa Barat",
+          lat: -6.7667,
+          lng: 108.4667,
+          zoom: 10,
+        },
+        {
+          name: "Garut",
+          type: "Kabupaten",
+          parent: "Jawa Barat",
+          lat: -7.2278,
+          lng: 107.9087,
+          zoom: 11,
+        },
+        {
+          name: "Indramayu",
+          type: "Kabupaten",
+          parent: "Jawa Barat",
+          lat: -6.3264,
+          lng: 108.32,
+          zoom: 10,
+        },
+        {
+          name: "Karawang",
+          type: "Kabupaten",
+          parent: "Jawa Barat",
+          lat: -6.305,
+          lng: 107.3025,
+          zoom: 10,
+        },
+        {
+          name: "Kuningan",
+          type: "Kabupaten",
+          parent: "Jawa Barat",
+          lat: -6.9756,
+          lng: 108.4831,
+          zoom: 10,
+        },
+        {
+          name: "Majalengka",
+          type: "Kabupaten",
+          parent: "Jawa Barat",
+          lat: -6.8364,
+          lng: 108.2278,
+          zoom: 10,
+        },
+        {
+          name: "Pangandaran",
+          type: "Kabupaten",
+          parent: "Jawa Barat",
+          lat: -7.6833,
+          lng: 108.65,
+          zoom: 10,
+        },
+        {
+          name: "Purwakarta",
+          type: "Kabupaten",
+          parent: "Jawa Barat",
+          lat: -6.5569,
+          lng: 107.4436,
+          zoom: 10,
+        },
+        {
+          name: "Subang",
+          type: "Kabupaten",
+          parent: "Jawa Barat",
+          lat: -6.5717,
+          lng: 107.7586,
+          zoom: 10,
+        },
+        {
+          name: "Sukabumi",
+          type: "Kabupaten",
+          parent: "Jawa Barat",
+          lat: -7.0833,
+          lng: 106.7667,
+          zoom: 10,
+        },
+        {
+          name: "Sumedang",
+          type: "Kabupaten",
+          parent: "Jawa Barat",
+          lat: -6.85,
+          lng: 107.9167,
+          zoom: 10,
+        },
+        {
+          name: "Tasikmalaya",
+          type: "Kabupaten",
+          parent: "Jawa Barat",
+          lat: -7.3667,
+          lng: 108.1,
+          zoom: 10,
+        },
+        {
+          name: "Bandung",
+          type: "Kota",
+          parent: "Jawa Barat",
+          lat: -6.9175,
+          lng: 107.6191,
+          zoom: 12,
+        },
+        {
+          name: "Cibiru",
+          type: "Kecamatan",
+          parent: "Bandung, Jawa Barat",
+          lat: -6.9295,
+          lng: 107.7215,
+          zoom: 14,
+        },
+        {
+          name: "Banjar",
+          type: "Kota",
+          parent: "Jawa Barat",
+          lat: -7.3667,
+          lng: 108.5333,
+          zoom: 12,
+        },
+        {
+          name: "Bekasi",
+          type: "Kota",
+          parent: "Jawa Barat",
+          lat: -6.2383,
+          lng: 106.9756,
+          zoom: 12,
+        },
+        {
+          name: "Bogor",
+          type: "Kota",
+          parent: "Jawa Barat",
+          lat: -6.5971,
+          lng: 106.806,
+          zoom: 12,
+        },
+        {
+          name: "Cimahi",
+          type: "Kota",
+          parent: "Jawa Barat",
+          lat: -6.8722,
+          lng: 107.5423,
+          zoom: 13,
+        },
+        {
+          name: "Cirebon",
+          type: "Kota",
+          parent: "Jawa Barat",
+          lat: -6.732,
+          lng: 108.5523,
+          zoom: 12,
+        },
+        {
+          name: "Depok",
+          type: "Kota",
+          parent: "Jawa Barat",
+          lat: -6.4025,
+          lng: 106.7942,
+          zoom: 12,
+        },
+        {
+          name: "Sukabumi",
+          type: "Kota",
+          parent: "Jawa Barat",
+          lat: -6.9277,
+          lng: 106.93,
+          zoom: 12,
+        },
+        {
+          name: "Tasikmalaya",
+          type: "Kota",
+          parent: "Jawa Barat",
+          lat: -7.3274,
+          lng: 108.2207,
+          zoom: 12,
+        },
 
-  { name: "Jawa Tengah", type: "Provinsi", parent: "Indonesia", lat: -7.151, lng: 110.1403, zoom: 8 },
-  { name: "Banjarnegara", type: "Kabupaten", parent: "Jawa Tengah", lat: -7.3667, lng: 109.6833, zoom: 10 },
-  { name: "Banyumas", type: "Kabupaten", parent: "Jawa Tengah", lat: -7.45, lng: 109.1667, zoom: 10 },
-  { name: "Batang", type: "Kabupaten", parent: "Jawa Tengah", lat: -7.0333, lng: 109.85, zoom: 10 },
-  { name: "Blora", type: "Kabupaten", parent: "Jawa Tengah", lat: -7.0833, lng: 111.4, zoom: 10 },
-  { name: "Boyolali", type: "Kabupaten", parent: "Jawa Tengah", lat: -7.5167, lng: 110.6833, zoom: 10 },
-  { name: "Brebes", type: "Kabupaten", parent: "Jawa Tengah", lat: -7.05, lng: 108.9, zoom: 10 },
-  { name: "Cilacap", type: "Kabupaten", parent: "Jawa Tengah", lat: -7.5833, lng: 108.9, zoom: 10 },
-  { name: "Demak", type: "Kabupaten", parent: "Jawa Tengah", lat: -6.89, lng: 110.6386, zoom: 10 },
-  { name: "Grobogan", type: "Kabupaten", parent: "Jawa Tengah", lat: -7.1167, lng: 110.9167, zoom: 10 },
-  { name: "Jepara", type: "Kabupaten", parent: "Jawa Tengah", lat: -6.5889, lng: 110.6686, zoom: 10 },
-  { name: "Karanganyar", type: "Kabupaten", parent: "Jawa Tengah", lat: -7.6, lng: 111.0667, zoom: 10 },
-  { name: "Kebumen", type: "Kabupaten", parent: "Jawa Tengah", lat: -7.6667, lng: 109.65, zoom: 10 },
-  { name: "Kendal", type: "Kabupaten", parent: "Jawa Tengah", lat: -7.0167, lng: 110.1667, zoom: 10 },
-  { name: "Klaten", type: "Kabupaten", parent: "Jawa Tengah", lat: -7.6833, lng: 110.6167, zoom: 10 },
-  { name: "Kudus", type: "Kabupaten", parent: "Jawa Tengah", lat: -6.8048, lng: 110.8405, zoom: 10 },
-  { name: "Magelang", type: "Kabupaten", parent: "Jawa Tengah", lat: -7.5333, lng: 110.2167, zoom: 10 },
-  { name: "Pati", type: "Kabupaten", parent: "Jawa Tengah", lat: -6.75, lng: 111.0333, zoom: 10 },
-  { name: "Pekalongan", type: "Kabupaten", parent: "Jawa Tengah", lat: -7.0333, lng: 109.6333, zoom: 10 },
-  { name: "Pemalang", type: "Kabupaten", parent: "Jawa Tengah", lat: -7.05, lng: 109.4, zoom: 10 },
-  { name: "Purbalingga", type: "Kabupaten", parent: "Jawa Tengah", lat: -7.3886, lng: 109.3647, zoom: 11 },
-  { name: "Purworejo", type: "Kabupaten", parent: "Jawa Tengah", lat: -7.7167, lng: 109.9833, zoom: 10 },
-  { name: "Rembang", type: "Kabupaten", parent: "Jawa Tengah", lat: -6.7667, lng: 111.4167, zoom: 10 },
-  { name: "Semarang", type: "Kabupaten", parent: "Jawa Tengah", lat: -7.25, lng: 110.4333, zoom: 10 },
-  { name: "Sragen", type: "Kabupaten", parent: "Jawa Tengah", lat: -7.4167, lng: 111.0167, zoom: 10 },
-  { name: "Sukoharjo", type: "Kabupaten", parent: "Jawa Tengah", lat: -7.6833, lng: 110.8333, zoom: 10 },
-  { name: "Tegal", type: "Kabupaten", parent: "Jawa Tengah", lat: -7.05, lng: 109.1667, zoom: 10 },
-  { name: "Temanggung", type: "Kabupaten", parent: "Jawa Tengah", lat: -7.2833, lng: 110.1333, zoom: 10 },
-  { name: "Wonogiri", type: "Kabupaten", parent: "Jawa Tengah", lat: -7.9167, lng: 110.95, zoom: 10 },
-  { name: "Wonosobo", type: "Kabupaten", parent: "Jawa Tengah", lat: -7.3667, lng: 109.9, zoom: 10 },
-  { name: "Magelang", type: "Kota", parent: "Jawa Tengah", lat: -7.4797, lng: 110.2177, zoom: 12 },
-  { name: "Pekalongan", type: "Kota", parent: "Jawa Tengah", lat: -6.8898, lng: 109.6746, zoom: 12 },
-  { name: "Salatiga", type: "Kota", parent: "Jawa Tengah", lat: -7.3305, lng: 110.5084, zoom: 12 },
-  { name: "Semarang", type: "Kota", parent: "Jawa Tengah", lat: -6.9667, lng: 110.4167, zoom: 12 },
-  { name: "Surakarta", type: "Kota", parent: "Jawa Tengah", lat: -7.5755, lng: 110.8243, zoom: 12 },
-  { name: "Tegal", type: "Kota", parent: "Jawa Tengah", lat: -6.8694, lng: 109.1402, zoom: 12 },
+        {
+          name: "Jawa Tengah",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: -7.151,
+          lng: 110.1403,
+          zoom: 8,
+        },
+        {
+          name: "Banjarnegara",
+          type: "Kabupaten",
+          parent: "Jawa Tengah",
+          lat: -7.3667,
+          lng: 109.6833,
+          zoom: 10,
+        },
+        {
+          name: "Banyumas",
+          type: "Kabupaten",
+          parent: "Jawa Tengah",
+          lat: -7.45,
+          lng: 109.1667,
+          zoom: 10,
+        },
+        {
+          name: "Batang",
+          type: "Kabupaten",
+          parent: "Jawa Tengah",
+          lat: -7.0333,
+          lng: 109.85,
+          zoom: 10,
+        },
+        {
+          name: "Blora",
+          type: "Kabupaten",
+          parent: "Jawa Tengah",
+          lat: -7.0833,
+          lng: 111.4,
+          zoom: 10,
+        },
+        {
+          name: "Boyolali",
+          type: "Kabupaten",
+          parent: "Jawa Tengah",
+          lat: -7.5167,
+          lng: 110.6833,
+          zoom: 10,
+        },
+        {
+          name: "Brebes",
+          type: "Kabupaten",
+          parent: "Jawa Tengah",
+          lat: -7.05,
+          lng: 108.9,
+          zoom: 10,
+        },
+        {
+          name: "Cilacap",
+          type: "Kabupaten",
+          parent: "Jawa Tengah",
+          lat: -7.5833,
+          lng: 108.9,
+          zoom: 10,
+        },
+        {
+          name: "Demak",
+          type: "Kabupaten",
+          parent: "Jawa Tengah",
+          lat: -6.89,
+          lng: 110.6386,
+          zoom: 10,
+        },
+        {
+          name: "Grobogan",
+          type: "Kabupaten",
+          parent: "Jawa Tengah",
+          lat: -7.1167,
+          lng: 110.9167,
+          zoom: 10,
+        },
+        {
+          name: "Jepara",
+          type: "Kabupaten",
+          parent: "Jawa Tengah",
+          lat: -6.5889,
+          lng: 110.6686,
+          zoom: 10,
+        },
+        {
+          name: "Karanganyar",
+          type: "Kabupaten",
+          parent: "Jawa Tengah",
+          lat: -7.6,
+          lng: 111.0667,
+          zoom: 10,
+        },
+        {
+          name: "Kebumen",
+          type: "Kabupaten",
+          parent: "Jawa Tengah",
+          lat: -7.6667,
+          lng: 109.65,
+          zoom: 10,
+        },
+        {
+          name: "Kendal",
+          type: "Kabupaten",
+          parent: "Jawa Tengah",
+          lat: -7.0167,
+          lng: 110.1667,
+          zoom: 10,
+        },
+        {
+          name: "Klaten",
+          type: "Kabupaten",
+          parent: "Jawa Tengah",
+          lat: -7.6833,
+          lng: 110.6167,
+          zoom: 10,
+        },
+        {
+          name: "Kudus",
+          type: "Kabupaten",
+          parent: "Jawa Tengah",
+          lat: -6.8048,
+          lng: 110.8405,
+          zoom: 10,
+        },
+        {
+          name: "Magelang",
+          type: "Kabupaten",
+          parent: "Jawa Tengah",
+          lat: -7.5333,
+          lng: 110.2167,
+          zoom: 10,
+        },
+        {
+          name: "Pati",
+          type: "Kabupaten",
+          parent: "Jawa Tengah",
+          lat: -6.75,
+          lng: 111.0333,
+          zoom: 10,
+        },
+        {
+          name: "Pekalongan",
+          type: "Kabupaten",
+          parent: "Jawa Tengah",
+          lat: -7.0333,
+          lng: 109.6333,
+          zoom: 10,
+        },
+        {
+          name: "Pemalang",
+          type: "Kabupaten",
+          parent: "Jawa Tengah",
+          lat: -7.05,
+          lng: 109.4,
+          zoom: 10,
+        },
+        {
+          name: "Purbalingga",
+          type: "Kabupaten",
+          parent: "Jawa Tengah",
+          lat: -7.3886,
+          lng: 109.3647,
+          zoom: 11,
+        },
+        {
+          name: "Purworejo",
+          type: "Kabupaten",
+          parent: "Jawa Tengah",
+          lat: -7.7167,
+          lng: 109.9833,
+          zoom: 10,
+        },
+        {
+          name: "Rembang",
+          type: "Kabupaten",
+          parent: "Jawa Tengah",
+          lat: -6.7667,
+          lng: 111.4167,
+          zoom: 10,
+        },
+        {
+          name: "Semarang",
+          type: "Kabupaten",
+          parent: "Jawa Tengah",
+          lat: -7.25,
+          lng: 110.4333,
+          zoom: 10,
+        },
+        {
+          name: "Sragen",
+          type: "Kabupaten",
+          parent: "Jawa Tengah",
+          lat: -7.4167,
+          lng: 111.0167,
+          zoom: 10,
+        },
+        {
+          name: "Sukoharjo",
+          type: "Kabupaten",
+          parent: "Jawa Tengah",
+          lat: -7.6833,
+          lng: 110.8333,
+          zoom: 10,
+        },
+        {
+          name: "Tegal",
+          type: "Kabupaten",
+          parent: "Jawa Tengah",
+          lat: -7.05,
+          lng: 109.1667,
+          zoom: 10,
+        },
+        {
+          name: "Temanggung",
+          type: "Kabupaten",
+          parent: "Jawa Tengah",
+          lat: -7.2833,
+          lng: 110.1333,
+          zoom: 10,
+        },
+        {
+          name: "Wonogiri",
+          type: "Kabupaten",
+          parent: "Jawa Tengah",
+          lat: -7.9167,
+          lng: 110.95,
+          zoom: 10,
+        },
+        {
+          name: "Wonosobo",
+          type: "Kabupaten",
+          parent: "Jawa Tengah",
+          lat: -7.3667,
+          lng: 109.9,
+          zoom: 10,
+        },
+        {
+          name: "Magelang",
+          type: "Kota",
+          parent: "Jawa Tengah",
+          lat: -7.4797,
+          lng: 110.2177,
+          zoom: 12,
+        },
+        {
+          name: "Pekalongan",
+          type: "Kota",
+          parent: "Jawa Tengah",
+          lat: -6.8898,
+          lng: 109.6746,
+          zoom: 12,
+        },
+        {
+          name: "Salatiga",
+          type: "Kota",
+          parent: "Jawa Tengah",
+          lat: -7.3305,
+          lng: 110.5084,
+          zoom: 12,
+        },
+        {
+          name: "Semarang",
+          type: "Kota",
+          parent: "Jawa Tengah",
+          lat: -6.9667,
+          lng: 110.4167,
+          zoom: 12,
+        },
+        {
+          name: "Surakarta",
+          type: "Kota",
+          parent: "Jawa Tengah",
+          lat: -7.5755,
+          lng: 110.8243,
+          zoom: 12,
+        },
+        {
+          name: "Tegal",
+          type: "Kota",
+          parent: "Jawa Tengah",
+          lat: -6.8694,
+          lng: 109.1402,
+          zoom: 12,
+        },
 
-  { name: "DI Yogyakarta", type: "Provinsi", parent: "Indonesia", lat: -7.7956, lng: 110.3695, zoom: 10 },
-  { name: "Bantul", type: "Kabupaten", parent: "DI Yogyakarta", lat: -7.8884, lng: 110.3289, zoom: 12 },
-  { name: "Gunungkidul", type: "Kabupaten", parent: "DI Yogyakarta", lat: -7.9833, lng: 110.6167, zoom: 10 },
-  { name: "Kulon Progo", type: "Kabupaten", parent: "DI Yogyakarta", lat: -7.8167, lng: 110.1667, zoom: 10 },
-  { name: "Sleman", type: "Kabupaten", parent: "DI Yogyakarta", lat: -7.6845, lng: 110.4152, zoom: 12 },
-  { name: "Yogyakarta", type: "Kota", parent: "DI Yogyakarta", lat: -7.7956, lng: 110.3695, zoom: 12 },
+        {
+          name: "DI Yogyakarta",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: -7.7956,
+          lng: 110.3695,
+          zoom: 10,
+        },
+        {
+          name: "Bantul",
+          type: "Kabupaten",
+          parent: "DI Yogyakarta",
+          lat: -7.8884,
+          lng: 110.3289,
+          zoom: 12,
+        },
+        {
+          name: "Gunungkidul",
+          type: "Kabupaten",
+          parent: "DI Yogyakarta",
+          lat: -7.9833,
+          lng: 110.6167,
+          zoom: 10,
+        },
+        {
+          name: "Kulon Progo",
+          type: "Kabupaten",
+          parent: "DI Yogyakarta",
+          lat: -7.8167,
+          lng: 110.1667,
+          zoom: 10,
+        },
+        {
+          name: "Sleman",
+          type: "Kabupaten",
+          parent: "DI Yogyakarta",
+          lat: -7.6845,
+          lng: 110.4152,
+          zoom: 12,
+        },
+        {
+          name: "Yogyakarta",
+          type: "Kota",
+          parent: "DI Yogyakarta",
+          lat: -7.7956,
+          lng: 110.3695,
+          zoom: 12,
+        },
 
-  { name: "Jawa Timur", type: "Provinsi", parent: "Indonesia", lat: -7.5361, lng: 112.2384, zoom: 8 },
-  { name: "Bangkalan", type: "Kabupaten", parent: "Jawa Timur", lat: -7.05, lng: 112.9333, zoom: 10 },
-  { name: "Banyuwangi", type: "Kabupaten", parent: "Jawa Timur", lat: -8.2192, lng: 114.3691, zoom: 11 },
-  { name: "Blitar", type: "Kabupaten", parent: "Jawa Timur", lat: -8.1333, lng: 112.2, zoom: 10 },
-  { name: "Bojonegoro", type: "Kabupaten", parent: "Jawa Timur", lat: -7.15, lng: 111.8833, zoom: 10 },
-  { name: "Bondowoso", type: "Kabupaten", parent: "Jawa Timur", lat: -7.9333, lng: 113.9, zoom: 10 },
-  { name: "Gresik", type: "Kabupaten", parent: "Jawa Timur", lat: -7.1567, lng: 112.6556, zoom: 10 },
-  { name: "Jember", type: "Kabupaten", parent: "Jawa Timur", lat: -8.17, lng: 113.7, zoom: 10 },
-  { name: "Jombang", type: "Kabupaten", parent: "Jawa Timur", lat: -7.5459, lng: 112.2336, zoom: 10 },
-  { name: "Kediri", type: "Kabupaten", parent: "Jawa Timur", lat: -7.8333, lng: 112.1167, zoom: 10 },
-  { name: "Lamongan", type: "Kabupaten", parent: "Jawa Timur", lat: -7.1167, lng: 112.4167, zoom: 10 },
-  { name: "Lumajang", type: "Kabupaten", parent: "Jawa Timur", lat: -8.1333, lng: 113.2167, zoom: 10 },
-  { name: "Madiun", type: "Kabupaten", parent: "Jawa Timur", lat: -7.6167, lng: 111.65, zoom: 10 },
-  { name: "Magetan", type: "Kabupaten", parent: "Jawa Timur", lat: -7.65, lng: 111.3333, zoom: 10 },
-  { name: "Malang", type: "Kabupaten", parent: "Jawa Timur", lat: -8.15, lng: 112.6333, zoom: 10 },
-  { name: "Mojokerto", type: "Kabupaten", parent: "Jawa Timur", lat: -7.55, lng: 112.5, zoom: 10 },
-  { name: "Nganjuk", type: "Kabupaten", parent: "Jawa Timur", lat: -7.6, lng: 111.9, zoom: 10 },
-  { name: "Ngawi", type: "Kabupaten", parent: "Jawa Timur", lat: -7.4, lng: 111.4333, zoom: 10 },
-  { name: "Pacitan", type: "Kabupaten", parent: "Jawa Timur", lat: -8.1333, lng: 111.1667, zoom: 10 },
-  { name: "Pamekasan", type: "Kabupaten", parent: "Jawa Timur", lat: -7.0667, lng: 113.5333, zoom: 10 },
-  { name: "Pasuruan", type: "Kabupaten", parent: "Jawa Timur", lat: -7.6453, lng: 112.9075, zoom: 11 },
-  { name: "Ponorogo", type: "Kabupaten", parent: "Jawa Timur", lat: -7.9333, lng: 111.5, zoom: 10 },
-  { name: "Probolinggo", type: "Kabupaten", parent: "Jawa Timur", lat: -7.8667, lng: 113.3167, zoom: 10 },
-  { name: "Sampang", type: "Kabupaten", parent: "Jawa Timur", lat: -7.05, lng: 113.25, zoom: 10 },
-  { name: "Sidoarjo", type: "Kabupaten", parent: "Jawa Timur", lat: -7.4478, lng: 112.7183, zoom: 12 },
-  { name: "Situbondo", type: "Kabupaten", parent: "Jawa Timur", lat: -7.7061, lng: 114.0064, zoom: 10 },
-  { name: "Sumenep", type: "Kabupaten", parent: "Jawa Timur", lat: -7.0167, lng: 113.8667, zoom: 10 },
-  { name: "Trenggalek", type: "Kabupaten", parent: "Jawa Timur", lat: -8.1167, lng: 111.6333, zoom: 10 },
-  { name: "Tuban", type: "Kabupaten", parent: "Jawa Timur", lat: -6.9, lng: 111.95, zoom: 10 },
-  { name: "Tulungagung", type: "Kabupaten", parent: "Jawa Timur", lat: -8.0667, lng: 111.9, zoom: 10 },
-  { name: "Batu", type: "Kota", parent: "Jawa Timur", lat: -7.8711, lng: 112.5269, zoom: 12 },
-  { name: "Blitar", type: "Kota", parent: "Jawa Timur", lat: -8.0955, lng: 112.1609, zoom: 12 },
-  { name: "Kediri", type: "Kota", parent: "Jawa Timur", lat: -7.848, lng: 112.0178, zoom: 12 },
-  { name: "Madiun", type: "Kota", parent: "Jawa Timur", lat: -7.6298, lng: 111.5239, zoom: 12 },
-  { name: "Malang", type: "Kota", parent: "Jawa Timur", lat: -7.9666, lng: 112.6326, zoom: 12 },
-  { name: "Mojokerto", type: "Kota", parent: "Jawa Timur", lat: -7.4722, lng: 112.4336, zoom: 12 },
-  { name: "Pasuruan", type: "Kota", parent: "Jawa Timur", lat: -7.6453, lng: 112.9075, zoom: 12 },
-  { name: "Probolinggo", type: "Kota", parent: "Jawa Timur", lat: -7.7543, lng: 113.2159, zoom: 12 },
-  { name: "Surabaya", type: "Kota", parent: "Jawa Timur", lat: -7.2575, lng: 112.7521, zoom: 12 },
+        {
+          name: "Jawa Timur",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: -7.5361,
+          lng: 112.2384,
+          zoom: 8,
+        },
+        {
+          name: "Bangkalan",
+          type: "Kabupaten",
+          parent: "Jawa Timur",
+          lat: -7.05,
+          lng: 112.9333,
+          zoom: 10,
+        },
+        {
+          name: "Banyuwangi",
+          type: "Kabupaten",
+          parent: "Jawa Timur",
+          lat: -8.2192,
+          lng: 114.3691,
+          zoom: 11,
+        },
+        {
+          name: "Blitar",
+          type: "Kabupaten",
+          parent: "Jawa Timur",
+          lat: -8.1333,
+          lng: 112.2,
+          zoom: 10,
+        },
+        {
+          name: "Bojonegoro",
+          type: "Kabupaten",
+          parent: "Jawa Timur",
+          lat: -7.15,
+          lng: 111.8833,
+          zoom: 10,
+        },
+        {
+          name: "Bondowoso",
+          type: "Kabupaten",
+          parent: "Jawa Timur",
+          lat: -7.9333,
+          lng: 113.9,
+          zoom: 10,
+        },
+        {
+          name: "Gresik",
+          type: "Kabupaten",
+          parent: "Jawa Timur",
+          lat: -7.1567,
+          lng: 112.6556,
+          zoom: 10,
+        },
+        {
+          name: "Jember",
+          type: "Kabupaten",
+          parent: "Jawa Timur",
+          lat: -8.17,
+          lng: 113.7,
+          zoom: 10,
+        },
+        {
+          name: "Jombang",
+          type: "Kabupaten",
+          parent: "Jawa Timur",
+          lat: -7.5459,
+          lng: 112.2336,
+          zoom: 10,
+        },
+        {
+          name: "Kediri",
+          type: "Kabupaten",
+          parent: "Jawa Timur",
+          lat: -7.8333,
+          lng: 112.1167,
+          zoom: 10,
+        },
+        {
+          name: "Lamongan",
+          type: "Kabupaten",
+          parent: "Jawa Timur",
+          lat: -7.1167,
+          lng: 112.4167,
+          zoom: 10,
+        },
+        {
+          name: "Lumajang",
+          type: "Kabupaten",
+          parent: "Jawa Timur",
+          lat: -8.1333,
+          lng: 113.2167,
+          zoom: 10,
+        },
+        {
+          name: "Madiun",
+          type: "Kabupaten",
+          parent: "Jawa Timur",
+          lat: -7.6167,
+          lng: 111.65,
+          zoom: 10,
+        },
+        {
+          name: "Magetan",
+          type: "Kabupaten",
+          parent: "Jawa Timur",
+          lat: -7.65,
+          lng: 111.3333,
+          zoom: 10,
+        },
+        {
+          name: "Malang",
+          type: "Kabupaten",
+          parent: "Jawa Timur",
+          lat: -8.15,
+          lng: 112.6333,
+          zoom: 10,
+        },
+        {
+          name: "Mojokerto",
+          type: "Kabupaten",
+          parent: "Jawa Timur",
+          lat: -7.55,
+          lng: 112.5,
+          zoom: 10,
+        },
+        {
+          name: "Nganjuk",
+          type: "Kabupaten",
+          parent: "Jawa Timur",
+          lat: -7.6,
+          lng: 111.9,
+          zoom: 10,
+        },
+        {
+          name: "Ngawi",
+          type: "Kabupaten",
+          parent: "Jawa Timur",
+          lat: -7.4,
+          lng: 111.4333,
+          zoom: 10,
+        },
+        {
+          name: "Pacitan",
+          type: "Kabupaten",
+          parent: "Jawa Timur",
+          lat: -8.1333,
+          lng: 111.1667,
+          zoom: 10,
+        },
+        {
+          name: "Pamekasan",
+          type: "Kabupaten",
+          parent: "Jawa Timur",
+          lat: -7.0667,
+          lng: 113.5333,
+          zoom: 10,
+        },
+        {
+          name: "Pasuruan",
+          type: "Kabupaten",
+          parent: "Jawa Timur",
+          lat: -7.6453,
+          lng: 112.9075,
+          zoom: 11,
+        },
+        {
+          name: "Ponorogo",
+          type: "Kabupaten",
+          parent: "Jawa Timur",
+          lat: -7.9333,
+          lng: 111.5,
+          zoom: 10,
+        },
+        {
+          name: "Probolinggo",
+          type: "Kabupaten",
+          parent: "Jawa Timur",
+          lat: -7.8667,
+          lng: 113.3167,
+          zoom: 10,
+        },
+        {
+          name: "Sampang",
+          type: "Kabupaten",
+          parent: "Jawa Timur",
+          lat: -7.05,
+          lng: 113.25,
+          zoom: 10,
+        },
+        {
+          name: "Sidoarjo",
+          type: "Kabupaten",
+          parent: "Jawa Timur",
+          lat: -7.4478,
+          lng: 112.7183,
+          zoom: 12,
+        },
+        {
+          name: "Situbondo",
+          type: "Kabupaten",
+          parent: "Jawa Timur",
+          lat: -7.7061,
+          lng: 114.0064,
+          zoom: 10,
+        },
+        {
+          name: "Sumenep",
+          type: "Kabupaten",
+          parent: "Jawa Timur",
+          lat: -7.0167,
+          lng: 113.8667,
+          zoom: 10,
+        },
+        {
+          name: "Trenggalek",
+          type: "Kabupaten",
+          parent: "Jawa Timur",
+          lat: -8.1167,
+          lng: 111.6333,
+          zoom: 10,
+        },
+        {
+          name: "Tuban",
+          type: "Kabupaten",
+          parent: "Jawa Timur",
+          lat: -6.9,
+          lng: 111.95,
+          zoom: 10,
+        },
+        {
+          name: "Tulungagung",
+          type: "Kabupaten",
+          parent: "Jawa Timur",
+          lat: -8.0667,
+          lng: 111.9,
+          zoom: 10,
+        },
+        {
+          name: "Batu",
+          type: "Kota",
+          parent: "Jawa Timur",
+          lat: -7.8711,
+          lng: 112.5269,
+          zoom: 12,
+        },
+        {
+          name: "Blitar",
+          type: "Kota",
+          parent: "Jawa Timur",
+          lat: -8.0955,
+          lng: 112.1609,
+          zoom: 12,
+        },
+        {
+          name: "Kediri",
+          type: "Kota",
+          parent: "Jawa Timur",
+          lat: -7.848,
+          lng: 112.0178,
+          zoom: 12,
+        },
+        {
+          name: "Madiun",
+          type: "Kota",
+          parent: "Jawa Timur",
+          lat: -7.6298,
+          lng: 111.5239,
+          zoom: 12,
+        },
+        {
+          name: "Malang",
+          type: "Kota",
+          parent: "Jawa Timur",
+          lat: -7.9666,
+          lng: 112.6326,
+          zoom: 12,
+        },
+        {
+          name: "Mojokerto",
+          type: "Kota",
+          parent: "Jawa Timur",
+          lat: -7.4722,
+          lng: 112.4336,
+          zoom: 12,
+        },
+        {
+          name: "Pasuruan",
+          type: "Kota",
+          parent: "Jawa Timur",
+          lat: -7.6453,
+          lng: 112.9075,
+          zoom: 12,
+        },
+        {
+          name: "Probolinggo",
+          type: "Kota",
+          parent: "Jawa Timur",
+          lat: -7.7543,
+          lng: 113.2159,
+          zoom: 12,
+        },
+        {
+          name: "Surabaya",
+          type: "Kota",
+          parent: "Jawa Timur",
+          lat: -7.2575,
+          lng: 112.7521,
+          zoom: 12,
+        },
 
-  // Bali & Nusa Tenggara
-  { name: "Bali", type: "Provinsi", parent: "Indonesia", lat: -8.4095, lng: 115.1889, zoom: 9 },
-  { name: "Badung", type: "Kabupaten", parent: "Bali", lat: -8.5819, lng: 115.177, zoom: 11 },
-  { name: "Bangli", type: "Kabupaten", parent: "Bali", lat: -8.3333, lng: 115.3667, zoom: 10 },
-  { name: "Buleleng", type: "Kabupaten", parent: "Bali", lat: -8.25, lng: 114.9667, zoom: 10 },
-  { name: "Gianyar", type: "Kabupaten", parent: "Bali", lat: -8.5449, lng: 115.3257, zoom: 12 },
-  { name: "Ubud", type: "Kecamatan", parent: "Gianyar, Bali", lat: -8.5112, lng: 115.2428, zoom: 14 },
-  { name: "Jembrana", type: "Kabupaten", parent: "Bali", lat: -8.3167, lng: 114.6667, zoom: 10 },
-  { name: "Karangasem", type: "Kabupaten", parent: "Bali", lat: -8.3833, lng: 115.5667, zoom: 10 },
-  { name: "Klungkung", type: "Kabupaten", parent: "Bali", lat: -8.5333, lng: 115.4, zoom: 10 },
-  { name: "Tabanan", type: "Kabupaten", parent: "Bali", lat: -8.4667, lng: 115.0833, zoom: 10 },
-  { name: "Denpasar", type: "Kota", parent: "Bali", lat: -8.6705, lng: 115.2126, zoom: 12 },
+        // Bali & Nusa Tenggara
+        {
+          name: "Bali",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: -8.4095,
+          lng: 115.1889,
+          zoom: 9,
+        },
+        {
+          name: "Badung",
+          type: "Kabupaten",
+          parent: "Bali",
+          lat: -8.5819,
+          lng: 115.177,
+          zoom: 11,
+        },
+        {
+          name: "Bangli",
+          type: "Kabupaten",
+          parent: "Bali",
+          lat: -8.3333,
+          lng: 115.3667,
+          zoom: 10,
+        },
+        {
+          name: "Buleleng",
+          type: "Kabupaten",
+          parent: "Bali",
+          lat: -8.25,
+          lng: 114.9667,
+          zoom: 10,
+        },
+        {
+          name: "Gianyar",
+          type: "Kabupaten",
+          parent: "Bali",
+          lat: -8.5449,
+          lng: 115.3257,
+          zoom: 12,
+        },
+        {
+          name: "Ubud",
+          type: "Kecamatan",
+          parent: "Gianyar, Bali",
+          lat: -8.5112,
+          lng: 115.2428,
+          zoom: 14,
+        },
+        {
+          name: "Jembrana",
+          type: "Kabupaten",
+          parent: "Bali",
+          lat: -8.3167,
+          lng: 114.6667,
+          zoom: 10,
+        },
+        {
+          name: "Karangasem",
+          type: "Kabupaten",
+          parent: "Bali",
+          lat: -8.3833,
+          lng: 115.5667,
+          zoom: 10,
+        },
+        {
+          name: "Klungkung",
+          type: "Kabupaten",
+          parent: "Bali",
+          lat: -8.5333,
+          lng: 115.4,
+          zoom: 10,
+        },
+        {
+          name: "Tabanan",
+          type: "Kabupaten",
+          parent: "Bali",
+          lat: -8.4667,
+          lng: 115.0833,
+          zoom: 10,
+        },
+        {
+          name: "Denpasar",
+          type: "Kota",
+          parent: "Bali",
+          lat: -8.6705,
+          lng: 115.2126,
+          zoom: 12,
+        },
 
-  { name: "Nusa Tenggara Barat", type: "Provinsi", parent: "Indonesia", lat: -8.6529, lng: 117.3616, zoom: 8 },
-  { name: "Bima", type: "Kabupaten", parent: "Nusa Tenggara Barat", lat: -8.6, lng: 118.6333, zoom: 10 },
-  { name: "Dompu", type: "Kabupaten", parent: "Nusa Tenggara Barat", lat: -8.5333, lng: 117.95, zoom: 10 },
-  { name: "Lombok Barat", type: "Kabupaten", parent: "Nusa Tenggara Barat", lat: -8.6833, lng: 116.1333, zoom: 10 },
-  { name: "Lombok Tengah", type: "Kabupaten", parent: "Nusa Tenggara Barat", lat: -8.7, lng: 116.2833, zoom: 10 },
-  { name: "Lombok Timur", type: "Kabupaten", parent: "Nusa Tenggara Barat", lat: -8.5667, lng: 116.5833, zoom: 10 },
-  { name: "Lombok Utara", type: "Kabupaten", parent: "Nusa Tenggara Barat", lat: -8.35, lng: 116.2833, zoom: 10 },
-  { name: "Sumbawa", type: "Kabupaten", parent: "Nusa Tenggara Barat", lat: -8.75, lng: 117.4167, zoom: 10 },
-  { name: "Sumbawa Barat", type: "Kabupaten", parent: "Nusa Tenggara Barat", lat: -8.75, lng: 116.95, zoom: 10 },
-  { name: "Bima", type: "Kota", parent: "Nusa Tenggara Barat", lat: -8.46, lng: 118.7267, zoom: 12 },
-  { name: "Mataram", type: "Kota", parent: "Nusa Tenggara Barat", lat: -8.5833, lng: 116.1167, zoom: 12 },
+        {
+          name: "Nusa Tenggara Barat",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: -8.6529,
+          lng: 117.3616,
+          zoom: 8,
+        },
+        {
+          name: "Bima",
+          type: "Kabupaten",
+          parent: "Nusa Tenggara Barat",
+          lat: -8.6,
+          lng: 118.6333,
+          zoom: 10,
+        },
+        {
+          name: "Dompu",
+          type: "Kabupaten",
+          parent: "Nusa Tenggara Barat",
+          lat: -8.5333,
+          lng: 117.95,
+          zoom: 10,
+        },
+        {
+          name: "Lombok Barat",
+          type: "Kabupaten",
+          parent: "Nusa Tenggara Barat",
+          lat: -8.6833,
+          lng: 116.1333,
+          zoom: 10,
+        },
+        {
+          name: "Lombok Tengah",
+          type: "Kabupaten",
+          parent: "Nusa Tenggara Barat",
+          lat: -8.7,
+          lng: 116.2833,
+          zoom: 10,
+        },
+        {
+          name: "Lombok Timur",
+          type: "Kabupaten",
+          parent: "Nusa Tenggara Barat",
+          lat: -8.5667,
+          lng: 116.5833,
+          zoom: 10,
+        },
+        {
+          name: "Lombok Utara",
+          type: "Kabupaten",
+          parent: "Nusa Tenggara Barat",
+          lat: -8.35,
+          lng: 116.2833,
+          zoom: 10,
+        },
+        {
+          name: "Sumbawa",
+          type: "Kabupaten",
+          parent: "Nusa Tenggara Barat",
+          lat: -8.75,
+          lng: 117.4167,
+          zoom: 10,
+        },
+        {
+          name: "Sumbawa Barat",
+          type: "Kabupaten",
+          parent: "Nusa Tenggara Barat",
+          lat: -8.75,
+          lng: 116.95,
+          zoom: 10,
+        },
+        {
+          name: "Bima",
+          type: "Kota",
+          parent: "Nusa Tenggara Barat",
+          lat: -8.46,
+          lng: 118.7267,
+          zoom: 12,
+        },
+        {
+          name: "Mataram",
+          type: "Kota",
+          parent: "Nusa Tenggara Barat",
+          lat: -8.5833,
+          lng: 116.1167,
+          zoom: 12,
+        },
 
-  { name: "Nusa Tenggara Timur", type: "Provinsi", parent: "Indonesia", lat: -8.6574, lng: 121.0794, zoom: 7 },
-  { name: "Alor", type: "Kabupaten", parent: "Nusa Tenggara Timur", lat: -8.2833, lng: 124.6667, zoom: 10 },
-  { name: "Belu", type: "Kabupaten", parent: "Nusa Tenggara Timur", lat: -9.2, lng: 124.9, zoom: 10 },
-  { name: "Ende", type: "Kabupaten", parent: "Nusa Tenggara Timur", lat: -8.75, lng: 121.75, zoom: 10 },
-  { name: "Flores Timur", type: "Kabupaten", parent: "Nusa Tenggara Timur", lat: -8.3333, lng: 122.9833, zoom: 10 },
-  { name: "Kupang", type: "Kabupaten", parent: "Nusa Tenggara Timur", lat: -9.95, lng: 123.75, zoom: 10 },
-  { name: "Lembata", type: "Kabupaten", parent: "Nusa Tenggara Timur", lat: -8.4, lng: 123.4333, zoom: 10 },
-  { name: "Malaka", type: "Kabupaten", parent: "Nusa Tenggara Timur", lat: -9.5667, lng: 124.9, zoom: 10 },
-  { name: "Manggarai", type: "Kabupaten", parent: "Nusa Tenggara Timur", lat: -8.6167, lng: 120.4667, zoom: 10 },
-  { name: "Manggarai Barat", type: "Kabupaten", parent: "Nusa Tenggara Timur", lat: -8.6, lng: 119.95, zoom: 10 },
-  { name: "Labuan Bajo", type: "Kota", parent: "Manggarai Barat, NTT", lat: -8.4964, lng: 119.8877, zoom: 13 },
-  { name: "Manggarai Timur", type: "Kabupaten", parent: "Nusa Tenggara Timur", lat: -8.6667, lng: 120.8667, zoom: 10 },
-  { name: "Nagekeo", type: "Kabupaten", parent: "Nusa Tenggara Timur", lat: -8.8167, lng: 121.2167, zoom: 10 },
-  { name: "Ngada", type: "Kabupaten", parent: "Nusa Tenggara Timur", lat: -8.75, lng: 121.0333, zoom: 10 },
-  { name: "Rote Ndao", type: "Kabupaten", parent: "Nusa Tenggara Timur", lat: -10.7333, lng: 123.1, zoom: 10 },
-  { name: "Sabu Raijua", type: "Kabupaten", parent: "Nusa Tenggara Timur", lat: -10.55, lng: 121.85, zoom: 10 },
-  { name: "Sikka", type: "Kabupaten", parent: "Nusa Tenggara Timur", lat: -8.6667, lng: 122.25, zoom: 10 },
-  { name: "Sumba Barat", type: "Kabupaten", parent: "Nusa Tenggara Timur", lat: -9.6333, lng: 119.4833, zoom: 10 },
-  { name: "Sumba Barat Daya", type: "Kabupaten", parent: "Nusa Tenggara Timur", lat: -9.55, lng: 119.1667, zoom: 10 },
-  { name: "Sumba Tengah", type: "Kabupaten", parent: "Nusa Tenggara Timur", lat: -9.6833, lng: 119.7, zoom: 10 },
-  { name: "Sumba Timur", type: "Kabupaten", parent: "Nusa Tenggara Timur", lat: -9.9167, lng: 120.2833, zoom: 10 },
-  { name: "Timor Tengah Selatan", type: "Kabupaten", parent: "Nusa Tenggara Timur", lat: -9.8333, lng: 124.3333, zoom: 10 },
-  { name: "Timor Tengah Utara", type: "Kabupaten", parent: "Nusa Tenggara Timur", lat: -9.4, lng: 124.5333, zoom: 10 },
-  { name: "Kupang", type: "Kota", parent: "Nusa Tenggara Timur", lat: -10.1772, lng: 123.607, zoom: 12 },
+        {
+          name: "Nusa Tenggara Timur",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: -8.6574,
+          lng: 121.0794,
+          zoom: 7,
+        },
+        {
+          name: "Alor",
+          type: "Kabupaten",
+          parent: "Nusa Tenggara Timur",
+          lat: -8.2833,
+          lng: 124.6667,
+          zoom: 10,
+        },
+        {
+          name: "Belu",
+          type: "Kabupaten",
+          parent: "Nusa Tenggara Timur",
+          lat: -9.2,
+          lng: 124.9,
+          zoom: 10,
+        },
+        {
+          name: "Ende",
+          type: "Kabupaten",
+          parent: "Nusa Tenggara Timur",
+          lat: -8.75,
+          lng: 121.75,
+          zoom: 10,
+        },
+        {
+          name: "Flores Timur",
+          type: "Kabupaten",
+          parent: "Nusa Tenggara Timur",
+          lat: -8.3333,
+          lng: 122.9833,
+          zoom: 10,
+        },
+        {
+          name: "Kupang",
+          type: "Kabupaten",
+          parent: "Nusa Tenggara Timur",
+          lat: -9.95,
+          lng: 123.75,
+          zoom: 10,
+        },
+        {
+          name: "Lembata",
+          type: "Kabupaten",
+          parent: "Nusa Tenggara Timur",
+          lat: -8.4,
+          lng: 123.4333,
+          zoom: 10,
+        },
+        {
+          name: "Malaka",
+          type: "Kabupaten",
+          parent: "Nusa Tenggara Timur",
+          lat: -9.5667,
+          lng: 124.9,
+          zoom: 10,
+        },
+        {
+          name: "Manggarai",
+          type: "Kabupaten",
+          parent: "Nusa Tenggara Timur",
+          lat: -8.6167,
+          lng: 120.4667,
+          zoom: 10,
+        },
+        {
+          name: "Manggarai Barat",
+          type: "Kabupaten",
+          parent: "Nusa Tenggara Timur",
+          lat: -8.6,
+          lng: 119.95,
+          zoom: 10,
+        },
+        {
+          name: "Labuan Bajo",
+          type: "Kota",
+          parent: "Manggarai Barat, NTT",
+          lat: -8.4964,
+          lng: 119.8877,
+          zoom: 13,
+        },
+        {
+          name: "Manggarai Timur",
+          type: "Kabupaten",
+          parent: "Nusa Tenggara Timur",
+          lat: -8.6667,
+          lng: 120.8667,
+          zoom: 10,
+        },
+        {
+          name: "Nagekeo",
+          type: "Kabupaten",
+          parent: "Nusa Tenggara Timur",
+          lat: -8.8167,
+          lng: 121.2167,
+          zoom: 10,
+        },
+        {
+          name: "Ngada",
+          type: "Kabupaten",
+          parent: "Nusa Tenggara Timur",
+          lat: -8.75,
+          lng: 121.0333,
+          zoom: 10,
+        },
+        {
+          name: "Rote Ndao",
+          type: "Kabupaten",
+          parent: "Nusa Tenggara Timur",
+          lat: -10.7333,
+          lng: 123.1,
+          zoom: 10,
+        },
+        {
+          name: "Sabu Raijua",
+          type: "Kabupaten",
+          parent: "Nusa Tenggara Timur",
+          lat: -10.55,
+          lng: 121.85,
+          zoom: 10,
+        },
+        {
+          name: "Sikka",
+          type: "Kabupaten",
+          parent: "Nusa Tenggara Timur",
+          lat: -8.6667,
+          lng: 122.25,
+          zoom: 10,
+        },
+        {
+          name: "Sumba Barat",
+          type: "Kabupaten",
+          parent: "Nusa Tenggara Timur",
+          lat: -9.6333,
+          lng: 119.4833,
+          zoom: 10,
+        },
+        {
+          name: "Sumba Barat Daya",
+          type: "Kabupaten",
+          parent: "Nusa Tenggara Timur",
+          lat: -9.55,
+          lng: 119.1667,
+          zoom: 10,
+        },
+        {
+          name: "Sumba Tengah",
+          type: "Kabupaten",
+          parent: "Nusa Tenggara Timur",
+          lat: -9.6833,
+          lng: 119.7,
+          zoom: 10,
+        },
+        {
+          name: "Sumba Timur",
+          type: "Kabupaten",
+          parent: "Nusa Tenggara Timur",
+          lat: -9.9167,
+          lng: 120.2833,
+          zoom: 10,
+        },
+        {
+          name: "Timor Tengah Selatan",
+          type: "Kabupaten",
+          parent: "Nusa Tenggara Timur",
+          lat: -9.8333,
+          lng: 124.3333,
+          zoom: 10,
+        },
+        {
+          name: "Timor Tengah Utara",
+          type: "Kabupaten",
+          parent: "Nusa Tenggara Timur",
+          lat: -9.4,
+          lng: 124.5333,
+          zoom: 10,
+        },
+        {
+          name: "Kupang",
+          type: "Kota",
+          parent: "Nusa Tenggara Timur",
+          lat: -10.1772,
+          lng: 123.607,
+          zoom: 12,
+        },
 
-  // Kalimantan
-  { name: "Kalimantan Barat", type: "Provinsi", parent: "Indonesia", lat: -0.2788, lng: 111.4753, zoom: 7 },
-  { name: "Bengkayang", type: "Kabupaten", parent: "Kalimantan Barat", lat: 0.9167, lng: 109.7, zoom: 10 },
-  { name: "Kapuas Hulu", type: "Kabupaten", parent: "Kalimantan Barat", lat: 0.85, lng: 112.9167, zoom: 10 },
-  { name: "Kayong Utara", type: "Kabupaten", parent: "Kalimantan Barat", lat: -1.3167, lng: 110.1667, zoom: 10 },
-  { name: "Ketapang", type: "Kabupaten", parent: "Kalimantan Barat", lat: -1.8333, lng: 110.25, zoom: 10 },
-  { name: "Kubu Raya", type: "Kabupaten", parent: "Kalimantan Barat", lat: -0.35, lng: 109.45, zoom: 10 },
-  { name: "Landak", type: "Kabupaten", parent: "Kalimantan Barat", lat: 0.45, lng: 109.9, zoom: 10 },
-  { name: "Melawi", type: "Kabupaten", parent: "Kalimantan Barat", lat: -0.4667, lng: 111.75, zoom: 10 },
-  { name: "Mempawah", type: "Kabupaten", parent: "Kalimantan Barat", lat: 0.3667, lng: 109.05, zoom: 10 },
-  { name: "Sambas", type: "Kabupaten", parent: "Kalimantan Barat", lat: 1.3667, lng: 109.3, zoom: 10 },
-  { name: "Sanggau", type: "Kabupaten", parent: "Kalimantan Barat", lat: 0.3333, lng: 110.75, zoom: 10 },
-  { name: "Sekadau", type: "Kabupaten", parent: "Kalimantan Barat", lat: 0.0833, lng: 110.95, zoom: 10 },
-  { name: "Sintang", type: "Kabupaten", parent: "Kalimantan Barat", lat: 0.0667, lng: 111.5, zoom: 10 },
-  { name: "Pontianak", type: "Kota", parent: "Kalimantan Barat", lat: -0.0263, lng: 109.3425, zoom: 12 },
-  { name: "Singkawang", type: "Kota", parent: "Kalimantan Barat", lat: 0.9056, lng: 108.9861, zoom: 12 },
+        // Kalimantan
+        {
+          name: "Kalimantan Barat",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: -0.2788,
+          lng: 111.4753,
+          zoom: 7,
+        },
+        {
+          name: "Bengkayang",
+          type: "Kabupaten",
+          parent: "Kalimantan Barat",
+          lat: 0.9167,
+          lng: 109.7,
+          zoom: 10,
+        },
+        {
+          name: "Kapuas Hulu",
+          type: "Kabupaten",
+          parent: "Kalimantan Barat",
+          lat: 0.85,
+          lng: 112.9167,
+          zoom: 10,
+        },
+        {
+          name: "Kayong Utara",
+          type: "Kabupaten",
+          parent: "Kalimantan Barat",
+          lat: -1.3167,
+          lng: 110.1667,
+          zoom: 10,
+        },
+        {
+          name: "Ketapang",
+          type: "Kabupaten",
+          parent: "Kalimantan Barat",
+          lat: -1.8333,
+          lng: 110.25,
+          zoom: 10,
+        },
+        {
+          name: "Kubu Raya",
+          type: "Kabupaten",
+          parent: "Kalimantan Barat",
+          lat: -0.35,
+          lng: 109.45,
+          zoom: 10,
+        },
+        {
+          name: "Landak",
+          type: "Kabupaten",
+          parent: "Kalimantan Barat",
+          lat: 0.45,
+          lng: 109.9,
+          zoom: 10,
+        },
+        {
+          name: "Melawi",
+          type: "Kabupaten",
+          parent: "Kalimantan Barat",
+          lat: -0.4667,
+          lng: 111.75,
+          zoom: 10,
+        },
+        {
+          name: "Mempawah",
+          type: "Kabupaten",
+          parent: "Kalimantan Barat",
+          lat: 0.3667,
+          lng: 109.05,
+          zoom: 10,
+        },
+        {
+          name: "Sambas",
+          type: "Kabupaten",
+          parent: "Kalimantan Barat",
+          lat: 1.3667,
+          lng: 109.3,
+          zoom: 10,
+        },
+        {
+          name: "Sanggau",
+          type: "Kabupaten",
+          parent: "Kalimantan Barat",
+          lat: 0.3333,
+          lng: 110.75,
+          zoom: 10,
+        },
+        {
+          name: "Sekadau",
+          type: "Kabupaten",
+          parent: "Kalimantan Barat",
+          lat: 0.0833,
+          lng: 110.95,
+          zoom: 10,
+        },
+        {
+          name: "Sintang",
+          type: "Kabupaten",
+          parent: "Kalimantan Barat",
+          lat: 0.0667,
+          lng: 111.5,
+          zoom: 10,
+        },
+        {
+          name: "Pontianak",
+          type: "Kota",
+          parent: "Kalimantan Barat",
+          lat: -0.0263,
+          lng: 109.3425,
+          zoom: 12,
+        },
+        {
+          name: "Singkawang",
+          type: "Kota",
+          parent: "Kalimantan Barat",
+          lat: 0.9056,
+          lng: 108.9861,
+          zoom: 12,
+        },
 
-  { name: "Kalimantan Tengah", type: "Provinsi", parent: "Indonesia", lat: -1.6815, lng: 113.3824, zoom: 7 },
-  { name: "Barito Selatan", type: "Kabupaten", parent: "Kalimantan Tengah", lat: -1.7833, lng: 114.8833, zoom: 10 },
-  { name: "Barito Timur", type: "Kabupaten", parent: "Kalimantan Tengah", lat: -2.0167, lng: 115.1667, zoom: 10 },
-  { name: "Barito Utara", type: "Kabupaten", parent: "Kalimantan Tengah", lat: -1.1667, lng: 115.05, zoom: 10 },
-  { name: "Gunung Mas", type: "Kabupaten", parent: "Kalimantan Tengah", lat: -0.9667, lng: 113.6833, zoom: 10 },
-  { name: "Kapuas", type: "Kabupaten", parent: "Kalimantan Tengah", lat: -2.1667, lng: 114.4333, zoom: 10 },
-  { name: "Katingan", type: "Kabupaten", parent: "Kalimantan Tengah", lat: -1.9167, lng: 113.35, zoom: 10 },
-  { name: "Kotawaringin Barat", type: "Kabupaten", parent: "Kalimantan Tengah", lat: -2.4167, lng: 111.6167, zoom: 10 },
-  { name: "Kotawaringin Timur", type: "Kabupaten", parent: "Kalimantan Tengah", lat: -2.15, lng: 112.6667, zoom: 10 },
-  { name: "Lamandau", type: "Kabupaten", parent: "Kalimantan Tengah", lat: -1.8167, lng: 111.2167, zoom: 10 },
-  { name: "Murung Raya", type: "Kabupaten", parent: "Kalimantan Tengah", lat: -0.15, lng: 114.55, zoom: 10 },
-  { name: "Pulang Pisau", type: "Kabupaten", parent: "Kalimantan Tengah", lat: -2.35, lng: 114.05, zoom: 10 },
-  { name: "Seruyan", type: "Kabupaten", parent: "Kalimantan Tengah", lat: -2.4167, lng: 112.1667, zoom: 10 },
-  { name: "Sukamara", type: "Kabupaten", parent: "Kalimantan Tengah", lat: -2.5333, lng: 111.0833, zoom: 10 },
-  { name: "Palangka Raya", type: "Kota", parent: "Kalimantan Tengah", lat: -2.2161, lng: 113.9108, zoom: 12 },
+        {
+          name: "Kalimantan Tengah",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: -1.6815,
+          lng: 113.3824,
+          zoom: 7,
+        },
+        {
+          name: "Barito Selatan",
+          type: "Kabupaten",
+          parent: "Kalimantan Tengah",
+          lat: -1.7833,
+          lng: 114.8833,
+          zoom: 10,
+        },
+        {
+          name: "Barito Timur",
+          type: "Kabupaten",
+          parent: "Kalimantan Tengah",
+          lat: -2.0167,
+          lng: 115.1667,
+          zoom: 10,
+        },
+        {
+          name: "Barito Utara",
+          type: "Kabupaten",
+          parent: "Kalimantan Tengah",
+          lat: -1.1667,
+          lng: 115.05,
+          zoom: 10,
+        },
+        {
+          name: "Gunung Mas",
+          type: "Kabupaten",
+          parent: "Kalimantan Tengah",
+          lat: -0.9667,
+          lng: 113.6833,
+          zoom: 10,
+        },
+        {
+          name: "Kapuas",
+          type: "Kabupaten",
+          parent: "Kalimantan Tengah",
+          lat: -2.1667,
+          lng: 114.4333,
+          zoom: 10,
+        },
+        {
+          name: "Katingan",
+          type: "Kabupaten",
+          parent: "Kalimantan Tengah",
+          lat: -1.9167,
+          lng: 113.35,
+          zoom: 10,
+        },
+        {
+          name: "Kotawaringin Barat",
+          type: "Kabupaten",
+          parent: "Kalimantan Tengah",
+          lat: -2.4167,
+          lng: 111.6167,
+          zoom: 10,
+        },
+        {
+          name: "Kotawaringin Timur",
+          type: "Kabupaten",
+          parent: "Kalimantan Tengah",
+          lat: -2.15,
+          lng: 112.6667,
+          zoom: 10,
+        },
+        {
+          name: "Lamandau",
+          type: "Kabupaten",
+          parent: "Kalimantan Tengah",
+          lat: -1.8167,
+          lng: 111.2167,
+          zoom: 10,
+        },
+        {
+          name: "Murung Raya",
+          type: "Kabupaten",
+          parent: "Kalimantan Tengah",
+          lat: -0.15,
+          lng: 114.55,
+          zoom: 10,
+        },
+        {
+          name: "Pulang Pisau",
+          type: "Kabupaten",
+          parent: "Kalimantan Tengah",
+          lat: -2.35,
+          lng: 114.05,
+          zoom: 10,
+        },
+        {
+          name: "Seruyan",
+          type: "Kabupaten",
+          parent: "Kalimantan Tengah",
+          lat: -2.4167,
+          lng: 112.1667,
+          zoom: 10,
+        },
+        {
+          name: "Sukamara",
+          type: "Kabupaten",
+          parent: "Kalimantan Tengah",
+          lat: -2.5333,
+          lng: 111.0833,
+          zoom: 10,
+        },
+        {
+          name: "Palangka Raya",
+          type: "Kota",
+          parent: "Kalimantan Tengah",
+          lat: -2.2161,
+          lng: 113.9108,
+          zoom: 12,
+        },
 
-  { name: "Kalimantan Selatan", type: "Provinsi", parent: "Indonesia", lat: -3.0926, lng: 115.2838, zoom: 8 },
-  { name: "Balangan", type: "Kabupaten", parent: "Kalimantan Selatan", lat: -2.35, lng: 115.55, zoom: 10 },
-  { name: "Banjar", type: "Kabupaten", parent: "Kalimantan Selatan", lat: -3.3, lng: 115.05, zoom: 10 },
-  { name: "Barito Kuala", type: "Kabupaten", parent: "Kalimantan Selatan", lat: -3.05, lng: 114.6167, zoom: 10 },
-  { name: "Hulu Sungai Selatan", type: "Kabupaten", parent: "Kalimantan Selatan", lat: -2.75, lng: 115.2, zoom: 10 },
-  { name: "Hulu Sungai Tengah", type: "Kabupaten", parent: "Kalimantan Selatan", lat: -2.6, lng: 115.4167, zoom: 10 },
-  { name: "Hulu Sungai Utara", type: "Kabupaten", parent: "Kalimantan Selatan", lat: -2.45, lng: 115.1667, zoom: 10 },
-  { name: "Kotabaru", type: "Kabupaten", parent: "Kalimantan Selatan", lat: -3.2333, lng: 116.1833, zoom: 10 },
-  { name: "Tabalong", type: "Kabupaten", parent: "Kalimantan Selatan", lat: -1.9, lng: 115.5333, zoom: 10 },
-  { name: "Tanah Bumbu", type: "Kabupaten", parent: "Kalimantan Selatan", lat: -3.45, lng: 115.7333, zoom: 10 },
-  { name: "Tanah Laut", type: "Kabupaten", parent: "Kalimantan Selatan", lat: -3.8667, lng: 114.8, zoom: 10 },
-  { name: "Tapin", type: "Kabupaten", parent: "Kalimantan Selatan", lat: -2.95, lng: 115.0833, zoom: 10 },
-  { name: "Banjarbaru", type: "Kota", parent: "Kalimantan Selatan", lat: -3.4408, lng: 114.8293, zoom: 12 },
-  { name: "Banjarmasin", type: "Kota", parent: "Kalimantan Selatan", lat: -3.3186, lng: 114.5944, zoom: 12 },
+        {
+          name: "Kalimantan Selatan",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: -3.0926,
+          lng: 115.2838,
+          zoom: 8,
+        },
+        {
+          name: "Balangan",
+          type: "Kabupaten",
+          parent: "Kalimantan Selatan",
+          lat: -2.35,
+          lng: 115.55,
+          zoom: 10,
+        },
+        {
+          name: "Banjar",
+          type: "Kabupaten",
+          parent: "Kalimantan Selatan",
+          lat: -3.3,
+          lng: 115.05,
+          zoom: 10,
+        },
+        {
+          name: "Barito Kuala",
+          type: "Kabupaten",
+          parent: "Kalimantan Selatan",
+          lat: -3.05,
+          lng: 114.6167,
+          zoom: 10,
+        },
+        {
+          name: "Hulu Sungai Selatan",
+          type: "Kabupaten",
+          parent: "Kalimantan Selatan",
+          lat: -2.75,
+          lng: 115.2,
+          zoom: 10,
+        },
+        {
+          name: "Hulu Sungai Tengah",
+          type: "Kabupaten",
+          parent: "Kalimantan Selatan",
+          lat: -2.6,
+          lng: 115.4167,
+          zoom: 10,
+        },
+        {
+          name: "Hulu Sungai Utara",
+          type: "Kabupaten",
+          parent: "Kalimantan Selatan",
+          lat: -2.45,
+          lng: 115.1667,
+          zoom: 10,
+        },
+        {
+          name: "Kotabaru",
+          type: "Kabupaten",
+          parent: "Kalimantan Selatan",
+          lat: -3.2333,
+          lng: 116.1833,
+          zoom: 10,
+        },
+        {
+          name: "Tabalong",
+          type: "Kabupaten",
+          parent: "Kalimantan Selatan",
+          lat: -1.9,
+          lng: 115.5333,
+          zoom: 10,
+        },
+        {
+          name: "Tanah Bumbu",
+          type: "Kabupaten",
+          parent: "Kalimantan Selatan",
+          lat: -3.45,
+          lng: 115.7333,
+          zoom: 10,
+        },
+        {
+          name: "Tanah Laut",
+          type: "Kabupaten",
+          parent: "Kalimantan Selatan",
+          lat: -3.8667,
+          lng: 114.8,
+          zoom: 10,
+        },
+        {
+          name: "Tapin",
+          type: "Kabupaten",
+          parent: "Kalimantan Selatan",
+          lat: -2.95,
+          lng: 115.0833,
+          zoom: 10,
+        },
+        {
+          name: "Banjarbaru",
+          type: "Kota",
+          parent: "Kalimantan Selatan",
+          lat: -3.4408,
+          lng: 114.8293,
+          zoom: 12,
+        },
+        {
+          name: "Banjarmasin",
+          type: "Kota",
+          parent: "Kalimantan Selatan",
+          lat: -3.3186,
+          lng: 114.5944,
+          zoom: 12,
+        },
 
-  { name: "Kalimantan Timur", type: "Provinsi", parent: "Indonesia", lat: 0.5387, lng: 116.4194, zoom: 7 },
-  { name: "Berau", type: "Kabupaten", parent: "Kalimantan Timur", lat: 2.0, lng: 117.3, zoom: 10 },
-  { name: "Kutai Barat", type: "Kabupaten", parent: "Kalimantan Timur", lat: -0.5, lng: 115.6667, zoom: 10 },
-  { name: "Kutai Kartanegara", type: "Kabupaten", parent: "Kalimantan Timur", lat: -0.4333, lng: 116.9833, zoom: 10 },
-  { name: "Kutai Timur", type: "Kabupaten", parent: "Kalimantan Timur", lat: 1.0, lng: 117.5, zoom: 10 },
-  { name: "Mahakam Ulu", type: "Kabupaten", parent: "Kalimantan Timur", lat: 0.65, lng: 115.1, zoom: 10 },
-  { name: "Paser", type: "Kabupaten", parent: "Kalimantan Timur", lat: -1.7833, lng: 116.1, zoom: 10 },
-  { name: "Penajam Paser Utara", type: "Kabupaten", parent: "Kalimantan Timur", lat: -1.25, lng: 116.6, zoom: 10 },
-  { name: "Ibu Kota Nusantara (IKN)", type: "Kawasan", parent: "Kalimantan Timur", lat: -0.9745, lng: 116.7097, zoom: 11 },
-  { name: "Balikpapan", type: "Kota", parent: "Kalimantan Timur", lat: -1.2379, lng: 116.8529, zoom: 12 },
-  { name: "Bontang", type: "Kota", parent: "Kalimantan Timur", lat: 0.1333, lng: 117.5, zoom: 12 },
-  { name: "Samarinda", type: "Kota", parent: "Kalimantan Timur", lat: -0.5022, lng: 117.1536, zoom: 12 },
+        {
+          name: "Kalimantan Timur",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: 0.5387,
+          lng: 116.4194,
+          zoom: 7,
+        },
+        {
+          name: "Berau",
+          type: "Kabupaten",
+          parent: "Kalimantan Timur",
+          lat: 2.0,
+          lng: 117.3,
+          zoom: 10,
+        },
+        {
+          name: "Kutai Barat",
+          type: "Kabupaten",
+          parent: "Kalimantan Timur",
+          lat: -0.5,
+          lng: 115.6667,
+          zoom: 10,
+        },
+        {
+          name: "Kutai Kartanegara",
+          type: "Kabupaten",
+          parent: "Kalimantan Timur",
+          lat: -0.4333,
+          lng: 116.9833,
+          zoom: 10,
+        },
+        {
+          name: "Kutai Timur",
+          type: "Kabupaten",
+          parent: "Kalimantan Timur",
+          lat: 1.0,
+          lng: 117.5,
+          zoom: 10,
+        },
+        {
+          name: "Mahakam Ulu",
+          type: "Kabupaten",
+          parent: "Kalimantan Timur",
+          lat: 0.65,
+          lng: 115.1,
+          zoom: 10,
+        },
+        {
+          name: "Paser",
+          type: "Kabupaten",
+          parent: "Kalimantan Timur",
+          lat: -1.7833,
+          lng: 116.1,
+          zoom: 10,
+        },
+        {
+          name: "Penajam Paser Utara",
+          type: "Kabupaten",
+          parent: "Kalimantan Timur",
+          lat: -1.25,
+          lng: 116.6,
+          zoom: 10,
+        },
+        {
+          name: "Ibu Kota Nusantara (IKN)",
+          type: "Kawasan",
+          parent: "Kalimantan Timur",
+          lat: -0.9745,
+          lng: 116.7097,
+          zoom: 11,
+        },
+        {
+          name: "Balikpapan",
+          type: "Kota",
+          parent: "Kalimantan Timur",
+          lat: -1.2379,
+          lng: 116.8529,
+          zoom: 12,
+        },
+        {
+          name: "Bontang",
+          type: "Kota",
+          parent: "Kalimantan Timur",
+          lat: 0.1333,
+          lng: 117.5,
+          zoom: 12,
+        },
+        {
+          name: "Samarinda",
+          type: "Kota",
+          parent: "Kalimantan Timur",
+          lat: -0.5022,
+          lng: 117.1536,
+          zoom: 12,
+        },
 
-  { name: "Kalimantan Utara", type: "Provinsi", parent: "Indonesia", lat: 3.0731, lng: 116.0414, zoom: 7 },
-  { name: "Bulungan", type: "Kabupaten", parent: "Kalimantan Utara", lat: 2.8333, lng: 117.3667, zoom: 10 },
-  { name: "Malinau", type: "Kabupaten", parent: "Kalimantan Utara", lat: 3.1667, lng: 115.8333, zoom: 10 },
-  { name: "Nunukan", type: "Kabupaten", parent: "Kalimantan Utara", lat: 4.0833, lng: 116.8333, zoom: 10 },
-  { name: "Tana Tidung", type: "Kabupaten", parent: "Kalimantan Utara", lat: 3.55, lng: 117.0, zoom: 10 },
-  { name: "Tarakan", type: "Kota", parent: "Kalimantan Utara", lat: 3.3, lng: 117.6333, zoom: 12 },
+        {
+          name: "Kalimantan Utara",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: 3.0731,
+          lng: 116.0414,
+          zoom: 7,
+        },
+        {
+          name: "Bulungan",
+          type: "Kabupaten",
+          parent: "Kalimantan Utara",
+          lat: 2.8333,
+          lng: 117.3667,
+          zoom: 10,
+        },
+        {
+          name: "Malinau",
+          type: "Kabupaten",
+          parent: "Kalimantan Utara",
+          lat: 3.1667,
+          lng: 115.8333,
+          zoom: 10,
+        },
+        {
+          name: "Nunukan",
+          type: "Kabupaten",
+          parent: "Kalimantan Utara",
+          lat: 4.0833,
+          lng: 116.8333,
+          zoom: 10,
+        },
+        {
+          name: "Tana Tidung",
+          type: "Kabupaten",
+          parent: "Kalimantan Utara",
+          lat: 3.55,
+          lng: 117.0,
+          zoom: 10,
+        },
+        {
+          name: "Tarakan",
+          type: "Kota",
+          parent: "Kalimantan Utara",
+          lat: 3.3,
+          lng: 117.6333,
+          zoom: 12,
+        },
 
-  // Sulawesi
-  { name: "Sulawesi Utara", type: "Provinsi", parent: "Indonesia", lat: 1.4748, lng: 124.8421, zoom: 8 },
-  { name: "Bolaang Mongondow", type: "Kabupaten", parent: "Sulawesi Utara", lat: 0.7833, lng: 124.1667, zoom: 10 },
-  { name: "Bolaang Mongondow Selatan", type: "Kabupaten", parent: "Sulawesi Utara", lat: 0.4333, lng: 123.9167, zoom: 10 },
-  { name: "Bolaang Mongondow Timur", type: "Kabupaten", parent: "Sulawesi Utara", lat: 0.7333, lng: 124.5, zoom: 10 },
-  { name: "Bolaang Mongondow Utara", type: "Kabupaten", parent: "Sulawesi Utara", lat: 0.85, lng: 123.3833, zoom: 10 },
-  { name: "Kepulauan Sangihe", type: "Kabupaten", parent: "Sulawesi Utara", lat: 3.55, lng: 125.55, zoom: 10 },
-  { name: "Kepulauan Siau Tagulandang Biaro", type: "Kabupaten", parent: "Sulawesi Utara", lat: 2.75, lng: 125.4, zoom: 10 },
-  { name: "Kepulauan Talaud", type: "Kabupaten", parent: "Sulawesi Utara", lat: 4.35, lng: 126.75, zoom: 10 },
-  { name: "Minahasa", type: "Kabupaten", parent: "Sulawesi Utara", lat: 1.25, lng: 124.8667, zoom: 10 },
-  { name: "Minahasa Selatan", type: "Kabupaten", parent: "Sulawesi Utara", lat: 1.15, lng: 124.5833, zoom: 10 },
-  { name: "Minahasa Tenggara", type: "Kabupaten", parent: "Sulawesi Utara", lat: 1.0, lng: 124.7833, zoom: 10 },
-  { name: "Minahasa Utara", type: "Kabupaten", parent: "Sulawesi Utara", lat: 1.5333, lng: 125.0333, zoom: 10 },
-  { name: "Bitung", type: "Kota", parent: "Sulawesi Utara", lat: 1.4404, lng: 125.19, zoom: 12 },
-  { name: "Kotamobagu", type: "Kota", parent: "Sulawesi Utara", lat: 0.7333, lng: 124.3167, zoom: 12 },
-  { name: "Manado", type: "Kota", parent: "Sulawesi Utara", lat: 1.4748, lng: 124.8421, zoom: 12 },
-  { name: "Tomohon", type: "Kota", parent: "Sulawesi Utara", lat: 1.3247, lng: 124.8364, zoom: 12 },
+        // Sulawesi
+        {
+          name: "Sulawesi Utara",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: 1.4748,
+          lng: 124.8421,
+          zoom: 8,
+        },
+        {
+          name: "Bolaang Mongondow",
+          type: "Kabupaten",
+          parent: "Sulawesi Utara",
+          lat: 0.7833,
+          lng: 124.1667,
+          zoom: 10,
+        },
+        {
+          name: "Bolaang Mongondow Selatan",
+          type: "Kabupaten",
+          parent: "Sulawesi Utara",
+          lat: 0.4333,
+          lng: 123.9167,
+          zoom: 10,
+        },
+        {
+          name: "Bolaang Mongondow Timur",
+          type: "Kabupaten",
+          parent: "Sulawesi Utara",
+          lat: 0.7333,
+          lng: 124.5,
+          zoom: 10,
+        },
+        {
+          name: "Bolaang Mongondow Utara",
+          type: "Kabupaten",
+          parent: "Sulawesi Utara",
+          lat: 0.85,
+          lng: 123.3833,
+          zoom: 10,
+        },
+        {
+          name: "Kepulauan Sangihe",
+          type: "Kabupaten",
+          parent: "Sulawesi Utara",
+          lat: 3.55,
+          lng: 125.55,
+          zoom: 10,
+        },
+        {
+          name: "Kepulauan Siau Tagulandang Biaro",
+          type: "Kabupaten",
+          parent: "Sulawesi Utara",
+          lat: 2.75,
+          lng: 125.4,
+          zoom: 10,
+        },
+        {
+          name: "Kepulauan Talaud",
+          type: "Kabupaten",
+          parent: "Sulawesi Utara",
+          lat: 4.35,
+          lng: 126.75,
+          zoom: 10,
+        },
+        {
+          name: "Minahasa",
+          type: "Kabupaten",
+          parent: "Sulawesi Utara",
+          lat: 1.25,
+          lng: 124.8667,
+          zoom: 10,
+        },
+        {
+          name: "Minahasa Selatan",
+          type: "Kabupaten",
+          parent: "Sulawesi Utara",
+          lat: 1.15,
+          lng: 124.5833,
+          zoom: 10,
+        },
+        {
+          name: "Minahasa Tenggara",
+          type: "Kabupaten",
+          parent: "Sulawesi Utara",
+          lat: 1.0,
+          lng: 124.7833,
+          zoom: 10,
+        },
+        {
+          name: "Minahasa Utara",
+          type: "Kabupaten",
+          parent: "Sulawesi Utara",
+          lat: 1.5333,
+          lng: 125.0333,
+          zoom: 10,
+        },
+        {
+          name: "Bitung",
+          type: "Kota",
+          parent: "Sulawesi Utara",
+          lat: 1.4404,
+          lng: 125.19,
+          zoom: 12,
+        },
+        {
+          name: "Kotamobagu",
+          type: "Kota",
+          parent: "Sulawesi Utara",
+          lat: 0.7333,
+          lng: 124.3167,
+          zoom: 12,
+        },
+        {
+          name: "Manado",
+          type: "Kota",
+          parent: "Sulawesi Utara",
+          lat: 1.4748,
+          lng: 124.8421,
+          zoom: 12,
+        },
+        {
+          name: "Tomohon",
+          type: "Kota",
+          parent: "Sulawesi Utara",
+          lat: 1.3247,
+          lng: 124.8364,
+          zoom: 12,
+        },
 
-  { name: "Gorontalo", type: "Provinsi", parent: "Indonesia", lat: 0.6999, lng: 122.4467, zoom: 8 },
-  { name: "Boalemo", type: "Kabupaten", parent: "Gorontalo", lat: 0.6167, lng: 122.3667, zoom: 10 },
-  { name: "Bone Bolango", type: "Kabupaten", parent: "Gorontalo", lat: 0.5667, lng: 123.25, zoom: 10 },
-  { name: "Gorontalo", type: "Kabupaten", parent: "Gorontalo", lat: 0.6667, lng: 122.75, zoom: 10 },
-  { name: "Gorontalo Utara", type: "Kabupaten", parent: "Gorontalo", lat: 0.9167, lng: 122.5833, zoom: 10 },
-  { name: "Pohuwato", type: "Kabupaten", parent: "Gorontalo", lat: 0.6167, lng: 121.75, zoom: 10 },
-  { name: "Gorontalo", type: "Kota", parent: "Gorontalo", lat: 0.5435, lng: 123.0568, zoom: 12 },
+        {
+          name: "Gorontalo",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: 0.6999,
+          lng: 122.4467,
+          zoom: 8,
+        },
+        {
+          name: "Boalemo",
+          type: "Kabupaten",
+          parent: "Gorontalo",
+          lat: 0.6167,
+          lng: 122.3667,
+          zoom: 10,
+        },
+        {
+          name: "Bone Bolango",
+          type: "Kabupaten",
+          parent: "Gorontalo",
+          lat: 0.5667,
+          lng: 123.25,
+          zoom: 10,
+        },
+        {
+          name: "Gorontalo",
+          type: "Kabupaten",
+          parent: "Gorontalo",
+          lat: 0.6667,
+          lng: 122.75,
+          zoom: 10,
+        },
+        {
+          name: "Gorontalo Utara",
+          type: "Kabupaten",
+          parent: "Gorontalo",
+          lat: 0.9167,
+          lng: 122.5833,
+          zoom: 10,
+        },
+        {
+          name: "Pohuwato",
+          type: "Kabupaten",
+          parent: "Gorontalo",
+          lat: 0.6167,
+          lng: 121.75,
+          zoom: 10,
+        },
+        {
+          name: "Gorontalo",
+          type: "Kota",
+          parent: "Gorontalo",
+          lat: 0.5435,
+          lng: 123.0568,
+          zoom: 12,
+        },
 
-  { name: "Sulawesi Tengah", type: "Provinsi", parent: "Indonesia", lat: -1.43, lng: 121.4456, zoom: 7 },
-  { name: "Banggai", type: "Kabupaten", parent: "Sulawesi Tengah", lat: -1.0, lng: 122.75, zoom: 10 },
-  { name: "Banggai Kepulauan", type: "Kabupaten", parent: "Sulawesi Tengah", lat: -1.6167, lng: 123.5, zoom: 10 },
-  { name: "Banggai Laut", type: "Kabupaten", parent: "Sulawesi Tengah", lat: -1.8667, lng: 123.8667, zoom: 10 },
-  { name: "Buol", type: "Kabupaten", parent: "Sulawesi Tengah", lat: 0.9833, lng: 121.25, zoom: 10 },
-  { name: "Donggala", type: "Kabupaten", parent: "Sulawesi Tengah", lat: -0.6833, lng: 119.75, zoom: 10 },
-  { name: "Morowali", type: "Kabupaten", parent: "Sulawesi Tengah", lat: -2.5167, lng: 121.95, zoom: 10 },
-  { name: "Morowali Utara", type: "Kabupaten", parent: "Sulawesi Tengah", lat: -1.8333, lng: 121.3333, zoom: 10 },
-  { name: "Parigi Moutong", type: "Kabupaten", parent: "Sulawesi Tengah", lat: 0.3667, lng: 120.3833, zoom: 10 },
-  { name: "Poso", type: "Kabupaten", parent: "Sulawesi Tengah", lat: -1.5, lng: 120.6, zoom: 10 },
-  { name: "Sigi", type: "Kabupaten", parent: "Sulawesi Tengah", lat: -1.3833, lng: 119.9667, zoom: 10 },
-  { name: "Tojo Una-Una", type: "Kabupaten", parent: "Sulawesi Tengah", lat: -0.9667, lng: 121.75, zoom: 10 },
-  { name: "Tolitoli", type: "Kabupaten", parent: "Sulawesi Tengah", lat: 0.9833, lng: 120.8, zoom: 10 },
-  { name: "Palu", type: "Kota", parent: "Sulawesi Tengah", lat: -0.9003, lng: 119.8779, zoom: 12 },
+        {
+          name: "Sulawesi Tengah",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: -1.43,
+          lng: 121.4456,
+          zoom: 7,
+        },
+        {
+          name: "Banggai",
+          type: "Kabupaten",
+          parent: "Sulawesi Tengah",
+          lat: -1.0,
+          lng: 122.75,
+          zoom: 10,
+        },
+        {
+          name: "Banggai Kepulauan",
+          type: "Kabupaten",
+          parent: "Sulawesi Tengah",
+          lat: -1.6167,
+          lng: 123.5,
+          zoom: 10,
+        },
+        {
+          name: "Banggai Laut",
+          type: "Kabupaten",
+          parent: "Sulawesi Tengah",
+          lat: -1.8667,
+          lng: 123.8667,
+          zoom: 10,
+        },
+        {
+          name: "Buol",
+          type: "Kabupaten",
+          parent: "Sulawesi Tengah",
+          lat: 0.9833,
+          lng: 121.25,
+          zoom: 10,
+        },
+        {
+          name: "Donggala",
+          type: "Kabupaten",
+          parent: "Sulawesi Tengah",
+          lat: -0.6833,
+          lng: 119.75,
+          zoom: 10,
+        },
+        {
+          name: "Morowali",
+          type: "Kabupaten",
+          parent: "Sulawesi Tengah",
+          lat: -2.5167,
+          lng: 121.95,
+          zoom: 10,
+        },
+        {
+          name: "Morowali Utara",
+          type: "Kabupaten",
+          parent: "Sulawesi Tengah",
+          lat: -1.8333,
+          lng: 121.3333,
+          zoom: 10,
+        },
+        {
+          name: "Parigi Moutong",
+          type: "Kabupaten",
+          parent: "Sulawesi Tengah",
+          lat: 0.3667,
+          lng: 120.3833,
+          zoom: 10,
+        },
+        {
+          name: "Poso",
+          type: "Kabupaten",
+          parent: "Sulawesi Tengah",
+          lat: -1.5,
+          lng: 120.6,
+          zoom: 10,
+        },
+        {
+          name: "Sigi",
+          type: "Kabupaten",
+          parent: "Sulawesi Tengah",
+          lat: -1.3833,
+          lng: 119.9667,
+          zoom: 10,
+        },
+        {
+          name: "Tojo Una-Una",
+          type: "Kabupaten",
+          parent: "Sulawesi Tengah",
+          lat: -0.9667,
+          lng: 121.75,
+          zoom: 10,
+        },
+        {
+          name: "Tolitoli",
+          type: "Kabupaten",
+          parent: "Sulawesi Tengah",
+          lat: 0.9833,
+          lng: 120.8,
+          zoom: 10,
+        },
+        {
+          name: "Palu",
+          type: "Kota",
+          parent: "Sulawesi Tengah",
+          lat: -0.9003,
+          lng: 119.8779,
+          zoom: 12,
+        },
 
-  { name: "Sulawesi Barat", type: "Provinsi", parent: "Indonesia", lat: -2.8441, lng: 119.2321, zoom: 8 },
-  { name: "Majene", type: "Kabupaten", parent: "Sulawesi Barat", lat: -3.2667, lng: 118.9, zoom: 10 },
-  { name: "Mamasa", type: "Kabupaten", parent: "Sulawesi Barat", lat: -2.9833, lng: 119.3667, zoom: 10 },
-  { name: "Mamuju", type: "Kabupaten", parent: "Sulawesi Barat", lat: -2.5, lng: 119.3333, zoom: 10 },
-  { name: "Mamuju Tengah", type: "Kabupaten", parent: "Sulawesi Barat", lat: -2.1833, lng: 119.3833, zoom: 10 },
-  { name: "Pasangkayu", type: "Kabupaten", parent: "Sulawesi Barat", lat: -1.4333, lng: 119.3833, zoom: 10 },
-  { name: "Polewali Mandar", type: "Kabupaten", parent: "Sulawesi Barat", lat: -3.35, lng: 119.25, zoom: 10 },
+        {
+          name: "Sulawesi Barat",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: -2.8441,
+          lng: 119.2321,
+          zoom: 8,
+        },
+        {
+          name: "Majene",
+          type: "Kabupaten",
+          parent: "Sulawesi Barat",
+          lat: -3.2667,
+          lng: 118.9,
+          zoom: 10,
+        },
+        {
+          name: "Mamasa",
+          type: "Kabupaten",
+          parent: "Sulawesi Barat",
+          lat: -2.9833,
+          lng: 119.3667,
+          zoom: 10,
+        },
+        {
+          name: "Mamuju",
+          type: "Kabupaten",
+          parent: "Sulawesi Barat",
+          lat: -2.5,
+          lng: 119.3333,
+          zoom: 10,
+        },
+        {
+          name: "Mamuju Tengah",
+          type: "Kabupaten",
+          parent: "Sulawesi Barat",
+          lat: -2.1833,
+          lng: 119.3833,
+          zoom: 10,
+        },
+        {
+          name: "Pasangkayu",
+          type: "Kabupaten",
+          parent: "Sulawesi Barat",
+          lat: -1.4333,
+          lng: 119.3833,
+          zoom: 10,
+        },
+        {
+          name: "Polewali Mandar",
+          type: "Kabupaten",
+          parent: "Sulawesi Barat",
+          lat: -3.35,
+          lng: 119.25,
+          zoom: 10,
+        },
 
-  { name: "Sulawesi Selatan", type: "Provinsi", parent: "Indonesia", lat: -3.6688, lng: 119.974, zoom: 7 },
-  { name: "Bantaeng", type: "Kabupaten", parent: "Sulawesi Selatan", lat: -5.5, lng: 119.9833, zoom: 10 },
-  { name: "Barru", type: "Kabupaten", parent: "Sulawesi Selatan", lat: -4.4167, lng: 119.65, zoom: 10 },
-  { name: "Bone", type: "Kabupaten", parent: "Sulawesi Selatan", lat: -4.75, lng: 120.1667, zoom: 10 },
-  { name: "Bulukumba", type: "Kabupaten", parent: "Sulawesi Selatan", lat: -5.4167, lng: 120.2333, zoom: 10 },
-  { name: "Enrekang", type: "Kabupaten", parent: "Sulawesi Selatan", lat: -3.5667, lng: 119.7833, zoom: 10 },
-  { name: "Gowa", type: "Kabupaten", parent: "Sulawesi Selatan", lat: -5.3167, lng: 119.7167, zoom: 10 },
-  { name: "Jeneponto", type: "Kabupaten", parent: "Sulawesi Selatan", lat: -5.6167, lng: 119.7333, zoom: 10 },
-  { name: "Kepulauan Selayar", type: "Kabupaten", parent: "Sulawesi Selatan", lat: -6.1167, lng: 120.4667, zoom: 10 },
-  { name: "Luwu", type: "Kabupaten", parent: "Sulawesi Selatan", lat: -3.1, lng: 120.25, zoom: 10 },
-  { name: "Luwu Timur", type: "Kabupaten", parent: "Sulawesi Selatan", lat: -2.5667, lng: 121.2, zoom: 10 },
-  { name: "Luwu Utara", type: "Kabupaten", parent: "Sulawesi Selatan", lat: -2.55, lng: 120.1667, zoom: 10 },
-  { name: "Maros", type: "Kabupaten", parent: "Sulawesi Selatan", lat: -5.0, lng: 119.65, zoom: 10 },
-  { name: "Pangkajene dan Kepulauan", type: "Kabupaten", parent: "Sulawesi Selatan", lat: -4.7667, lng: 119.55, zoom: 10 },
-  { name: "Pinrang", type: "Kabupaten", parent: "Sulawesi Selatan", lat: -3.7833, lng: 119.65, zoom: 10 },
-  { name: "Sidenreng Rappang", type: "Kabupaten", parent: "Sulawesi Selatan", lat: -3.8667, lng: 119.9, zoom: 10 },
-  { name: "Sinjai", type: "Kabupaten", parent: "Sulawesi Selatan", lat: -5.2167, lng: 120.1833, zoom: 10 },
-  { name: "Soppeng", type: "Kabupaten", parent: "Sulawesi Selatan", lat: -4.4167, lng: 119.9167, zoom: 10 },
-  { name: "Takalar", type: "Kabupaten", parent: "Sulawesi Selatan", lat: -5.4, lng: 119.5, zoom: 10 },
-  { name: "Tana Toraja", type: "Kabupaten", parent: "Sulawesi Selatan", lat: -3.1167, lng: 119.75, zoom: 10 },
-  { name: "Toraja Utara", type: "Kabupaten", parent: "Sulawesi Selatan", lat: -2.9333, lng: 119.9, zoom: 10 },
-  { name: "Wajo", type: "Kabupaten", parent: "Sulawesi Selatan", lat: -4.05, lng: 120.1667, zoom: 10 },
-  { name: "Makassar", type: "Kota", parent: "Sulawesi Selatan", lat: -5.1477, lng: 119.4327, zoom: 12 },
-  { name: "Palopo", type: "Kota", parent: "Sulawesi Selatan", lat: -3.0008, lng: 120.1986, zoom: 12 },
-  { name: "Parepare", type: "Kota", parent: "Sulawesi Selatan", lat: -4.0135, lng: 119.6255, zoom: 12 },
+        {
+          name: "Sulawesi Selatan",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: -3.6688,
+          lng: 119.974,
+          zoom: 7,
+        },
+        {
+          name: "Bantaeng",
+          type: "Kabupaten",
+          parent: "Sulawesi Selatan",
+          lat: -5.5,
+          lng: 119.9833,
+          zoom: 10,
+        },
+        {
+          name: "Barru",
+          type: "Kabupaten",
+          parent: "Sulawesi Selatan",
+          lat: -4.4167,
+          lng: 119.65,
+          zoom: 10,
+        },
+        {
+          name: "Bone",
+          type: "Kabupaten",
+          parent: "Sulawesi Selatan",
+          lat: -4.75,
+          lng: 120.1667,
+          zoom: 10,
+        },
+        {
+          name: "Bulukumba",
+          type: "Kabupaten",
+          parent: "Sulawesi Selatan",
+          lat: -5.4167,
+          lng: 120.2333,
+          zoom: 10,
+        },
+        {
+          name: "Enrekang",
+          type: "Kabupaten",
+          parent: "Sulawesi Selatan",
+          lat: -3.5667,
+          lng: 119.7833,
+          zoom: 10,
+        },
+        {
+          name: "Gowa",
+          type: "Kabupaten",
+          parent: "Sulawesi Selatan",
+          lat: -5.3167,
+          lng: 119.7167,
+          zoom: 10,
+        },
+        {
+          name: "Jeneponto",
+          type: "Kabupaten",
+          parent: "Sulawesi Selatan",
+          lat: -5.6167,
+          lng: 119.7333,
+          zoom: 10,
+        },
+        {
+          name: "Kepulauan Selayar",
+          type: "Kabupaten",
+          parent: "Sulawesi Selatan",
+          lat: -6.1167,
+          lng: 120.4667,
+          zoom: 10,
+        },
+        {
+          name: "Luwu",
+          type: "Kabupaten",
+          parent: "Sulawesi Selatan",
+          lat: -3.1,
+          lng: 120.25,
+          zoom: 10,
+        },
+        {
+          name: "Luwu Timur",
+          type: "Kabupaten",
+          parent: "Sulawesi Selatan",
+          lat: -2.5667,
+          lng: 121.2,
+          zoom: 10,
+        },
+        {
+          name: "Luwu Utara",
+          type: "Kabupaten",
+          parent: "Sulawesi Selatan",
+          lat: -2.55,
+          lng: 120.1667,
+          zoom: 10,
+        },
+        {
+          name: "Maros",
+          type: "Kabupaten",
+          parent: "Sulawesi Selatan",
+          lat: -5.0,
+          lng: 119.65,
+          zoom: 10,
+        },
+        {
+          name: "Pangkajene dan Kepulauan",
+          type: "Kabupaten",
+          parent: "Sulawesi Selatan",
+          lat: -4.7667,
+          lng: 119.55,
+          zoom: 10,
+        },
+        {
+          name: "Pinrang",
+          type: "Kabupaten",
+          parent: "Sulawesi Selatan",
+          lat: -3.7833,
+          lng: 119.65,
+          zoom: 10,
+        },
+        {
+          name: "Sidenreng Rappang",
+          type: "Kabupaten",
+          parent: "Sulawesi Selatan",
+          lat: -3.8667,
+          lng: 119.9,
+          zoom: 10,
+        },
+        {
+          name: "Sinjai",
+          type: "Kabupaten",
+          parent: "Sulawesi Selatan",
+          lat: -5.2167,
+          lng: 120.1833,
+          zoom: 10,
+        },
+        {
+          name: "Soppeng",
+          type: "Kabupaten",
+          parent: "Sulawesi Selatan",
+          lat: -4.4167,
+          lng: 119.9167,
+          zoom: 10,
+        },
+        {
+          name: "Takalar",
+          type: "Kabupaten",
+          parent: "Sulawesi Selatan",
+          lat: -5.4,
+          lng: 119.5,
+          zoom: 10,
+        },
+        {
+          name: "Tana Toraja",
+          type: "Kabupaten",
+          parent: "Sulawesi Selatan",
+          lat: -3.1167,
+          lng: 119.75,
+          zoom: 10,
+        },
+        {
+          name: "Toraja Utara",
+          type: "Kabupaten",
+          parent: "Sulawesi Selatan",
+          lat: -2.9333,
+          lng: 119.9,
+          zoom: 10,
+        },
+        {
+          name: "Wajo",
+          type: "Kabupaten",
+          parent: "Sulawesi Selatan",
+          lat: -4.05,
+          lng: 120.1667,
+          zoom: 10,
+        },
+        {
+          name: "Makassar",
+          type: "Kota",
+          parent: "Sulawesi Selatan",
+          lat: -5.1477,
+          lng: 119.4327,
+          zoom: 12,
+        },
+        {
+          name: "Palopo",
+          type: "Kota",
+          parent: "Sulawesi Selatan",
+          lat: -3.0008,
+          lng: 120.1986,
+          zoom: 12,
+        },
+        {
+          name: "Parepare",
+          type: "Kota",
+          parent: "Sulawesi Selatan",
+          lat: -4.0135,
+          lng: 119.6255,
+          zoom: 12,
+        },
 
-  { name: "Sulawesi Tenggara", type: "Provinsi", parent: "Indonesia", lat: -4.1449, lng: 122.1746, zoom: 8 },
-  { name: "Bombana", type: "Kabupaten", parent: "Sulawesi Tenggara", lat: -4.75, lng: 121.6, zoom: 10 },
-  { name: "Buton", type: "Kabupaten", parent: "Sulawesi Tenggara", lat: -5.3333, lng: 122.8333, zoom: 10 },
-  { name: "Buton Selatan", type: "Kabupaten", parent: "Sulawesi Tenggara", lat: -5.5833, lng: 122.6833, zoom: 10 },
-  { name: "Buton Tengah", type: "Kabupaten", parent: "Sulawesi Tenggara", lat: -5.3, lng: 122.45, zoom: 10 },
-  { name: "Buton Utara", type: "Kabupaten", parent: "Sulawesi Tenggara", lat: -4.8333, lng: 123.0, zoom: 10 },
-  { name: "Kolaka", type: "Kabupaten", parent: "Sulawesi Tenggara", lat: -4.15, lng: 121.55, zoom: 10 },
-  { name: "Kolaka Timur", type: "Kabupaten", parent: "Sulawesi Tenggara", lat: -4.1667, lng: 121.95, zoom: 10 },
-  { name: "Kolaka Utara", type: "Kabupaten", parent: "Sulawesi Tenggara", lat: -3.45, lng: 121.1, zoom: 10 },
-  { name: "Konawe", type: "Kabupaten", parent: "Sulawesi Tenggara", lat: -3.8667, lng: 122.05, zoom: 10 },
-  { name: "Konawe Kepulauan", type: "Kabupaten", parent: "Sulawesi Tenggara", lat: -4.1167, lng: 123.1, zoom: 10 },
-  { name: "Konawe Selatan", type: "Kabupaten", parent: "Sulawesi Tenggara", lat: -4.3333, lng: 122.45, zoom: 10 },
-  { name: "Konawe Utara", type: "Kabupaten", parent: "Sulawesi Tenggara", lat: -3.4, lng: 122.1333, zoom: 10 },
-  { name: "Muna", type: "Kabupaten", parent: "Sulawesi Tenggara", lat: -4.95, lng: 122.6333, zoom: 10 },
-  { name: "Muna Barat", type: "Kabupaten", parent: "Sulawesi Tenggara", lat: -4.9833, lng: 122.4, zoom: 10 },
-  { name: "Wakatobi", type: "Kabupaten", parent: "Sulawesi Tenggara", lat: -5.45, lng: 123.75, zoom: 10 },
-  { name: "Baubau", type: "Kota", parent: "Sulawesi Tenggara", lat: -5.4667, lng: 122.6, zoom: 12 },
-  { name: "Kendari", type: "Kota", parent: "Sulawesi Tenggara", lat: -3.9985, lng: 122.5129, zoom: 12 },
+        {
+          name: "Sulawesi Tenggara",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: -4.1449,
+          lng: 122.1746,
+          zoom: 8,
+        },
+        {
+          name: "Bombana",
+          type: "Kabupaten",
+          parent: "Sulawesi Tenggara",
+          lat: -4.75,
+          lng: 121.6,
+          zoom: 10,
+        },
+        {
+          name: "Buton",
+          type: "Kabupaten",
+          parent: "Sulawesi Tenggara",
+          lat: -5.3333,
+          lng: 122.8333,
+          zoom: 10,
+        },
+        {
+          name: "Buton Selatan",
+          type: "Kabupaten",
+          parent: "Sulawesi Tenggara",
+          lat: -5.5833,
+          lng: 122.6833,
+          zoom: 10,
+        },
+        {
+          name: "Buton Tengah",
+          type: "Kabupaten",
+          parent: "Sulawesi Tenggara",
+          lat: -5.3,
+          lng: 122.45,
+          zoom: 10,
+        },
+        {
+          name: "Buton Utara",
+          type: "Kabupaten",
+          parent: "Sulawesi Tenggara",
+          lat: -4.8333,
+          lng: 123.0,
+          zoom: 10,
+        },
+        {
+          name: "Kolaka",
+          type: "Kabupaten",
+          parent: "Sulawesi Tenggara",
+          lat: -4.15,
+          lng: 121.55,
+          zoom: 10,
+        },
+        {
+          name: "Kolaka Timur",
+          type: "Kabupaten",
+          parent: "Sulawesi Tenggara",
+          lat: -4.1667,
+          lng: 121.95,
+          zoom: 10,
+        },
+        {
+          name: "Kolaka Utara",
+          type: "Kabupaten",
+          parent: "Sulawesi Tenggara",
+          lat: -3.45,
+          lng: 121.1,
+          zoom: 10,
+        },
+        {
+          name: "Konawe",
+          type: "Kabupaten",
+          parent: "Sulawesi Tenggara",
+          lat: -3.8667,
+          lng: 122.05,
+          zoom: 10,
+        },
+        {
+          name: "Konawe Kepulauan",
+          type: "Kabupaten",
+          parent: "Sulawesi Tenggara",
+          lat: -4.1167,
+          lng: 123.1,
+          zoom: 10,
+        },
+        {
+          name: "Konawe Selatan",
+          type: "Kabupaten",
+          parent: "Sulawesi Tenggara",
+          lat: -4.3333,
+          lng: 122.45,
+          zoom: 10,
+        },
+        {
+          name: "Konawe Utara",
+          type: "Kabupaten",
+          parent: "Sulawesi Tenggara",
+          lat: -3.4,
+          lng: 122.1333,
+          zoom: 10,
+        },
+        {
+          name: "Muna",
+          type: "Kabupaten",
+          parent: "Sulawesi Tenggara",
+          lat: -4.95,
+          lng: 122.6333,
+          zoom: 10,
+        },
+        {
+          name: "Muna Barat",
+          type: "Kabupaten",
+          parent: "Sulawesi Tenggara",
+          lat: -4.9833,
+          lng: 122.4,
+          zoom: 10,
+        },
+        {
+          name: "Wakatobi",
+          type: "Kabupaten",
+          parent: "Sulawesi Tenggara",
+          lat: -5.45,
+          lng: 123.75,
+          zoom: 10,
+        },
+        {
+          name: "Baubau",
+          type: "Kota",
+          parent: "Sulawesi Tenggara",
+          lat: -5.4667,
+          lng: 122.6,
+          zoom: 12,
+        },
+        {
+          name: "Kendari",
+          type: "Kota",
+          parent: "Sulawesi Tenggara",
+          lat: -3.9985,
+          lng: 122.5129,
+          zoom: 12,
+        },
 
-  // Maluku & Papua
-  { name: "Maluku", type: "Provinsi", parent: "Indonesia", lat: -3.2385, lng: 130.1453, zoom: 7 },
-  { name: "Buru", type: "Kabupaten", parent: "Maluku", lat: -3.4167, lng: 126.75, zoom: 10 },
-  { name: "Buru Selatan", type: "Kabupaten", parent: "Maluku", lat: -3.8667, lng: 126.8667, zoom: 10 },
-  { name: "Kepulauan Aru", type: "Kabupaten", parent: "Maluku", lat: -6.1667, lng: 134.45, zoom: 10 },
-  { name: "Kepulauan Tanimbar", type: "Kabupaten", parent: "Maluku", lat: -7.5, lng: 131.5, zoom: 10 },
-  { name: "Maluku Barat Daya", type: "Kabupaten", parent: "Maluku", lat: -7.8333, lng: 127.0, zoom: 10 },
-  { name: "Maluku Tengah", type: "Kabupaten", parent: "Maluku", lat: -3.25, lng: 129.25, zoom: 10 },
-  { name: "Maluku Tenggara", type: "Kabupaten", parent: "Maluku", lat: -5.75, lng: 132.75, zoom: 10 },
-  { name: "Seram Bagian Barat", type: "Kabupaten", parent: "Maluku", lat: -3.05, lng: 128.35, zoom: 10 },
-  { name: "Seram Bagian Timur", type: "Kabupaten", parent: "Maluku", lat: -3.5, lng: 130.5, zoom: 10 },
-  { name: "Ambon", type: "Kota", parent: "Maluku", lat: -3.6954, lng: 128.1814, zoom: 12 },
-  { name: "Tual", type: "Kota", parent: "Maluku", lat: -5.6333, lng: 132.75, zoom: 12 },
+        // Maluku & Papua
+        {
+          name: "Maluku",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: -3.2385,
+          lng: 130.1453,
+          zoom: 7,
+        },
+        {
+          name: "Buru",
+          type: "Kabupaten",
+          parent: "Maluku",
+          lat: -3.4167,
+          lng: 126.75,
+          zoom: 10,
+        },
+        {
+          name: "Buru Selatan",
+          type: "Kabupaten",
+          parent: "Maluku",
+          lat: -3.8667,
+          lng: 126.8667,
+          zoom: 10,
+        },
+        {
+          name: "Kepulauan Aru",
+          type: "Kabupaten",
+          parent: "Maluku",
+          lat: -6.1667,
+          lng: 134.45,
+          zoom: 10,
+        },
+        {
+          name: "Kepulauan Tanimbar",
+          type: "Kabupaten",
+          parent: "Maluku",
+          lat: -7.5,
+          lng: 131.5,
+          zoom: 10,
+        },
+        {
+          name: "Maluku Barat Daya",
+          type: "Kabupaten",
+          parent: "Maluku",
+          lat: -7.8333,
+          lng: 127.0,
+          zoom: 10,
+        },
+        {
+          name: "Maluku Tengah",
+          type: "Kabupaten",
+          parent: "Maluku",
+          lat: -3.25,
+          lng: 129.25,
+          zoom: 10,
+        },
+        {
+          name: "Maluku Tenggara",
+          type: "Kabupaten",
+          parent: "Maluku",
+          lat: -5.75,
+          lng: 132.75,
+          zoom: 10,
+        },
+        {
+          name: "Seram Bagian Barat",
+          type: "Kabupaten",
+          parent: "Maluku",
+          lat: -3.05,
+          lng: 128.35,
+          zoom: 10,
+        },
+        {
+          name: "Seram Bagian Timur",
+          type: "Kabupaten",
+          parent: "Maluku",
+          lat: -3.5,
+          lng: 130.5,
+          zoom: 10,
+        },
+        {
+          name: "Ambon",
+          type: "Kota",
+          parent: "Maluku",
+          lat: -3.6954,
+          lng: 128.1814,
+          zoom: 12,
+        },
+        {
+          name: "Tual",
+          type: "Kota",
+          parent: "Maluku",
+          lat: -5.6333,
+          lng: 132.75,
+          zoom: 12,
+        },
 
-  { name: "Maluku Utara", type: "Provinsi", parent: "Indonesia", lat: 1.5709, lng: 127.8088, zoom: 7 },
-  { name: "Halmahera Barat", type: "Kabupaten", parent: "Maluku Utara", lat: 1.25, lng: 127.55, zoom: 10 },
-  { name: "Halmahera Selatan", type: "Kabupaten", parent: "Maluku Utara", lat: -0.65, lng: 127.85, zoom: 10 },
-  { name: "Halmahera Tengah", type: "Kabupaten", parent: "Maluku Utara", lat: 0.4, lng: 128.45, zoom: 10 },
-  { name: "Halmahera Timur", type: "Kabupaten", parent: "Maluku Utara", lat: 1.2, lng: 128.45, zoom: 10 },
-  { name: "Halmahera Utara", type: "Kabupaten", parent: "Maluku Utara", lat: 1.75, lng: 127.95, zoom: 10 },
-  { name: "Kepulauan Sula", type: "Kabupaten", parent: "Maluku Utara", lat: -1.85, lng: 125.6, zoom: 10 },
-  { name: "Pulau Morotai", type: "Kabupaten", parent: "Maluku Utara", lat: 2.25, lng: 128.4, zoom: 10 },
-  { name: "Pulau Taliabu", type: "Kabupaten", parent: "Maluku Utara", lat: -1.85, lng: 124.75, zoom: 10 },
-  { name: "Ternate", type: "Kota", parent: "Maluku Utara", lat: 0.7833, lng: 127.3667, zoom: 12 },
-  { name: "Tidore Kepulauan", type: "Kota", parent: "Maluku Utara", lat: 0.6833, lng: 127.4333, zoom: 12 },
+        {
+          name: "Maluku Utara",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: 1.5709,
+          lng: 127.8088,
+          zoom: 7,
+        },
+        {
+          name: "Halmahera Barat",
+          type: "Kabupaten",
+          parent: "Maluku Utara",
+          lat: 1.25,
+          lng: 127.55,
+          zoom: 10,
+        },
+        {
+          name: "Halmahera Selatan",
+          type: "Kabupaten",
+          parent: "Maluku Utara",
+          lat: -0.65,
+          lng: 127.85,
+          zoom: 10,
+        },
+        {
+          name: "Halmahera Tengah",
+          type: "Kabupaten",
+          parent: "Maluku Utara",
+          lat: 0.4,
+          lng: 128.45,
+          zoom: 10,
+        },
+        {
+          name: "Halmahera Timur",
+          type: "Kabupaten",
+          parent: "Maluku Utara",
+          lat: 1.2,
+          lng: 128.45,
+          zoom: 10,
+        },
+        {
+          name: "Halmahera Utara",
+          type: "Kabupaten",
+          parent: "Maluku Utara",
+          lat: 1.75,
+          lng: 127.95,
+          zoom: 10,
+        },
+        {
+          name: "Kepulauan Sula",
+          type: "Kabupaten",
+          parent: "Maluku Utara",
+          lat: -1.85,
+          lng: 125.6,
+          zoom: 10,
+        },
+        {
+          name: "Pulau Morotai",
+          type: "Kabupaten",
+          parent: "Maluku Utara",
+          lat: 2.25,
+          lng: 128.4,
+          zoom: 10,
+        },
+        {
+          name: "Pulau Taliabu",
+          type: "Kabupaten",
+          parent: "Maluku Utara",
+          lat: -1.85,
+          lng: 124.75,
+          zoom: 10,
+        },
+        {
+          name: "Ternate",
+          type: "Kota",
+          parent: "Maluku Utara",
+          lat: 0.7833,
+          lng: 127.3667,
+          zoom: 12,
+        },
+        {
+          name: "Tidore Kepulauan",
+          type: "Kota",
+          parent: "Maluku Utara",
+          lat: 0.6833,
+          lng: 127.4333,
+          zoom: 12,
+        },
 
-  { name: "Papua", type: "Provinsi", parent: "Indonesia", lat: -4.2699, lng: 138.0804, zoom: 7 },
-  { name: "Biak Numfor", type: "Kabupaten", parent: "Papua", lat: -1.05, lng: 136.0, zoom: 10 },
-  { name: "Jayapura", type: "Kabupaten", parent: "Papua", lat: -2.75, lng: 140.25, zoom: 10 },
-  { name: "Keerom", type: "Kabupaten", parent: "Papua", lat: -3.35, lng: 140.75, zoom: 10 },
-  { name: "Kepulauan Yapen", type: "Kabupaten", parent: "Papua", lat: -1.7833, lng: 136.25, zoom: 10 },
-  { name: "Mamberamo Raya", type: "Kabupaten", parent: "Papua", lat: -2.25, lng: 138.5, zoom: 10 },
-  { name: "Sarmi", type: "Kabupaten", parent: "Papua", lat: -2.4, lng: 138.9, zoom: 10 },
-  { name: "Supiori", type: "Kabupaten", parent: "Papua", lat: -0.7833, lng: 135.6, zoom: 10 },
-  { name: "Waropen", type: "Kabupaten", parent: "Papua", lat: -2.6, lng: 136.75, zoom: 10 },
-  { name: "Jayapura", type: "Kota", parent: "Papua", lat: -2.5337, lng: 140.7181, zoom: 12 },
+        {
+          name: "Papua",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: -4.2699,
+          lng: 138.0804,
+          zoom: 7,
+        },
+        {
+          name: "Biak Numfor",
+          type: "Kabupaten",
+          parent: "Papua",
+          lat: -1.05,
+          lng: 136.0,
+          zoom: 10,
+        },
+        {
+          name: "Jayapura",
+          type: "Kabupaten",
+          parent: "Papua",
+          lat: -2.75,
+          lng: 140.25,
+          zoom: 10,
+        },
+        {
+          name: "Keerom",
+          type: "Kabupaten",
+          parent: "Papua",
+          lat: -3.35,
+          lng: 140.75,
+          zoom: 10,
+        },
+        {
+          name: "Kepulauan Yapen",
+          type: "Kabupaten",
+          parent: "Papua",
+          lat: -1.7833,
+          lng: 136.25,
+          zoom: 10,
+        },
+        {
+          name: "Mamberamo Raya",
+          type: "Kabupaten",
+          parent: "Papua",
+          lat: -2.25,
+          lng: 138.5,
+          zoom: 10,
+        },
+        {
+          name: "Sarmi",
+          type: "Kabupaten",
+          parent: "Papua",
+          lat: -2.4,
+          lng: 138.9,
+          zoom: 10,
+        },
+        {
+          name: "Supiori",
+          type: "Kabupaten",
+          parent: "Papua",
+          lat: -0.7833,
+          lng: 135.6,
+          zoom: 10,
+        },
+        {
+          name: "Waropen",
+          type: "Kabupaten",
+          parent: "Papua",
+          lat: -2.6,
+          lng: 136.75,
+          zoom: 10,
+        },
+        {
+          name: "Jayapura",
+          type: "Kota",
+          parent: "Papua",
+          lat: -2.5337,
+          lng: 140.7181,
+          zoom: 12,
+        },
 
-  { name: "Papua Barat", type: "Provinsi", parent: "Indonesia", lat: -1.3361, lng: 133.1747, zoom: 7 },
-  { name: "Fakfak", type: "Kabupaten", parent: "Papua Barat", lat: -2.9333, lng: 132.3, zoom: 10 },
-  { name: "Kaimana", type: "Kabupaten", parent: "Papua Barat", lat: -3.6667, lng: 133.75, zoom: 10 },
-  { name: "Manokwari", type: "Kabupaten", parent: "Papua Barat", lat: -0.8615, lng: 134.062, zoom: 12 },
-  { name: "Manokwari Selatan", type: "Kabupaten", parent: "Papua Barat", lat: -1.1667, lng: 133.85, zoom: 10 },
-  { name: "Pegunungan Arfak", type: "Kabupaten", parent: "Papua Barat", lat: -1.15, lng: 133.55, zoom: 10 },
-  { name: "Teluk Bintuni", type: "Kabupaten", parent: "Papua Barat", lat: -2.1167, lng: 133.5333, zoom: 10 },
-  { name: "Teluk Wondama", type: "Kabupaten", parent: "Papua Barat", lat: -2.65, lng: 134.45, zoom: 10 },
+        {
+          name: "Papua Barat",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: -1.3361,
+          lng: 133.1747,
+          zoom: 7,
+        },
+        {
+          name: "Fakfak",
+          type: "Kabupaten",
+          parent: "Papua Barat",
+          lat: -2.9333,
+          lng: 132.3,
+          zoom: 10,
+        },
+        {
+          name: "Kaimana",
+          type: "Kabupaten",
+          parent: "Papua Barat",
+          lat: -3.6667,
+          lng: 133.75,
+          zoom: 10,
+        },
+        {
+          name: "Manokwari",
+          type: "Kabupaten",
+          parent: "Papua Barat",
+          lat: -0.8615,
+          lng: 134.062,
+          zoom: 12,
+        },
+        {
+          name: "Manokwari Selatan",
+          type: "Kabupaten",
+          parent: "Papua Barat",
+          lat: -1.1667,
+          lng: 133.85,
+          zoom: 10,
+        },
+        {
+          name: "Pegunungan Arfak",
+          type: "Kabupaten",
+          parent: "Papua Barat",
+          lat: -1.15,
+          lng: 133.55,
+          zoom: 10,
+        },
+        {
+          name: "Teluk Bintuni",
+          type: "Kabupaten",
+          parent: "Papua Barat",
+          lat: -2.1167,
+          lng: 133.5333,
+          zoom: 10,
+        },
+        {
+          name: "Teluk Wondama",
+          type: "Kabupaten",
+          parent: "Papua Barat",
+          lat: -2.65,
+          lng: 134.45,
+          zoom: 10,
+        },
 
-  { name: "Papua Barat Daya", type: "Provinsi", parent: "Indonesia", lat: -1.4, lng: 132.2, zoom: 8 },
-  { name: "Maybrat", type: "Kabupaten", parent: "Papua Barat Daya", lat: -1.25, lng: 132.35, zoom: 10 },
-  { name: "Raja Ampat", type: "Kabupaten", parent: "Papua Barat Daya", lat: -0.95, lng: 130.65, zoom: 10 },
-  { name: "Sorong", type: "Kabupaten", parent: "Papua Barat Daya", lat: -1.15, lng: 131.5, zoom: 10 },
-  { name: "Sorong Selatan", type: "Kabupaten", parent: "Papua Barat Daya", lat: -1.6, lng: 132.1, zoom: 10 },
-  { name: "Tambrauw", type: "Kabupaten", parent: "Papua Barat Daya", lat: -0.85, lng: 132.45, zoom: 10 },
-  { name: "Sorong", type: "Kota", parent: "Papua Barat Daya", lat: -0.8762, lng: 131.2558, zoom: 12 },
+        {
+          name: "Papua Barat Daya",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: -1.4,
+          lng: 132.2,
+          zoom: 8,
+        },
+        {
+          name: "Maybrat",
+          type: "Kabupaten",
+          parent: "Papua Barat Daya",
+          lat: -1.25,
+          lng: 132.35,
+          zoom: 10,
+        },
+        {
+          name: "Raja Ampat",
+          type: "Kabupaten",
+          parent: "Papua Barat Daya",
+          lat: -0.95,
+          lng: 130.65,
+          zoom: 10,
+        },
+        {
+          name: "Sorong",
+          type: "Kabupaten",
+          parent: "Papua Barat Daya",
+          lat: -1.15,
+          lng: 131.5,
+          zoom: 10,
+        },
+        {
+          name: "Sorong Selatan",
+          type: "Kabupaten",
+          parent: "Papua Barat Daya",
+          lat: -1.6,
+          lng: 132.1,
+          zoom: 10,
+        },
+        {
+          name: "Tambrauw",
+          type: "Kabupaten",
+          parent: "Papua Barat Daya",
+          lat: -0.85,
+          lng: 132.45,
+          zoom: 10,
+        },
+        {
+          name: "Sorong",
+          type: "Kota",
+          parent: "Papua Barat Daya",
+          lat: -0.8762,
+          lng: 131.2558,
+          zoom: 12,
+        },
 
-  { name: "Papua Tengah", type: "Provinsi", parent: "Indonesia", lat: -3.6, lng: 136.2, zoom: 8 },
-  { name: "Deiyai", type: "Kabupaten", parent: "Papua Tengah", lat: -4.05, lng: 136.2, zoom: 10 },
-  { name: "Dogiyai", type: "Kabupaten", parent: "Papua Tengah", lat: -4.0, lng: 135.75, zoom: 10 },
-  { name: "Intan Jaya", type: "Kabupaten", parent: "Papua Tengah", lat: -3.45, lng: 136.75, zoom: 10 },
-  { name: "Mimika", type: "Kabupaten", parent: "Papua Tengah", lat: -4.55, lng: 136.9, zoom: 10 },
-  { name: "Nabire", type: "Kabupaten", parent: "Papua Tengah", lat: -3.3667, lng: 135.5, zoom: 10 },
-  { name: "Paniai", type: "Kabupaten", parent: "Papua Tengah", lat: -3.9, lng: 136.35, zoom: 10 },
-  { name: "Puncak", type: "Kabupaten", parent: "Papua Tengah", lat: -3.75, lng: 137.25, zoom: 10 },
-  { name: "Puncak Jaya", type: "Kabupaten", parent: "Papua Tengah", lat: -3.7, lng: 137.65, zoom: 10 },
+        {
+          name: "Papua Tengah",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: -3.6,
+          lng: 136.2,
+          zoom: 8,
+        },
+        {
+          name: "Deiyai",
+          type: "Kabupaten",
+          parent: "Papua Tengah",
+          lat: -4.05,
+          lng: 136.2,
+          zoom: 10,
+        },
+        {
+          name: "Dogiyai",
+          type: "Kabupaten",
+          parent: "Papua Tengah",
+          lat: -4.0,
+          lng: 135.75,
+          zoom: 10,
+        },
+        {
+          name: "Intan Jaya",
+          type: "Kabupaten",
+          parent: "Papua Tengah",
+          lat: -3.45,
+          lng: 136.75,
+          zoom: 10,
+        },
+        {
+          name: "Mimika",
+          type: "Kabupaten",
+          parent: "Papua Tengah",
+          lat: -4.55,
+          lng: 136.9,
+          zoom: 10,
+        },
+        {
+          name: "Nabire",
+          type: "Kabupaten",
+          parent: "Papua Tengah",
+          lat: -3.3667,
+          lng: 135.5,
+          zoom: 10,
+        },
+        {
+          name: "Paniai",
+          type: "Kabupaten",
+          parent: "Papua Tengah",
+          lat: -3.9,
+          lng: 136.35,
+          zoom: 10,
+        },
+        {
+          name: "Puncak",
+          type: "Kabupaten",
+          parent: "Papua Tengah",
+          lat: -3.75,
+          lng: 137.25,
+          zoom: 10,
+        },
+        {
+          name: "Puncak Jaya",
+          type: "Kabupaten",
+          parent: "Papua Tengah",
+          lat: -3.7,
+          lng: 137.65,
+          zoom: 10,
+        },
 
-  { name: "Papua Selatan", type: "Provinsi", parent: "Indonesia", lat: -6.8, lng: 139.6, zoom: 7 },
-  { name: "Asmat", type: "Kabupaten", parent: "Papua Selatan", lat: -5.5, lng: 138.5, zoom: 10 },
-  { name: "Boven Digoel", type: "Kabupaten", parent: "Papua Selatan", lat: -6.1, lng: 140.35, zoom: 10 },
-  { name: "Mappi", type: "Kabupaten", parent: "Papua Selatan", lat: -6.65, lng: 139.35, zoom: 10 },
-  { name: "Merauke", type: "Kabupaten", parent: "Papua Selatan", lat: -7.5, lng: 140.0, zoom: 10 },
+        {
+          name: "Papua Selatan",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: -6.8,
+          lng: 139.6,
+          zoom: 7,
+        },
+        {
+          name: "Asmat",
+          type: "Kabupaten",
+          parent: "Papua Selatan",
+          lat: -5.5,
+          lng: 138.5,
+          zoom: 10,
+        },
+        {
+          name: "Boven Digoel",
+          type: "Kabupaten",
+          parent: "Papua Selatan",
+          lat: -6.1,
+          lng: 140.35,
+          zoom: 10,
+        },
+        {
+          name: "Mappi",
+          type: "Kabupaten",
+          parent: "Papua Selatan",
+          lat: -6.65,
+          lng: 139.35,
+          zoom: 10,
+        },
+        {
+          name: "Merauke",
+          type: "Kabupaten",
+          parent: "Papua Selatan",
+          lat: -7.5,
+          lng: 140.0,
+          zoom: 10,
+        },
 
-  { name: "Papua Pegunungan", type: "Provinsi", parent: "Indonesia", lat: -4.1, lng: 138.9, zoom: 8 },
-  { name: "Jayawijaya", type: "Kabupaten", parent: "Papua Pegunungan", lat: -4.1, lng: 138.95, zoom: 10 },
-  { name: "Lanny Jaya", type: "Kabupaten", parent: "Papua Pegunungan", lat: -4.0, lng: 138.25, zoom: 10 },
-  { name: "Mamberamo Tengah", type: "Kabupaten", parent: "Papua Pegunungan", lat: -3.55, lng: 138.85, zoom: 10 },
-  { name: "Nduga", type: "Kabupaten", parent: "Papua Pegunungan", lat: -4.45, lng: 138.15, zoom: 10 },
-  { name: "Pegunungan Bintang", type: "Kabupaten", parent: "Papua Pegunungan", lat: -4.75, lng: 140.35, zoom: 10 },
-  { name: "Tolikara", type: "Kabupaten", parent: "Papua Pegunungan", lat: -3.45, lng: 138.15, zoom: 10 },
-  { name: "Yahukimo", type: "Kabupaten", parent: "Papua Pegunungan", lat: -4.55, lng: 139.55, zoom: 10 },
-  { name: "Yalimo", type: "Kabupaten", parent: "Papua Pegunungan", lat: -3.85, lng: 139.55, zoom: 10 },
-];
+        {
+          name: "Papua Pegunungan",
+          type: "Provinsi",
+          parent: "Indonesia",
+          lat: -4.1,
+          lng: 138.9,
+          zoom: 8,
+        },
+        {
+          name: "Jayawijaya",
+          type: "Kabupaten",
+          parent: "Papua Pegunungan",
+          lat: -4.1,
+          lng: 138.95,
+          zoom: 10,
+        },
+        {
+          name: "Lanny Jaya",
+          type: "Kabupaten",
+          parent: "Papua Pegunungan",
+          lat: -4.0,
+          lng: 138.25,
+          zoom: 10,
+        },
+        {
+          name: "Mamberamo Tengah",
+          type: "Kabupaten",
+          parent: "Papua Pegunungan",
+          lat: -3.55,
+          lng: 138.85,
+          zoom: 10,
+        },
+        {
+          name: "Nduga",
+          type: "Kabupaten",
+          parent: "Papua Pegunungan",
+          lat: -4.45,
+          lng: 138.15,
+          zoom: 10,
+        },
+        {
+          name: "Pegunungan Bintang",
+          type: "Kabupaten",
+          parent: "Papua Pegunungan",
+          lat: -4.75,
+          lng: 140.35,
+          zoom: 10,
+        },
+        {
+          name: "Tolikara",
+          type: "Kabupaten",
+          parent: "Papua Pegunungan",
+          lat: -3.45,
+          lng: 138.15,
+          zoom: 10,
+        },
+        {
+          name: "Yahukimo",
+          type: "Kabupaten",
+          parent: "Papua Pegunungan",
+          lat: -4.55,
+          lng: 139.55,
+          zoom: 10,
+        },
+        {
+          name: "Yalimo",
+          type: "Kabupaten",
+          parent: "Papua Pegunungan",
+          lat: -3.85,
+          lng: 139.55,
+          zoom: 10,
+        },
+      ];
 
       const DEFAULT_LISTINGS = [
         {
@@ -2418,6 +6352,9 @@
         maxBoundsViscosity: 1.0,
       }).setView([-2.5, 118.0], 4.7);
       L.control.zoom({ position: "bottomright" }).addTo(map);
+      map.attributionControl.addAttribution(
+        "Batas administrasi &copy; geoBoundaries · BNPB (Kecamatan) · sumber: BPS, WFP, OCHA (ADM2, 2020)",
+      );
       const osmLayer = L.tileLayer(
         "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
         { maxZoom: 19, attribution: "&copy; OpenStreetMap" },
@@ -2537,8 +6474,8 @@
         const zoneVal = Number(document.getElementById("zntValue")?.value || 0);
         const refVal = zoneVal > 0 ? zoneVal : anchor;
         if (refVal > 0) return getZNTColorClassByValue(refVal).color;
-        const barBg = document.getElementById("zntColorPreviewBar")?.style
-          .backgroundColor;
+        const barBg =
+          document.getElementById("zntColorPreviewBar")?.style.backgroundColor;
         return barBg || "#2e8b3c";
       }
 
@@ -2629,9 +6566,10 @@
         };
         walk(geometry?.coordinates);
         if (!coords.length) return null;
-        const sum = coords.reduce((acc, p) => [acc[0] + p[0], acc[1] + p[1]], [
-          0, 0,
-        ]);
+        const sum = coords.reduce(
+          (acc, p) => [acc[0] + p[0], acc[1] + p[1]],
+          [0, 0],
+        );
         return [sum[0] / coords.length, sum[1] / coords.length];
       }
 
@@ -2697,12 +6635,12 @@
           legendBar.classList.toggle("hidden", Boolean(isZoneActive));
         }
         if (isZoneActive) {
-          if (sidebarTitle)
-            sidebarTitle.textContent = "Tanah di Zona Terpilih";
+          if (sidebarTitle) sidebarTitle.textContent = "Tanah di Zona Terpilih";
           const countText =
             document.getElementById("zntZoneLandTotal")?.textContent ||
             "0 bidang";
-          if (resultsCount) resultsCount.textContent = `${countText} di zona ini`;
+          if (resultsCount)
+            resultsCount.textContent = `${countText} di zona ini`;
         } else {
           if (sidebarTitle) sidebarTitle.textContent = "Daftar Bidang Tanah";
           renderAll();
@@ -2848,7 +6786,14 @@
 
       const bindZNTInfo = (feature, layer) => {
         const p = feature?.properties || {};
-        const zone = zntProperty(p, "zone_number", "NOZN", "NO_ZONA", "id", "ID");
+        const zone = zntProperty(
+          p,
+          "zone_number",
+          "NOZN",
+          "NO_ZONA",
+          "id",
+          "ID",
+        );
         const usage = zntProperty(
           p,
           "usage_type",
@@ -3077,17 +7022,17 @@
 
         const hasActive = Boolean(
           q ||
-            region !== "all" ||
-            status !== "all" ||
-            cert !== "all" ||
-            type !== "all" ||
-            maxP !== "all" ||
-            year !== "all" ||
-            usage !== "all" ||
-            valueRange !== "all" ||
-            activeZNTColorClassId !== "all" ||
-            activeCityBoundaryGeoJSON ||
-            showFavoritesOnly,
+          region !== "all" ||
+          status !== "all" ||
+          cert !== "all" ||
+          type !== "all" ||
+          maxP !== "all" ||
+          year !== "all" ||
+          usage !== "all" ||
+          valueRange !== "all" ||
+          activeZNTColorClassId !== "all" ||
+          activeCityBoundaryGeoJSON ||
+          showFavoritesOnly,
         );
         document
           .getElementById("resetFiltersBtn")
@@ -3956,6 +7901,10 @@
         searchDropdownResults = document.getElementById(
           "searchDropdownResults",
         ),
+        searchDropdownMobile = document.getElementById("searchDropdownMobile"),
+        searchDropdownResultsMobile = document.getElementById(
+          "searchDropdownResultsMobile",
+        ),
         clearSearchBtn = document.getElementById("clearSearchBtn"),
         toggleSearchBoundsBtn = document.getElementById(
           "toggleSearchBoundsBtn",
@@ -3965,11 +7914,21 @@
         );
       let geocodeTimer = null,
         lastSearchResults = [],
-        lastLocalRegionResults = [];
+        lastLocalRegionResults = [],
+        lastSelectedBoundaryPlace = null;
+      const indonesiaBoundaryCache = new Map();
       const getActiveSearchQuery = () =>
         (searchInput.value || searchInputMobile.value || "")
           .toLowerCase()
           .trim();
+      const setSearchDropdownHTML = (markup) => {
+        searchDropdownResults.innerHTML = markup;
+        searchDropdownResultsMobile.innerHTML = markup;
+      };
+      const setSearchDropdownVisible = (visible) => {
+        searchDropdown.classList.toggle("hidden", !visible);
+        searchDropdownMobile.classList.toggle("hidden", !visible);
+      };
       const clearSearchBoundsOverlay = () => {
         if (searchBoundsLayer) {
           map.removeLayer(searchBoundsLayer);
@@ -3984,7 +7943,8 @@
         clearSearchBoundsOverlay();
         if (!place || !showSearchBoundsOverlay) return;
         const label = place.display_name || "Wilayah";
-        const geojson = place.geojson;
+        const geojson = place.geojson || place.geometry;
+        lastSelectedBoundaryPlace = place;
         if (
           geojson &&
           (geojson.type === "Polygon" ||
@@ -4003,7 +7963,7 @@
               fillOpacity: 0.08,
             },
           })
-            .bindTooltip(`Batas kota: ${escapeHTML(label)}`)
+            // .bindTooltip(`Batas kota: ${escapeHTML(label)}`)
             .addTo(map);
           if (searchBoundsLayer.getBounds?.().isValid()) {
             map.fitBounds(searchBoundsLayer.getBounds(), {
@@ -4054,16 +8014,15 @@
         const bounds = map.getBounds();
         const restrictBounds = Boolean(searchWithinMapBounds?.checked);
 
-        return INDONESIA_REGIONS_CATALOG
-          .filter((region) => {
-            if (restrictBounds && bounds?.isValid()) {
-              if (!bounds.contains([region.lat, region.lng])) return false;
-            }
-            const hay = normalizeZNTSearchText(
-              `${region.name} ${region.parent} ${region.type}`,
-            );
-            return tokens.every((tok) => hay.includes(tok));
-          })
+        return INDONESIA_REGIONS_CATALOG.filter((region) => {
+          if (restrictBounds && bounds?.isValid()) {
+            if (!bounds.contains([region.lat, region.lng])) return false;
+          }
+          const hay = normalizeZNTSearchText(
+            `${region.name} ${region.parent} ${region.type}`,
+          );
+          return tokens.every((tok) => hay.includes(tok));
+        })
           .map((region) => {
             const nameNorm = normalizeZNTSearchText(region.name);
             let score = 0;
@@ -4114,29 +8073,55 @@
         return parts.join("");
       }
 
-      async function renderSearchDropdown(q) {
+      async function renderSearchDropdown(q, fetchRemote = false) {
         q = (q || "").trim();
         clearSearchBtn.classList.toggle("hidden", !q);
         if (!q) {
-          searchDropdown.classList.add("hidden");
+          setSearchDropdownVisible(false);
           toggleSearchBoundsBtn.classList.add("hidden");
+          lastLocalRegionResults = [];
+          lastSearchResults = [];
           return;
         }
+
         const queryAtStart = q;
         const localRegions = getLocalIndonesiaRegionSuggestions(q);
         lastLocalRegionResults = localRegions;
 
-        searchDropdownResults.innerHTML = buildSearchDropdownHTML(
-          localRegions,
-          [],
+        // Referensi lokal ditampilkan langsung, tanpa menunggu jaringan.
+        setSearchDropdownHTML(
+          buildSearchDropdownHTML(
+            localRegions,
+            fetchRemote ? lastSearchResults : [],
+          ),
         );
-        searchDropdown.classList.remove("hidden");
+        setSearchDropdownVisible(true);
+
+        if (!fetchRemote) {
+          toggleSearchBoundsBtn.classList.toggle(
+            "hidden",
+            !(localRegions.length || lastSearchResults.length),
+          );
+          return;
+        }
 
         let places = [];
         try {
           const b = map.getBounds();
+          const params = new URLSearchParams({
+            format: "jsonv2",
+            polygon_geojson: "1",
+            addressdetails: "1",
+            countrycodes: "id",
+            limit: "6",
+            viewbox: `${b.getWest()},${b.getNorth()},${b.getEast()},${b.getSouth()}`,
+            q,
+          });
+          if (searchWithinMapBounds.checked) params.set("bounded", "1");
+
           const res = await fetch(
-            `https://nominatim.openstreetmap.org/search?format=json&polygon_geojson=1&countrycodes=id&limit=6&viewbox=${b.getWest()},${b.getNorth()},${b.getEast()},${b.getSouth()}${searchWithinMapBounds.checked ? "&bounded=1" : ""}&q=${encodeURIComponent(q)}`,
+            `https://nominatim.openstreetmap.org/search?${params.toString()}`,
+            { headers: { Accept: "application/json" } },
           );
           if (res.ok) places = await res.json();
         } catch (error) {
@@ -4144,29 +8129,262 @@
         }
         if (getActiveSearchQuery() !== queryAtStart.toLocaleLowerCase("id-ID"))
           return;
+
         lastSearchResults = places;
+        const currentLocalRegions = getLocalIndonesiaRegionSuggestions(q);
+        lastLocalRegionResults = currentLocalRegions;
         toggleSearchBoundsBtn.classList.toggle(
           "hidden",
-          !(places.length || localRegions.length),
+          !(places.length || currentLocalRegions.length),
         );
-        searchDropdownResults.innerHTML = buildSearchDropdownHTML(
-          localRegions,
-          places,
+        setSearchDropdownHTML(
+          buildSearchDropdownHTML(currentLocalRegions, places),
         );
-        searchDropdown.classList.remove("hidden");
+        setSearchDropdownVisible(true);
       }
 
-      window.focusLocalRegion = (idx) => {
+      let indonesiaAdmin2GeoJSONPromise = null;
+
+      async function loadIndonesiaAdmin2Boundaries() {
+        if (!indonesiaAdmin2GeoJSONPromise) {
+          indonesiaAdmin2GeoJSONPromise = (async () => {
+            const metadataResponse = await fetch(
+              "https://www.geoboundaries.org/api/current/gbOpen/IDN/ADM2/",
+              { headers: { Accept: "application/json" } },
+            );
+            if (!metadataResponse.ok)
+              throw new Error(
+                `geoBoundaries metadata HTTP ${metadataResponse.status}`,
+              );
+
+            const metadata = await metadataResponse.json();
+            const geojsonUrl =
+              metadata.simplifiedGeometryGeoJSON || metadata.gjDownloadURL;
+            if (!geojsonUrl)
+              throw new Error("URL GeoJSON ADM2 tidak tersedia.");
+
+            const geometryResponse = await fetch(geojsonUrl, {
+              headers: { Accept: "application/geo+json, application/json" },
+            });
+            if (!geometryResponse.ok)
+              throw new Error(`GeoJSON ADM2 HTTP ${geometryResponse.status}`);
+
+            const collection = await geometryResponse.json();
+            if (!Array.isArray(collection.features))
+              throw new Error("Format GeoJSON ADM2 tidak valid.");
+
+            return collection;
+          })().catch((error) => {
+            // Izinkan percobaan ulang jika jaringan/API sedang bermasalah.
+            indonesiaAdmin2GeoJSONPromise = null;
+            throw error;
+          });
+        }
+        return indonesiaAdmin2GeoJSONPromise;
+      }
+
+      async function fetchIndonesiaAdministrativeBoundary(region) {
+        const cacheKey =
+          `${region.type}|${region.name}|${region.parent}`.toLocaleLowerCase(
+            "id-ID",
+          );
+        if (indonesiaBoundaryCache.has(cacheKey))
+          return indonesiaBoundaryCache.get(cacheKey);
+
+        const targetName = normalizeZNTSearchText(region.name);
+        const parentParts = String(region.parent || "")
+          .split(",")
+          .map((part) => part.trim());
+        const targetParentArea = normalizeZNTSearchText(parentParts[0] || "");
+        const targetProvince = normalizeZNTSearchText(
+          parentParts[parentParts.length - 1] || "",
+        );
+
+        // Kecamatan bukan ADM2. Ambil batas kecamatan dari layer administrasi
+        // BNPB, yang menyediakan field NAMA_KEC, NAMA_KAB, dan NAMA_PROP.
+        if (normalizeZNTSearchText(region.type) === "kecamatan") {
+          try {
+            const params = new URLSearchParams({
+              where: `NAMA_KEC='${String(region.name).replace(/'/g, "''")}'`,
+              outFields: "*",
+              returnGeometry: "true",
+              outSR: "4326",
+              f: "geojson",
+            });
+            const response = await fetch(
+              `https://gis.bnpb.go.id/server/rest/services/Basemap/batas_administrasi/MapServer/3/query?${params.toString()}`,
+              { headers: { Accept: "application/geo+json, application/json" } },
+            );
+            if (!response.ok)
+              throw new Error(`BNPB Kecamatan HTTP ${response.status}`);
+            const collection = await response.json();
+            const features = Array.isArray(collection.features)
+              ? collection.features
+              : [];
+            const selected =
+              features.find((feature) => {
+                const props = feature.properties || {};
+                const kec = normalizeZNTSearchText(props.NAMA_KEC || "");
+                const kab = normalizeZNTSearchText(props.NAMA_KAB || "");
+                const prov = normalizeZNTSearchText(props.NAMA_PROP || "");
+                const parentAreaMatch =
+                  !targetParentArea ||
+                  !kab ||
+                  kab.includes(
+                    targetParentArea.replace(/^kabupaten |^kota /, ""),
+                  );
+                const provinceMatch =
+                  !targetProvince || !prov || prov === targetProvince;
+                return (
+                  kec === targetName &&
+                  parentAreaMatch &&
+                  provinceMatch &&
+                  feature.geometry
+                );
+              }) || features.find((feature) => feature.geometry);
+
+            if (selected?.geometry) {
+              const result = {
+                type: "Feature",
+                geometry: selected.geometry,
+                properties: selected.properties || {},
+                display_name: `${region.type} ${region.name}, ${region.parent}, Indonesia`,
+              };
+              indonesiaBoundaryCache.set(cacheKey, result);
+              return result;
+            }
+          } catch (error) {
+            console.warn(
+              `Gagal memuat batas kecamatan ${region.name} dari BNPB:`,
+              error,
+            );
+          }
+        }
+
+        try {
+          // Dataset ADM2 geoBoundaries berisi poligon Kabupaten/Kota.
+          const collection = await loadIndonesiaAdmin2Boundaries();
+          const candidates = collection.features
+            .map((feature) => {
+              const props = feature.properties || {};
+              const name = normalizeZNTSearchText(
+                props.shapeName ||
+                  props.ADM2_NAME ||
+                  props.NAME_2 ||
+                  props.name ||
+                  "",
+              );
+              const parent = normalizeZNTSearchText(
+                props.ADM1_NAME ||
+                  props.ADM1 ||
+                  props.NAME_1 ||
+                  props.province ||
+                  "",
+              );
+              const nameMatch =
+                name === targetName ||
+                name === targetParentArea.replace(/^kabupaten |^kota /, "");
+              // ADM1_NAME pada geoBoundaries adalah PROVINSI, bukan kabupaten/kota.
+              const parentMatch =
+                !parent || !targetProvince || parent === targetProvince;
+              return { feature, nameMatch, parentMatch };
+            })
+            .filter((item) => item.nameMatch && item.parentMatch);
+
+          const selected = candidates[0]?.feature;
+          if (selected?.geometry) {
+            const result = {
+              type: "Feature",
+              geometry: selected.geometry,
+              properties: selected.properties || {},
+              display_name: `${region.type} ${region.name}, ${region.parent}, Indonesia`,
+            };
+            indonesiaBoundaryCache.set(cacheKey, result);
+            return result;
+          }
+        } catch (error) {
+          console.warn("Dataset batas ADM2 geoBoundaries gagal dimuat:", error);
+        }
+
+        // Fallback Nominatim bila fitur tidak ditemukan pada dataset batas.
+        const regionPrefix =
+          region.type === "Kabupaten"
+            ? "Kabupaten"
+            : region.type === "Kota"
+              ? "Kota"
+              : region.type;
+        const query = `${regionPrefix} ${region.name}, ${region.parent}, Indonesia`;
+        const params = new URLSearchParams({
+          format: "jsonv2",
+          polygon_geojson: "1",
+          addressdetails: "1",
+          countrycodes: "id",
+          layer: "boundary",
+          limit: "8",
+          q: query,
+        });
+
+        try {
+          const response = await fetch(
+            `https://nominatim.openstreetmap.org/search?${params.toString()}`,
+            { headers: { Accept: "application/json" } },
+          );
+          if (!response.ok)
+            throw new Error(`Nominatim HTTP ${response.status}`);
+          const results = await response.json();
+          const match = results.find(
+            (item) =>
+              item?.geojson &&
+              ["Polygon", "MultiPolygon"].includes(item.geojson.type),
+          );
+          if (match) {
+            indonesiaBoundaryCache.set(cacheKey, match);
+            return match;
+          }
+        } catch (error) {
+          console.warn(`Gagal memuat batas ${region.name}:`, error);
+        }
+
+        return null;
+      }
+
+      window.focusLocalRegion = async (idx) => {
         const reg = lastLocalRegionResults[idx];
         if (!reg) return;
-        searchInput.value = reg.name;
-        searchInputMobile.value = reg.name;
+
+        searchInput.value = `${reg.type} ${reg.name}`;
+        searchInputMobile.value = searchInput.value;
         clearSearchBtn.classList.remove("hidden");
+        setSearchDropdownVisible(false);
+
         clearSearchBoundsOverlay();
-        map.flyTo([reg.lat, reg.lng], reg.zoom || 12, { duration: 0.7 });
-        searchDropdown.classList.add("hidden");
+        lastSelectedBoundaryPlace = null;
+        map.flyTo([reg.lat, reg.lng], reg.zoom || 10, { duration: 0.7 });
+        showToast(`Memuat batas administrasi ${reg.name}...`);
+
+        const boundary = await fetchIndonesiaAdministrativeBoundary(reg);
+        if (
+          normalizeZNTSearchText(getActiveSearchQuery()) !==
+          normalizeZNTSearchText(`${reg.type} ${reg.name}`)
+        )
+          return;
+
+        if (boundary) {
+          drawSearchBounds(boundary);
+          const bounds = searchBoundsLayer?.getBounds?.();
+          if (bounds?.isValid()) {
+            map.fitBounds(bounds, {
+              padding: [36, 36],
+              maxZoom: reg.zoom || 13,
+            });
+          }
+          showToast(`Batas administrasi ${reg.type} ${reg.name} ditampilkan.`);
+        } else {
+          showToast(
+            `Polygon batas ${reg.name} belum tersedia dari layanan peta. Lokasi pusat tetap ditampilkan.`,
+          );
+        }
         renderAll();
-        showToast(`${reg.name} (${reg.type} · ${reg.parent})`);
       };
 
       window.focusGeocodedPlace = (lat, lon, i) => {
@@ -4176,7 +8394,7 @@
           clearSearchBoundsOverlay();
           map.flyTo([lat, lon], 15);
         }
-        searchDropdown.classList.add("hidden");
+        setSearchDropdownVisible(false);
         const visibleZNTCount = purbalinggaZNTLayer.getLayers().length;
         if (activeCityBoundaryGeoJSON) {
           showToast(
@@ -4184,28 +8402,48 @@
           );
         }
       };
-      searchInput.addEventListener("input", () => {
-        searchInputMobile.value = searchInput.value;
+
+      function handleSearchInput(value) {
+        searchInput.value = value;
+        searchInputMobile.value = value;
         renderAll();
         clearTimeout(geocodeTimer);
-        geocodeTimer = setTimeout(
-          () => renderSearchDropdown(searchInput.value),
-          140,
-        );
+
+        // Tampilkan referensi wilayah lokal seketika.
+        renderSearchDropdown(value, false);
+
+        // Tambahkan hasil Nominatim setelah jeda 250 ms.
+        geocodeTimer = setTimeout(() => renderSearchDropdown(value, true), 250);
+      }
+
+      searchInput.addEventListener("input", () => {
+        handleSearchInput(searchInput.value);
       });
       searchInputMobile.addEventListener("input", () => {
-        searchInput.value = searchInputMobile.value;
-        renderAll();
-        clearTimeout(geocodeTimer);
-        geocodeTimer = setTimeout(
-          () => renderSearchDropdown(searchInputMobile.value),
-          180,
-        );
+        handleSearchInput(searchInputMobile.value);
+      });
+
+      [searchInput, searchInputMobile].forEach((input) => {
+        input.addEventListener("focus", () => {
+          if (input.value.trim()) {
+            clearTimeout(geocodeTimer);
+            renderSearchDropdown(input.value, false);
+            geocodeTimer = setTimeout(
+              () => renderSearchDropdown(input.value, true),
+              250,
+            );
+          }
+        });
       });
       document.addEventListener("click", (e) => {
         const searchContainer = document.getElementById("searchContainer");
-        if (searchContainer && !searchContainer.contains(e.target)) {
-          searchDropdown.classList.add("hidden");
+        const mobileSearch = searchInputMobile.closest(".md\\:hidden");
+        if (
+          searchContainer &&
+          !searchContainer.contains(e.target) &&
+          (!mobileSearch || !mobileSearch.contains(e.target))
+        ) {
+          setSearchDropdownVisible(false);
         }
       });
       toggleSearchBoundsBtn.addEventListener("click", () => {
@@ -4215,6 +8453,8 @@
             map.removeLayer(searchBoundsLayer);
             searchBoundsLayer = null;
           }
+        } else if (lastSelectedBoundaryPlace) {
+          drawSearchBounds(lastSelectedBoundaryPlace);
         } else if (lastSearchResults[0]) {
           drawSearchBounds(lastSearchResults[0]);
         }
@@ -4226,8 +8466,11 @@
         searchInput.value = "";
         searchInputMobile.value = "";
         clearSearchBtn.classList.add("hidden");
-        searchDropdown.classList.add("hidden");
+        setSearchDropdownVisible(false);
         clearSearchBoundsOverlay();
+        lastSelectedBoundaryPlace = null;
+        lastSearchResults = [];
+        lastLocalRegionResults = [];
         renderAll();
       });
 
@@ -4626,7 +8869,8 @@
         "desktopSidebarToggleLabel",
       );
       const reopenSidebarFab = document.getElementById("reopenSidebarFab");
-      const mobileToggleSidebarBtn = document.getElementById("toggleSidebarBtn");
+      const mobileToggleSidebarBtn =
+        document.getElementById("toggleSidebarBtn");
       let isDesktopSidebarOpen = true;
       let isMobileSidebarOpen = false;
 
