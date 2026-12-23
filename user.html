@@ -6273,7 +6273,19 @@
           extUrl = getStreetViewExternalUrl(lat, lng);
         if (apiKey)
           return `<div class="space-y-2"><div class="relative ${heightClass} w-full rounded-2xl overflow-hidden border border-amber-200 bg-slate-900"><iframe src="${getStreetViewEmbedUrl(lat, lng, apiKey)}" class="w-full h-full border-0" loading="lazy" allowfullscreen></iframe></div><div class="flex items-center justify-between text-[11px]"><button type="button" onclick="promptGmapsApiKey()" class="text-amber-800 hover:underline font-semibold">Ubah API Key</button><a href="${extUrl}" target="_blank" rel="noopener noreferrer" class="text-brand-700 hover:underline font-bold">Buka di Tab Baru ↗</a></div></div>`;
-        return `<div class="rounded-2xl border border-dashed border-amber-300 bg-amber-50/80 p-3.5 space-y-2.5"><div class="text-xs font-extrabold text-amber-950">Slot Embedded Street View</div><p class="text-[11px] text-amber-800">Isi <b>Google Maps Embed API Key</b> untuk tampil langsung, atau buka eksternal (${Number(lat).toFixed(5)}, ${Number(lng).toFixed(5)}).</p><div class="flex flex-wrap gap-2"><button type="button" onclick="promptGmapsApiKey()" class="px-3 py-1.5 rounded-xl bg-amber-600 text-white text-[11px] font-bold">Pasang API Key</button><a href="${extUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl border border-amber-300 bg-white text-amber-900 text-[11px] font-bold">Buka Street View ↗</a></div></div>`;
+        return `<div class="rounded-2xl border border-dashed border-amber-300 bg-amber-50/80 p-3.5 space-y-2.5">
+  <div class="text-xs font-extrabold text-amber-950">Slot Embedded Street View</div>
+  <p class="text-[11px] text-amber-800">
+    Google Maps Embed API Key belum tersedia. Buka Street View melalui Google Maps.
+    (${Number(lat).toFixed(5)}, ${Number(lng).toFixed(5)}).
+  </p>
+  <div class="flex flex-wrap gap-2">
+    <a href="${extUrl}" target="_blank" rel="noopener noreferrer"
+      class="px-3 py-1.5 rounded-xl border border-amber-300 bg-white text-amber-900 text-[11px] font-bold">
+      Buka Street View ↗
+    </a>
+  </div>
+</div>`;
       }
       window.promptGmapsApiKey = function () {
         const input = prompt(
