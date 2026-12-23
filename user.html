@@ -437,6 +437,7 @@
             ><i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Akses Publik
             · Read-only</span
           >
+
           <button
             id="streetViewModeBtn"
             type="button"
@@ -455,6 +456,15 @@
             <i data-lucide="satellite" class="w-4 h-4 text-brand-600"></i
             ><span id="mapStyleLabel" class="hidden sm:inline">Satelit</span>
           </button>
+          <a
+            id="backToAdminBtn"
+            href="/"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-xl border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 transition shadow-sm whitespace-nowrap"
+            title="Kembali ke halaman Admin"
+          >
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Admin</span>
+          </a>
           <button
             id="toggleZNTPanelBtn"
             type="button"
@@ -1087,19 +1097,6 @@
               class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-brand-100 text-brand-800"
               >Dijual</span
             >
-            <select
-              id="drawerStatusSelect"
-              aria-label="Ubah status penjualan"
-              onchange="
-                if (activeListingId)
-                  updateListingStatus(activeListingId, this.value);
-              "
-              class="text-xs font-bold bg-white text-black border border-slate-300 rounded-lg px-2 py-1"
-            >
-              <option value="For Sale">Dijual</option>
-              <option value="Negotiable">Nego</option>
-              <option value="Sold">Terjual</option>
-            </select>
             <span
               id="drawerCertBadge"
               class="text-[11px] font-bold font-mono px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200"
@@ -8680,8 +8677,6 @@
         const sb = document.getElementById("drawerStatusBadge");
         sb.textContent = getStatusLabel(item.status);
         sb.className = `text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${item.status === "Negotiable" ? "bg-terracotta-100 text-terracotta-600" : item.status === "Sold" ? "bg-slate-200 text-slate-600" : "bg-brand-100 text-brand-800"}`;
-        document.getElementById("drawerStatusSelect").value =
-          item.status || "For Sale";
         document.getElementById("drawerCertBadge").textContent =
           item.certificate;
         document.getElementById("drawerFavBtn").onclick = () =>
@@ -8694,7 +8689,7 @@
           ? calculatePolygonAreaM2(item.polygon)
           : 0;
         document.getElementById("drawerBody").innerHTML =
-          `<div class="relative h-52 bg-slate-200"><img src="${escapeHTML(item.images[0])}" class="w-full h-full object-cover" />${isCustom ? `<button type="button" onclick="deleteCustomListing('${escapeHTML(id)}')" class="absolute bottom-3 right-3 bg-rose-600 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg shadow">Hapus Iklan</button>` : ""}</div><div class="p-4 space-y-4"><div><div class="text-2xl font-extrabold font-mono text-brand-800">${formatIDR(item.price)}</div><h2 class="text-lg font-extrabold text-slate-900 mt-1">${escapeHTML(item.title)}</h2><p class="text-xs text-slate-600 mt-1">${escapeHTML(item.address)}</p></div>${renderStreetViewSlot(item.lat, item.lng, "h-48")}<div class="grid grid-cols-2 gap-2 bg-slate-50 p-3 rounded-xl text-xs"><div><div class="text-slate-400">Luas</div><div class="font-bold font-mono">${Number(item.area).toLocaleString("id-ID")} m²</div></div><div><div class="text-slate-400">Zonasi</div><div class="font-bold">${escapeHTML(item.zoning || item.landType)}</div></div><div><div class="text-slate-400">Akses Jalan</div><div class="font-bold">${escapeHTML(item.roadAccess || "—")}</div></div><div><div class="text-slate-400">Penjual</div><div class="font-bold">${escapeHTML(item.seller?.name || "—")}</div></div>${polygonAreaM2 > 0 ? `<div class="col-span-2 pt-2 border-t border-slate-200/70"><div class="text-slate-400">Luas Poligon Peta</div><div class="font-bold font-mono text-brand-700">${formatAreaBoth(polygonAreaM2)}</div></div>` : ""}</div><div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 space-y-2"><h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Estimasi Biaya Transaksi</h4><div class="flex justify-between text-xs"><span class="text-slate-600">Est. BPHTB (5%)</span><span class="font-bold font-mono text-slate-800">${formatIDR(bphtbEst)}</span></div><div class="flex justify-between text-xs"><span class="text-slate-600">Est. AJB / Notaris (~1%)</span><span class="font-bold font-mono text-slate-800">${formatIDR(notaryEst)}</span></div></div><div class="p-3.5 rounded-2xl border border-slate-200 bg-white space-y-2.5"><h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Simulasi KPT (Kredit Tanah)</h4><div class="grid grid-cols-3 gap-2 text-xs"><label class="text-slate-500">DP (%)<input id="kptDp" type="number" min="10" max="80" value="20" oninput="updateKPTCalc(${item.price})" class="mt-1 w-full px-2 py-1 font-mono bg-white text-black border border-black rounded" /></label><label class="text-slate-500">Tenor (thn)<input id="kptTenor" type="number" min="1" max="20" value="10" oninput="updateKPTCalc(${item.price})" class="mt-1 w-full px-2 py-1 font-mono bg-white text-black border border-black rounded" /></label><label class="text-slate-500">Bunga (%)<input id="kptRate" type="number" min="1" max="20" step="0.1" value="8.5" oninput="updateKPTCalc(${item.price})" class="mt-1 w-full px-2 py-1 font-mono bg-white text-black border border-black rounded" /></label></div><div id="kptResult" class="bg-slate-50 p-2.5 rounded-xl border border-slate-100"></div></div><p class="text-sm text-slate-700">${escapeHTML(item.description)}</p></div>`;
+          `<div class="relative h-52 bg-slate-200"><img src="${escapeHTML(item.images[0])}" class="w-full h-full object-cover" />${isCustom ? `<button type="button" onclick="deleteCustomListing('${escapeHTML(id)}')" class="absolute bottom-3 right-3 bg-rose-600 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg shadow">Hapus Iklan</button>` : ""}</div><div class="p-4 space-y-4"><div><div class="text-2xl font-extrabold font-mono text-brand-800">${formatIDR(item.price)}</div><h2 class="text-lg font-extrabold text-slate-900 mt-1">${escapeHTML(item.title)}</h2><p class="text-xs text-slate-600 mt-1">${escapeHTML(item.address)}</p></div>${renderStreetViewSlot(item.lat, item.lng, "h-48")}<div class="grid grid-cols-2 gap-2 bg-slate-50 p-3 rounded-xl text-xs"><div><div class="text-slate-400">Luas</div><div class="font-bold font-mono">${Number(item.area).toLocaleString("id-ID")} m²</div></div><div><div class="text-slate-400">Zonasi</div><div class="font-bold">${escapeHTML(item.zoning || item.landType)}</div></div><div><div class="text-slate-400">Akses Jalan</div><div class="font-bold">${escapeHTML(item.roadAccess || "—")}</div></div><div><div class="text-slate-400">Penjual</div><div class="font-bold">${escapeHTML(item.seller?.name || "—")}</div></div>${polygonAreaM2 > 0 ? `<div class="col-span-2 pt-2 border-t border-slate-200/70"><div class="text-slate-400">Luas Poligon Peta</div><div class="font-bold font-mono text-brand-700">${formatAreaBoth(polygonAreaM2)}</div></div>` : ""}</div><p class="text-sm text-slate-700">${escapeHTML(item.description)}</p></div>`;
         updateKPTCalc(item.price);
         document.getElementById("drawerFooter").innerHTML =
           `<button type="button" onclick="openSurveyModal('${escapeHTML(id)}')" class="py-2.5 rounded-xl border border-slate-200 text-xs font-bold">Jadwalkan Survei</button><a href="https://wa.me/${encodeURIComponent(item.seller.phone)}" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-xl bg-brand-700 text-white text-xs font-bold text-center">WhatsApp</a>`;
