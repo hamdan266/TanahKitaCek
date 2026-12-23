@@ -397,6 +397,15 @@
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0">
+          <a
+            href="http://localhost:4173/user.html"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-xl border border-brand-200 bg-brand-50 hover:bg-brand-100 text-brand-800 transition shadow-sm whitespace-nowrap"
+            title="Buka halaman publik pengguna"
+          >
+            <i data-lucide="globe" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Halaman User</span>
+            <span class="sm:hidden">User</span>
+          </a>
           <button
             id="streetViewModeBtn"
             type="button"
@@ -7963,7 +7972,7 @@
               fillOpacity: 0.08,
             },
           })
-            // .bindTooltip(`Batas kota: ${escapeHTML(label)}`)
+            .bindTooltip(`Batas kota: ${escapeHTML(label)}`)
             .addTo(map);
           if (searchBoundsLayer.getBounds?.().isValid()) {
             map.fitBounds(searchBoundsLayer.getBounds(), {
