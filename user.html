@@ -8013,6 +8013,9 @@
               : geojson;
 
           const provinceOutlineLayer = L.geoJSON(provinceOutlineGeometry, {
+            // Batas wilayah hanya visual; klik diteruskan ke polygon ZNT di bawahnya.
+            interactive: false,
+            bubblingMouseEvents: false,
             style: {
               color: isProvinceBoundary ? "#26384a" : "#047857",
               weight: isProvinceBoundary ? 3.1 : 2.5,
@@ -8034,6 +8037,9 @@
             const districtBoundaryLayer = L.geoJSON(
               place.districtBoundaries,
               {
+                // Garis kabupaten/kota tidak boleh menutupi klik pada zona nilai tanah.
+                interactive: false,
+                bubblingMouseEvents: false,
                 style: () => ({
                   color: "#64748b",
                   weight: 1.15,
@@ -8084,6 +8090,8 @@
             [+bbox[1], +bbox[3]],
           ];
           searchBoundsLayer = L.rectangle(b, {
+            interactive: false,
+            bubblingMouseEvents: false,
             color: "#047857",
             weight: 2.5,
             dashArray: "6 5",
