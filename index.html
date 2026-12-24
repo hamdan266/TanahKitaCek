@@ -6394,6 +6394,10 @@
         zntLayer = L.featureGroup().addTo(map),
         zntDraftLayer = L.layerGroup().addTo(map);
 
+      // Layer khusus untuk batas provinsi Indonesia (ADM1).
+      const indonesiaProvinceBoundaryLayer = L.featureGroup();
+      let provinceBoundaryLoadStarted = false;
+
       const importedGISLayer = L.featureGroup();
       let importedIsPurbalinggaZNT = false;
       let bundledZNTWasVisibleBeforeImport = false;
@@ -7963,17 +7967,62 @@
         ) {
           activeCityBoundaryGeoJSON = geojson;
           activeCityBoundaryLabel = label;
-          searchBoundsLayer = L.geoJSON(geojson, {
+          const isProvinceBoundary =
+            place.properties?._isProvinceBoundary === true;
+          const provinceOutlineGeometry =
+            isProvinceBoundary && place.provinceDetailedBoundary
+              ? place.provinceDetailedBoundary
+              : geojson;
+          const provinceOutlineLayer = L.geoJSON(provinceOutlineGeometry, {
             style: {
-              color: "#047857",
-              weight: 2.5,
-              dashArray: "6 4",
-              fillColor: "#10b981",
-              fillOpacity: 0.08,
+              color: isProvinceBoundary ? "#26384a" : "#047857",
+              weight: isProvinceBoundary ? 3.1 : 2.5,
+              opacity: isProvinceBoundary ? 1 : 1,
+              dashArray: isProvinceBoundary ? null : "6 4",
+              fillColor: isProvinceBoundary ? "#94a3b8" : "#10b981",
+              fillOpacity: isProvinceBoundary ? 0 : 0.08,
             },
-          })
-            .bindTooltip(`Batas kota: ${escapeHTML(label)}`)
-            .addTo(map);
+          }).bindTooltip(
+            `${isProvinceBoundary ? "Batas provinsi" : "Batas kota"}: ${escapeHTML(label)}`,
+          );
+
+          searchBoundsLayer = L.featureGroup([provinceOutlineLayer]);
+          if (
+            isProvinceBoundary &&
+            place.districtBoundaries?.features?.length
+          ) {
+            const districtBoundaryLayer = L.geoJSON(
+              place.districtBoundaries,
+              {
+                style: () => ({
+                  color: "#64748b",
+                  weight: 1.15,
+                  opacity: 0.88,
+                  dashArray: "3 3",
+                  fill: false,
+                  fillOpacity: 0,
+                }),
+                onEachFeature: (feature, layer) => {
+                  const props = feature?.properties || {};
+                  const districtName =
+                    props.name ||
+                    props.NAME_2 ||
+                    props.NAMOBJ ||
+                    props.WADMKK ||
+                    props.district ||
+                    props.kabupaten ||
+                    props.kota ||
+                    "Kabupaten/Kota";
+                  layer.bindTooltip(
+                    `${escapeHTML(districtName)}`,
+                    { sticky: true, direction: "auto" },
+                  );
+                },
+              },
+            );
+            searchBoundsLayer.addLayer(districtBoundaryLayer);
+          }
+          searchBoundsLayer.addTo(map);
           if (searchBoundsLayer.getBounds?.().isValid()) {
             map.fitBounds(searchBoundsLayer.getBounds(), {
               padding: [36, 36],
@@ -8152,6 +8201,294 @@
         setSearchDropdownVisible(true);
       }
 
+      let indonesiaAdmin1GeoJSONPromise = null;
+      let indonesiaDistrictManifestPromise = null;
+      const INDONESIA_DISTRICT_DATA_BASE =
+        "https://ahsa29.github.io/kpu-osm-boundaries-2026/data/2026-10-10b/";
+
+      async function loadIndonesiaDistrictManifest() {
+        if (!indonesiaDistrictManifestPromise) {
+          indonesiaDistrictManifestPromise = fetch(
+            `${INDONESIA_DISTRICT_DATA_BASE}MapManifest.json`,
+            { headers: { Accept: "application/json" } },
+          )
+            .then((response) => {
+              if (!response.ok) {
+                throw new Error(
+                  `Manifest batas kabupaten/kota HTTP ${response.status}`,
+                );
+              }
+              return response.json();
+            })
+            .then((manifest) => {
+              if (
+                manifest?.provinceCount !== 38 ||
+                !Array.isArray(manifest.provinces)
+              ) {
+                throw new Error("Manifest batas kabupaten/kota tidak valid.");
+              }
+              return manifest;
+            })
+            .catch((error) => {
+              indonesiaDistrictManifestPromise = null;
+              throw error;
+            });
+        }
+        return indonesiaDistrictManifestPromise;
+      }
+
+      // Bentuk garis luar provinsi dari geometri kabupaten/kota yang sama.
+      // Segmen batas yang muncul dua kali (dipakai bersama oleh dua kab/kota)
+      // dieliminasi, sehingga tersisa perimeter terluar provinsi dengan detail
+      // koordinat yang identik dengan dataset kabupaten/kota.
+      function buildProvinceOutlineFromDistricts(collection) {
+        if (
+          collection?.type !== "FeatureCollection" ||
+          !Array.isArray(collection.features)
+        ) {
+          return null;
+        }
+
+        const edgeCounts = new Map();
+        const coordinateByKey = new Map();
+        const precision = 1e7;
+
+        const coordinateKey = (coordinate) =>
+          `${Math.round(coordinate[0] * precision)},${Math.round(coordinate[1] * precision)}`;
+
+        const addRing = (ring) => {
+          if (!Array.isArray(ring) || ring.length < 2) return;
+          for (let i = 0; i < ring.length - 1; i += 1) {
+            const a = ring[i];
+            const b = ring[i + 1];
+            if (
+              !Array.isArray(a) ||
+              !Array.isArray(b) ||
+              a.length < 2 ||
+              b.length < 2
+            ) continue;
+
+            const keyA = coordinateKey(a);
+            const keyB = coordinateKey(b);
+            if (keyA === keyB) continue;
+
+            const edgeKey = keyA < keyB
+              ? `${keyA}|${keyB}`
+              : `${keyB}|${keyA}`;
+
+            edgeCounts.set(edgeKey, (edgeCounts.get(edgeKey) || 0) + 1);
+            if (!coordinateByKey.has(keyA)) coordinateByKey.set(keyA, a.slice(0, 2));
+            if (!coordinateByKey.has(keyB)) coordinateByKey.set(keyB, b.slice(0, 2));
+          }
+        };
+
+        const visitGeometry = (geometry) => {
+          if (!geometry) return;
+          if (geometry.type === "Polygon") {
+            geometry.coordinates?.forEach(addRing);
+          } else if (geometry.type === "MultiPolygon") {
+            geometry.coordinates?.forEach((polygon) =>
+              polygon?.forEach(addRing),
+            );
+          }
+        };
+
+        collection.features.forEach((feature) =>
+          visitGeometry(feature?.geometry),
+        );
+
+        const outerSegments = [];
+        for (const [edgeKey, count] of edgeCounts.entries()) {
+          if (count !== 1) continue;
+          const [keyA, keyB] = edgeKey.split("|");
+          const a = coordinateByKey.get(keyA);
+          const b = coordinateByKey.get(keyB);
+          if (a && b) outerSegments.push([a, b]);
+        }
+
+        if (!outerSegments.length) return null;
+
+        return {
+          type: "Feature",
+          properties: { _derivedFromDistrictBoundaries: true },
+          geometry: {
+            type: "MultiLineString",
+            coordinates: outerSegments,
+          },
+        };
+      }
+
+      async function loadProvinceDistrictBoundaries(provinceName) {
+        const manifest = await loadIndonesiaDistrictManifest();
+        const canonicalName = (value) => {
+          const normalized = normalizeZNTSearchText(value)
+            .replace(/\\bsumatra\\b/g, "sumatera")
+            .replace(/\\bjakarta\\b/g, "daerah khusus jakarta")
+            .replace(/\\byogyakarta\\b/g, "daerah istimewa yogyakarta");
+          const aliases = {
+            "dki jakarta": "daerah khusus jakarta",
+            "daerah khusus ibukota jakarta": "daerah khusus jakarta",
+            "jakarta": "daerah khusus jakarta",
+            "di yogyakarta": "daerah istimewa yogyakarta",
+            "yogyakarta": "daerah istimewa yogyakarta",
+          };
+          return aliases[normalized] || normalized;
+        };
+
+        const wanted = canonicalName(provinceName);
+        const province = manifest.provinces.find(
+          (item) => canonicalName(item.name) === wanted,
+        );
+        if (!province?.file) {
+          throw new Error(
+            `Berkas kabupaten/kota untuk ${provinceName} tidak ditemukan.`,
+          );
+        }
+
+        const response = await fetch(
+          `${INDONESIA_DISTRICT_DATA_BASE}${encodeURIComponent(province.file)}`,
+          { headers: { Accept: "application/geo+json, application/json" } },
+        );
+        if (!response.ok) {
+          throw new Error(
+            `GeoJSON kabupaten/kota ${province.name} HTTP ${response.status}`,
+          );
+        }
+
+        const collection = await response.json();
+        if (
+          collection?.type !== "FeatureCollection" ||
+          !Array.isArray(collection.features) ||
+          collection.features.length !== province.districtCount
+        ) {
+          throw new Error(
+            `Data batas ${province.name} tidak lengkap: diharapkan ${province.districtCount} kabupaten/kota.`,
+          );
+        }
+
+        return collection;
+      }
+
+
+      async function loadIndonesiaAdmin1Boundaries() {
+        if (!indonesiaAdmin1GeoJSONPromise) {
+          indonesiaAdmin1GeoJSONPromise = (async () => {
+            const sourceURL =
+              "https://raw.githubusercontent.com/AlfianAliM/Indonesia-GeoJSON/master/provinsi.geojson";
+            const response = await fetch(sourceURL, {
+              headers: { Accept: "application/geo+json, application/json" },
+            });
+
+            if (!response.ok) {
+              throw new Error(
+                `Dataset batas 38 provinsi HTTP ${response.status}`,
+              );
+            }
+
+            const collection = await response.json();
+            if (
+              collection?.type !== "FeatureCollection" ||
+              !Array.isArray(collection.features)
+            ) {
+              throw new Error("Format GeoJSON provinsi tidak valid.");
+            }
+
+            const provinceFeatures = collection.features.filter((feature) => {
+              const props = feature?.properties || {};
+              const level = String(props.level || "").toLowerCase();
+              return (
+                (level === "province" || !level) &&
+                ["Polygon", "MultiPolygon"].includes(feature?.geometry?.type) &&
+                Boolean(props.name || props.shapeName || props.PROVINSI)
+              );
+            });
+
+            if (provinceFeatures.length !== 38) {
+              throw new Error(
+                `Dataset provinsi tidak lengkap: ditemukan ${provinceFeatures.length} dari 38 provinsi.`,
+              );
+            }
+
+            return {
+              ...collection,
+              features: provinceFeatures,
+            };
+          })().catch((error) => {
+            indonesiaAdmin1GeoJSONPromise = null;
+            throw error;
+          });
+        }
+
+        return indonesiaAdmin1GeoJSONPromise;
+      }
+
+      function getProvinceFeatureName(feature) {
+        const props = feature?.properties || {};
+        return (
+          props.name ||
+          props.shapeName ||
+          props.PROVINSI ||
+          props.provinsi ||
+          props.ADM1_NAME ||
+          props.NAME_1 ||
+          ""
+        );
+      }
+
+      async function loadAndRenderIndonesiaProvinceBoundaries() {
+        if (provinceBoundaryLoadStarted) return;
+        provinceBoundaryLoadStarted = true;
+
+        try {
+          const collection = await loadIndonesiaAdmin1Boundaries();
+          indonesiaProvinceBoundaryLayer.clearLayers();
+
+          const provinceGeoJSON = L.geoJSON(collection, {
+            style: () => ({
+              color: "#1e40af",
+              weight: 1.6,
+              opacity: 0.9,
+              dashArray: "5 3",
+              fill: false,
+              fillOpacity: 0,
+              interactive: true,
+            }),
+            onEachFeature: (feature, layer) => {
+              const provinceName = getProvinceFeatureName(feature);
+              layer.bindTooltip(
+                `Provinsi ${escapeHTML(provinceName)}`,
+                {
+                  sticky: true,
+                  direction: "auto",
+                  className: "znt-hover-tooltip",
+                },
+              );
+              layer.on({
+                mouseover: (event) => {
+                  event.target.setStyle({
+                    color: "#f97316",
+                    weight: 3,
+                    dashArray: "",
+                  });
+                  event.target.bringToFront();
+                },
+                mouseout: (event) => {
+                  provinceGeoJSON.resetStyle(event.target);
+                },
+              });
+            },
+          });
+
+          provinceGeoJSON.addTo(indonesiaProvinceBoundaryLayer);
+          console.info(
+            `Batas provinsi berhasil dimuat: ${collection.features.length} fitur.`,
+          );
+        } catch (error) {
+          console.error("Gagal memuat batas provinsi Indonesia:", error);
+          provinceBoundaryLoadStarted = false;
+        }
+      }
+
       let indonesiaAdmin2GeoJSONPromise = null;
 
       async function loadIndonesiaAdmin2Boundaries() {
@@ -8208,6 +8545,89 @@
         const targetProvince = normalizeZNTSearchText(
           parentParts[parentParts.length - 1] || "",
         );
+
+        // Batas provinsi: gunakan dataset nasional 38 provinsi dan tampilkan
+        // hanya geometri yang cocok dengan provinsi yang dipilih dari pencarian.
+        if (normalizeZNTSearchText(region.type).includes("provinsi")) {
+          const canonicalProvinceName = (value) => {
+            let name = normalizeZNTSearchText(value)
+              .replace(/\bsumatra\b/g, "sumatera")
+              .replace(/\bdiy\b/g, "di yogyakarta")
+              ;
+
+            const aliases = {
+              "daerah khusus ibukota jakarta": "dki jakarta",
+              "jakarta": "dki jakarta",
+              "daerah istimewa yogyakarta": "di yogyakarta",
+              "yogyakarta": "di yogyakarta",
+              "bangka belitung": "kepulauan bangka belitung",
+              "kepri": "kepulauan riau",
+            };
+
+            return aliases[name] || name;
+          };
+
+          try {
+            const collection = await loadIndonesiaAdmin1Boundaries();
+            const requestedName = canonicalProvinceName(region.name);
+
+            const matches = collection.features.filter((feature) => {
+              const featureName = canonicalProvinceName(
+                getProvinceFeatureName(feature),
+              );
+              return featureName === requestedName;
+            });
+
+            if (matches.length === 1) {
+              const selected = matches[0];
+              const result = {
+                type: "Feature",
+                geometry: selected.geometry,
+                properties: {
+                  ...(selected.properties || {}),
+                  _isProvinceBoundary: true,
+                },
+                display_name: `Provinsi ${getProvinceFeatureName(selected)}, Indonesia`,
+              };
+
+              // Muat garis batas kabupaten/kota dari provinsi yang dipilih.
+              // Dataset dipisah per provinsi agar tidak memuat seluruh Indonesia.
+              try {
+                result.districtBoundaries =
+                  await loadProvinceDistrictBoundaries(region.name);
+                result.provinceDetailedBoundary =
+                  buildProvinceOutlineFromDistricts(result.districtBoundaries);
+              } catch (districtError) {
+                console.warn(
+                  `Batas kabupaten/kota ${region.name} gagal dimuat:`,
+                  districtError,
+                );
+              }
+
+              indonesiaBoundaryCache.set(cacheKey, result);
+              return result;
+            }
+
+            if (matches.length > 1) {
+              console.error(
+                `Nama provinsi ${region.name} cocok dengan lebih dari satu fitur.`,
+                matches,
+              );
+            } else {
+              console.warn(
+                `Provinsi ${region.name} tidak ditemukan pada dataset 38 provinsi.`,
+                collection.features.map(getProvinceFeatureName),
+              );
+            }
+          } catch (error) {
+            console.error(
+              `Gagal memuat batas provinsi ${region.name}:`,
+              error,
+            );
+          }
+
+          return null;
+        }
 
         // Kecamatan bukan ADM2. Ambil batas kecamatan dari layer administrasi
         // BNPB, yang menyediakan field NAMA_KEC, NAMA_KAB, dan NAMA_PROP.
