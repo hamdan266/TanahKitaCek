@@ -6247,7 +6247,8 @@
         searchBoundsLayer = null,
         showSearchBoundsOverlay = true,
         activeCityBoundaryGeoJSON = null,
-        activeCityBoundaryLabel = "";
+        activeCityBoundaryLabel = "",
+        activeBoundarySearchQuery = "";
 
       function getGmapsEmbedKey() {
         try {
@@ -7987,6 +7988,7 @@
         }
         activeCityBoundaryGeoJSON = null;
         activeCityBoundaryLabel = "";
+        activeBoundarySearchQuery = "";
         applyZNTFilters(false);
         renderAll();
       };
@@ -8003,8 +8005,15 @@
             geojson.type === "Feature" ||
             geojson.type === "FeatureCollection")
         ) {
+          // Gunakan polygon administratif utuh (ADM1 untuk provinsi) untuk
+          // menyaring iklan. Jangan memakai kumpulan ADM2 sebagai pengganti
+          // polygon provinsi karena celah/ketidakcocokan batas dapat membuang
+          // iklan yang sebenarnya berada di dalam provinsi.
           activeCityBoundaryGeoJSON = geojson;
           activeCityBoundaryLabel = label;
+          activeBoundarySearchQuery = normalizeZNTSearchText(
+            getActiveSearchQuery(),
+          );
           const isProvinceBoundary =
             place.properties?._isProvinceBoundary === true;
           const provinceOutlineGeometry =
@@ -8861,8 +8870,16 @@
               : "#059669";
       }
       function getFilteredListings() {
-        const q = getActiveSearchQuery(),
-          normalizedQ = normalizeZNTSearchText(q),
+        const currentQuery = getActiveSearchQuery();
+        // Nama wilayah yang otomatis dimasukkan saat memilih provinsi atau
+        // kabupaten bukan kata kunci judul/alamat iklan. Abaikan frasa itu,
+        // tetapi tetap aktifkan pencarian teks jika pengguna mengubah input.
+        const q =
+          activeBoundarySearchQuery &&
+          normalizeZNTSearchText(currentQuery) === activeBoundarySearchQuery
+            ? ""
+            : currentQuery;
+        const normalizedQ = normalizeZNTSearchText(q),
           region = document.getElementById("filterRegion").value,
           status = document.getElementById("filterStatus").value,
           cert = document.getElementById("filterCert").value,

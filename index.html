@@ -6838,7 +6838,14 @@
           },
         );
 
-        layer.on("click", () => selectZNTFeature(feature, layer));
+        layer.on("click", (event) => {
+          if (isPickingLocation) {
+            finishMapCoordinatePick(event.latlng);
+            if (event.originalEvent) L.DomEvent.stop(event.originalEvent);
+            return;
+          }
+          selectZNTFeature(feature, layer);
+        });
         layer.on("mouseover", () => {
           if (layer !== selectedZNTLayer && layer.setStyle)
             layer.setStyle({ weight: 1.8, fillOpacity: 0.82 });
@@ -7706,16 +7713,23 @@
       const listModal = document.getElementById("listLandModal"),
         pickingBanner = document.getElementById("pickingBanner");
 
+      function finishMapCoordinatePick(latlng) {
+        if (!isPickingLocation || !latlng) return;
+        // Hanya memperbarui koordinat form; pilihan zona ZNT yang sedang aktif
+        // tidak diubah ketika pengguna mengambil titik dari polygon atau peta.
+        document.getElementById("newLat").value = Number(latlng.lat).toFixed(6);
+        document.getElementById("newLng").value = Number(latlng.lng).toFixed(6);
+        syncManualCoordPin(false);
+        isPickingLocation = false;
+        pickingBanner.classList.add("hidden");
+        map.getContainer().style.cursor = "";
+        listModal.classList.remove("hidden");
+        showToast("Koordinat berhasil diambil. Zona ZNT sebelumnya tetap dipilih.");
+      }
+
       map.on("click", (e) => {
         if (isPickingLocation) {
-          document.getElementById("newLat").value = e.latlng.lat.toFixed(6);
-          document.getElementById("newLng").value = e.latlng.lng.toFixed(6);
-          syncManualCoordPin(false);
-          isPickingLocation = false;
-          pickingBanner.classList.add("hidden");
-          map.getContainer().style.cursor = "";
-          listModal.classList.remove("hidden");
-          showToast("Koordinat diambil dari peta!");
+          finishMapCoordinatePick(e.latlng);
           return;
         }
         if (isStreetViewMode) {
@@ -8820,7 +8834,10 @@
               maxZoom: reg.zoom || 13,
             });
           }
-          showToast(`Batas administrasi ${reg.type} ${reg.name} ditampilkan.`);
+          const visibleListings = getFilteredListings().length;
+          showToast(
+            `Batas administrasi ${reg.type} ${reg.name} ditampilkan · ${visibleListings} informasi tanah ditemukan.`,
+          );
         } else {
           showToast(
             `Polygon batas ${reg.name} belum tersedia dari layanan peta. Lokasi pusat tetap ditampilkan.`,
@@ -8957,7 +8974,14 @@
           : null;
         return listings.filter((i) => {
           const textHay = `${i.title} ${i.address} ${i.region} ${i.certificate} ${i.landType} ${i.status}`;
+          // Saat pengguna memilih wilayah dari referensi administrasi,
+          // tampilkan semua listing yang berada di dalam polygon wilayah.
+          // Jangan mewajibkan teks "Provinsi/Kabupaten ..." muncul di alamat.
+          const isAdministrativeRegionSelection = Boolean(
+            activeCityBoundaryGeoJSON && lastSelectedBoundaryPlace,
+          );
           const textMatch =
+            isAdministrativeRegionSelection ||
             !q ||
             textHay.toLowerCase().includes(q) ||
             (normalizedQ &&
@@ -9012,7 +9036,14 @@
               dashArray: item.status === "Sold" ? "4,4" : null,
             })
               .addTo(parcelsLayer)
-              .on("click", () => selectListing(item.id));
+              .on("click", (event) => {
+                if (isPickingLocation) {
+                  finishMapCoordinatePick(event.latlng);
+                  if (event.originalEvent) L.DomEvent.stop(event.originalEvent);
+                  return;
+                }
+                selectListing(item.id);
+              });
           L.marker([item.lat, item.lng], {
             icon: L.divIcon({
               className: "",
@@ -9022,7 +9053,14 @@
             }),
           })
             .addTo(markersLayer)
-            .on("click", () => selectListing(item.id));
+            .on("click", (event) => {
+                if (isPickingLocation) {
+                  finishMapCoordinatePick(event.latlng);
+                  if (event.originalEvent) L.DomEvent.stop(event.originalEvent);
+                  return;
+                }
+                selectListing(item.id);
+              });
         });
         lucide.createIcons();
       }
