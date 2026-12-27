@@ -1347,6 +1347,12 @@
               />
             </div>
           </div>
+          <div class="mt-3 p-3.5 rounded-xl border border-slate-300 bg-white space-y-2">
+            <label for="newListingPhotos" class="block text-xs font-bold text-black">Foto Iklan (maksimal 10 foto) <span id="newListingPhotoCount" class="font-medium text-slate-500">0/10 foto</span></label>
+            <input id="newListingPhotos" type="file" accept="image/*" multiple class="w-full text-xs" />
+            <p class="text-[11px] text-slate-500">Pilih maksimal 10 foto. Foto dikompres otomatis sebelum disimpan.</p>
+            <div id="newListingPhotoPreview" class="grid grid-cols-5 gap-2"></div>
+          </div>
           <div
             class="pt-2 flex items-center justify-end gap-2.5 border-t border-slate-200"
           >
@@ -6205,9 +6211,12 @@
           : statusOverrides[item.id] || item.status || "For Sale";
       }
       function rebuildListings() {
+        let persistedEdits = {};
+        try { persistedEdits = JSON.parse(localStorage.getItem("tk_listing_edits_v1") || "{}") || {}; } catch {}
         listings = [...customListings, ...DEFAULT_LISTINGS].map((item) => ({
           ...item,
-          status: getEffectiveStatus(item),
+          ...(persistedEdits[item.id] || {}),
+          status: (persistedEdits[item.id] && persistedEdits[item.id].status) || getEffectiveStatus(item),
         }));
       }
       rebuildListings();
@@ -6403,6 +6412,12 @@
         maxBounds: INDONESIA_BOUNDS,
         maxBoundsViscosity: 1.0,
       }).setView([-2.5, 118.0], 4.7);
+      map.setMaxBounds(INDONESIA_BOUNDS);
+      map.options.maxBoundsViscosity = 1.0;
+      map.whenReady(() => {
+        map.fitBounds(INDONESIA_BOUNDS, { padding: [12, 12], animate: false });
+        if (map.getZoom() < 4) map.setZoom(4);
+      });
       L.control.zoom({ position: "bottomright" }).addTo(map);
       map.attributionControl.addAttribution(
         "Batas administrasi &copy; geoBoundaries · BNPB (Kecamatan) · sumber: BPS, WFP, OCHA (ADM2, 2020)",
@@ -9016,7 +9031,7 @@
           ? calculatePolygonAreaM2(item.polygon)
           : 0;
         document.getElementById("drawerBody").innerHTML =
-          `<div class="relative h-52 bg-slate-200"><img src="${escapeHTML(item.images[0])}" class="w-full h-full object-cover" /></div><div class="p-4 space-y-4"><div><div class="text-2xl font-extrabold font-mono text-brand-800">${formatIDR(item.price)}</div><h2 class="text-lg font-extrabold text-slate-900 mt-1">${escapeHTML(item.title)}</h2><p class="text-xs text-slate-600 mt-1">${escapeHTML(item.address)}</p></div>${renderStreetViewSlot(item.lat, item.lng, "h-48")}<div class="grid grid-cols-2 gap-2 bg-slate-50 p-3 rounded-xl text-xs"><div><div class="text-slate-400">Luas</div><div class="font-bold font-mono">${Number(item.area).toLocaleString("id-ID")} m²</div></div><div><div class="text-slate-400">Zonasi</div><div class="font-bold">${escapeHTML(item.zoning || item.landType)}</div></div><div><div class="text-slate-400">Akses Jalan</div><div class="font-bold">${escapeHTML(item.roadAccess || "—")}</div></div><div><div class="text-slate-400">Penjual</div><div class="font-bold">${escapeHTML(item.seller?.name || "—")}</div></div>${polygonAreaM2 > 0 ? `<div class="col-span-2 pt-2 border-t border-slate-200/70"><div class="text-slate-400">Luas Poligon Peta</div><div class="font-bold font-mono text-brand-700">${formatAreaBoth(polygonAreaM2)}</div></div>` : ""}</div><p class="text-sm text-slate-700">${escapeHTML(item.description)}</p></div>`;
+          `${renderTanahKitaGallery(item, false)}<div class="p-4 space-y-4"><div><div class="text-2xl font-extrabold font-mono text-brand-800">${formatIDR(item.price)}</div><h2 class="text-lg font-extrabold text-slate-900 mt-1">${escapeHTML(item.title)}</h2><p class="text-xs text-slate-600 mt-1">${escapeHTML(item.address)}</p></div>${renderStreetViewSlot(item.lat, item.lng, "h-48")}<div class="grid grid-cols-2 gap-2 bg-slate-50 p-3 rounded-xl text-xs"><div><div class="text-slate-400">Luas</div><div class="font-bold font-mono">${Number(item.area).toLocaleString("id-ID")} m²</div></div><div><div class="text-slate-400">Zonasi</div><div class="font-bold">${escapeHTML(item.zoning || item.landType)}</div></div><div><div class="text-slate-400">Akses Jalan</div><div class="font-bold">${escapeHTML(item.roadAccess || "—")}</div></div><div><div class="text-slate-400">Penjual</div><div class="font-bold">${escapeHTML(item.seller?.name || "—")}</div></div>${polygonAreaM2 > 0 ? `<div class="col-span-2 pt-2 border-t border-slate-200/70"><div class="text-slate-400">Luas Poligon Peta</div><div class="font-bold font-mono text-brand-700">${formatAreaBoth(polygonAreaM2)}</div></div>` : ""}</div><p class="text-sm text-slate-700">${escapeHTML(item.description)}</p></div>`;
         updateKPTCalc(item.price);
         document.getElementById("drawerFooter").innerHTML =
           `<button type="button" onclick="openSurveyModal('${escapeHTML(id)}')" class="py-2.5 rounded-xl border border-slate-200 text-xs font-bold">Jadwalkan Survei</button><a href="https://wa.me/${encodeURIComponent(item.seller.phone)}" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-xl bg-brand-700 text-white text-xs font-bold text-center">WhatsApp</a>`;
@@ -9149,9 +9164,9 @@
                   .replace(/\D/g, "")
                   .replace(/^0/, "62"),
               },
-              images: [
-                "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80",
-              ],
+              images: (window.__tanahKitaUploadedPhotos && window.__tanahKitaUploadedPhotos.length)
+                ? window.__tanahKitaUploadedPhotos.slice(0, 10)
+                : ["https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80"],
             };
           customListings.unshift(nl);
           saveCustomListings(customListings);
@@ -9161,6 +9176,10 @@
             tempPickMarker = null;
           }
           e.target.reset();
+          window.__tanahKitaUploadedPhotos = [];
+          window.__tkEditExistingImages = [];
+          const photoPreview = document.getElementById("newListingPhotoPreview");
+          if (photoPreview) photoPreview.innerHTML = "";
           listModal.classList.add("hidden");
           selectListing(nl.id);
           showToast("Iklan diterbitkan!");
@@ -9326,5 +9345,107 @@
         lucide.createIcons();
       });
     </script>
+
+      <div id="tkPanoramaModal" class="hidden fixed inset-0 z-[2600] bg-black/90 p-3 sm:p-8">
+        <div class="max-w-6xl mx-auto h-full flex flex-col">
+          <div class="flex justify-between items-center text-white pb-3"><strong id="tkPanoramaTitle">Panorama 360°</strong><button type="button" onclick="closeTanahKitaPanorama()" class="px-3 py-2 bg-white/15 rounded-lg text-sm font-bold">Tutup ✕</button></div>
+          <div id="tkPanoramaViewer" class="w-full flex-1 rounded-xl overflow-hidden bg-slate-900"></div>
+          <p class="text-xs text-white/70 pt-2">Geser untuk melihat seluruh arah. Panorama harus berupa foto 360° equirectangular.</p>
+        </div>
+      </div>
+      <script>
+      (function(){
+        const $ = id => document.getElementById(id);
+        window.__tanahKitaUploadedPhotos = [];
+        window.__tkEditExistingImages = window.__tkEditExistingImages || [];
+        window.renderTanahKitaPhotoPreview = function(){
+          const host=$('newListingPhotoPreview'); if(!host)return;
+          const existing=window.__tkEditExistingImages||[];
+          const added=window.__tanahKitaUploadedPhotos||[];
+          const all=[...existing.map((src,i)=>({src,kind:'existing',index:i})),...added.map((src,i)=>({src,kind:'added',index:i}))];
+          host.innerHTML=all.map((p,i)=>`<div class="relative group"><img src="${p.src}" class="w-full h-14 object-cover rounded-lg border" alt="Foto iklan ${i+1}"><span class="absolute bottom-1 right-1 text-[9px] bg-black/70 text-white rounded px-1">${i+1}</span><button type="button" data-photo-kind="${p.kind}" data-photo-index="${p.index}" aria-label="Hapus foto ${i+1}" title="Hapus foto" class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-sm font-black shadow flex items-center justify-center">×</button></div>`).join('');
+          if(!all.length)host.innerHTML='<span class="col-span-5 text-[11px] text-slate-400">Belum ada foto yang dipilih.</span>';
+          const count=$('newListingPhotoCount'); if(count)count.textContent=`${all.length}/10 foto`;
+        };
+        document.addEventListener('click',function(ev){
+          const b=ev.target.closest('[data-photo-kind]'); if(!b)return;
+          const i=Number(b.dataset.photoIndex);
+          if(b.dataset.photoKind==='existing') window.__tkEditExistingImages.splice(i,1);
+          else window.__tanahKitaUploadedPhotos.splice(i,1);
+          window.renderTanahKitaPhotoPreview();
+        });
+        const photoInput = $('newListingPhotos');
+        if(photoInput){
+          photoInput.addEventListener('change', async function(){
+            const files = Array.from(this.files || []);
+            const already=(window.__tkEditExistingImages||[]).length;
+            if(files.length+already>10){ alert(`Maksimal 10 foto. Foto saat ini: ${already}; sisa slot: ${10-already}.`); this.value=''; return; }
+            const preview = $('newListingPhotoPreview');
+            preview.innerHTML = '<span class="col-span-5 text-xs text-slate-500">Memproses foto...</span>';
+            try{
+              const data = await Promise.all(files.map(file => new Promise((resolve,reject)=>{
+                if(!file.type.startsWith('image/')) return reject(new Error('File harus berupa gambar.'));
+                const reader = new FileReader();
+                reader.onerror=()=>reject(new Error('Gagal membaca foto.'));
+                reader.onload=()=>{
+                  const img=new Image();
+                  img.onerror=()=>reject(new Error('Foto tidak dapat dibuka.'));
+                  img.onload=()=>{
+                    const scale=Math.min(1,1600/Math.max(img.width,img.height));
+                    const canvas=document.createElement('canvas');
+                    canvas.width=Math.max(1,Math.round(img.width*scale)); canvas.height=Math.max(1,Math.round(img.height*scale));
+                    canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+                    resolve(canvas.toDataURL('image/jpeg',0.76));
+                  };
+                  img.src=reader.result;
+                };
+                reader.readAsDataURL(file);
+              })));
+              window.__tanahKitaUploadedPhotos=data.slice(0,10-(window.__tkEditExistingImages||[]).length);
+              window.renderTanahKitaPhotoPreview();
+            }catch(err){ alert(err.message); window.__tanahKitaUploadedPhotos=[]; preview.innerHTML=''; this.value=''; }
+          });
+        }
+        window.renderTanahKitaGallery = function(item,isCustom){
+          const photos=(Array.isArray(item.images)&&item.images.length?item.images:[]);
+          const safe=photos.map(x=>String(x));
+          const buttons=safe.length>1?`<button type="button" onclick="stepTanahKitaGallery(-1)" class="absolute left-2 top-1/2 -translate-y-1/2 bg-black/60 text-white rounded-full w-9 h-9">‹</button><button type="button" onclick="stepTanahKitaGallery(1)" class="absolute right-2 top-1/2 -translate-y-1/2 bg-black/60 text-white rounded-full w-9 h-9">›</button><div id="tkGalleryCount" class="absolute bottom-2 left-1/2 -translate-x-1/2 bg-black/65 text-white text-[10px] px-2 py-1 rounded-full">1 / ${safe.length}</div>`:'';
+          window.__tkGalleryPhotos=safe; window.__tkGalleryIndex=0;
+          const photo=safe[0]||'';
+          return `<div class="relative h-52 bg-slate-200"><img id="tkGalleryImage" src="${photo}" class="w-full h-full object-cover" alt="Foto tanah">${buttons}${isCustom?`<button type="button" onclick="editTanahKitaListing('${String(item.id).replace(/'/g,"\\'")}')" class="absolute bottom-3 right-3 bg-blue-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg shadow">Edit Data</button><button type="button" onclick="deleteCustomListing('${String(item.id).replace(/'/g,"\\'")}')" class="absolute bottom-3 left-3 bg-rose-600 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg shadow">Hapus Iklan</button>`:''}</div>${item.panoramaUrl?`<button type="button" onclick="openTanahKitaPanorama('${String(item.panoramaUrl).replace(/'/g,'%27')}','${String(item.title||'Panorama').replace(/'/g,'')}')" class="w-full mt-2 px-3 py-2 rounded-lg bg-slate-900 text-white text-xs font-bold">Lihat Panorama 360°</button>`:''}`;
+        };
+        window.stepTanahKitaGallery=function(delta){
+          const a=window.__tkGalleryPhotos||[]; if(!a.length)return;
+          window.__tkGalleryIndex=(window.__tkGalleryIndex+delta+a.length)%a.length;
+          const img=$('tkGalleryImage'); if(img)img.src=a[window.__tkGalleryIndex];
+          const count=$('tkGalleryCount'); if(count)count.textContent=`${window.__tkGalleryIndex+1} / ${a.length}`;
+        };
+        window.openTanahKitaPanorama=function(url,title){
+          $('tkPanoramaTitle').textContent=title||'Panorama 360°'; $('tkPanoramaModal').classList.remove('hidden');
+          $('tkPanoramaViewer').innerHTML='';
+          if(window.pannellum){ window.__tkPanoViewer=pannellum.viewer('tkPanoramaViewer',{type:'equirectangular',panorama:url,autoLoad:true,showZoomCtrl:true,compass:true}); }
+          else $('tkPanoramaViewer').innerHTML='<p class="text-white p-5">Library panorama 360° belum tersedia. Periksa koneksi internet.</p>';
+        };
+        window.closeTanahKitaPanorama=function(){ $('tkPanoramaModal').classList.add('hidden'); try{window.__tkPanoViewer?.destroy();}catch(e){} $('tkPanoramaViewer').innerHTML=''; };
+        window.editTanahKitaListing=function(id){
+          const item=(typeof listings!=='undefined'?listings:[]).find(x=>x.id===id); if(!item)return alert('Data iklan tidak ditemukan.');
+          const title=prompt('Judul iklan:',item.title); if(title===null)return;
+          const price=prompt('Harga total (Rp):',item.price); if(price===null)return;
+          const address=prompt('Alamat:',item.address); if(address===null)return;
+          const status=prompt('Status: For Sale / Negotiable / Sold',item.status); if(status===null)return;
+          item.title=title.trim()||item.title; item.price=Number(price)||item.price; item.address=address.trim()||item.address;
+          if(['For Sale','Negotiable','Sold'].includes(status)) item.status=status;
+          let edits={}; try{edits=JSON.parse(localStorage.getItem("tk_listing_edits_v1")||"{}")||{};}catch(e){}
+          edits[id]={title:item.title,price:item.price,address:item.address,status:item.status};
+          try{localStorage.setItem("tk_listing_edits_v1",JSON.stringify(edits));}catch(e){alert("Penyimpanan penuh; perubahan tidak dapat disimpan.");}
+          const custom=(typeof customListings!=='undefined'?customListings:[]).find(x=>x.id===id);
+          if(custom){ Object.assign(custom,{title:item.title,price:item.price,address:item.address,status:item.status}); saveCustomListings(customListings); }
+          if(typeof renderAll==='function')renderAll();
+          if(typeof selectListing==='function')selectListing(id);
+          alert('Data iklan diperbarui.');
+        };
+      })();
+      </script>
+
   </body>
 </html>
