@@ -9099,32 +9099,6 @@
         lucide.createIcons();
       }
 
-      window.updateKPTCalc = function (price = activeListingPrice) {
-        const dpPercent = Math.min(
-          80,
-          Math.max(10, Number(document.getElementById("kptDp")?.value || 20)),
-        );
-        const tenorYears = Math.min(
-          20,
-          Math.max(1, Number(document.getElementById("kptTenor")?.value || 10)),
-        );
-        const rateAnnual =
-          Math.max(
-            0.1,
-            Number(document.getElementById("kptRate")?.value || 8.5),
-          ) / 100;
-        const dpAmount = price * (dpPercent / 100);
-        const loan = Math.max(0, price - dpAmount);
-        const r = rateAnnual / 12;
-        const n = tenorYears * 12;
-        const monthly =
-          (loan * (r * Math.pow(1 + r, n))) / (Math.pow(1 + r, n) - 1);
-        const out = document.getElementById("kptResult");
-        if (out) {
-          out.innerHTML = `<div class="flex justify-between text-xs"><span class="text-slate-500">Uang Muka (DP ${dpPercent}%)</span><span class="font-bold font-mono text-slate-800">${formatIDR(dpAmount)}</span></div><div class="flex justify-between text-xs mt-1"><span class="text-slate-500">Plafon Pinjaman</span><span class="font-bold font-mono text-slate-800">${formatIDR(loan)}</span></div><div class="flex justify-between text-sm mt-2 pt-2 border-t border-slate-200"><span class="font-semibold text-slate-700">Est. Cicilan / bln</span><span class="font-extrabold font-mono text-brand-800">${formatIDR(monthly)}</span></div>`;
-        }
-      };
-
       window.deleteCustomListing = (id) => {
         customListings = customListings.filter((i) => i.id !== id);
         saveCustomListings(customListings);
@@ -9168,8 +9142,7 @@
           ? calculatePolygonAreaM2(item.polygon)
           : 0;
         document.getElementById("drawerBody").innerHTML =
-          `${renderTanahKitaGallery(item, isCustom)}<div class="p-4 space-y-4"><div><div class="text-2xl font-extrabold font-mono text-brand-800">${formatIDR(item.price)}</div><h2 class="text-lg font-extrabold text-slate-900 mt-1">${escapeHTML(item.title)}</h2><p class="text-xs text-slate-600 mt-1">${escapeHTML(item.address)}</p></div>${renderStreetViewSlot(item.lat, item.lng, "h-48")}<div class="grid grid-cols-2 gap-2 bg-slate-50 p-3 rounded-xl text-xs"><div><div class="text-slate-400">Luas</div><div class="font-bold font-mono">${Number(item.area).toLocaleString("id-ID")} m²</div></div><div><div class="text-slate-400">Zonasi</div><div class="font-bold">${escapeHTML(item.zoning || item.landType)}</div></div><div><div class="text-slate-400">Akses Jalan</div><div class="font-bold">${escapeHTML(item.roadAccess || "—")}</div></div><div><div class="text-slate-400">Penjual</div><div class="font-bold">${escapeHTML(item.seller?.name || "—")}</div></div>${polygonAreaM2 > 0 ? `<div class="col-span-2 pt-2 border-t border-slate-200/70"><div class="text-slate-400">Luas Poligon Peta</div><div class="font-bold font-mono text-brand-700">${formatAreaBoth(polygonAreaM2)}</div></div>` : ""}</div><div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 space-y-2"><h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Estimasi Biaya Transaksi</h4><div class="flex justify-between text-xs"><span class="text-slate-600">Est. BPHTB (5%)</span><span class="font-bold font-mono text-slate-800">${formatIDR(bphtbEst)}</span></div><div class="flex justify-between text-xs"><span class="text-slate-600">Est. AJB / Notaris (~1%)</span><span class="font-bold font-mono text-slate-800">${formatIDR(notaryEst)}</span></div></div><div class="p-3.5 rounded-2xl border border-slate-200 bg-white space-y-2.5"><h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Simulasi KPT (Kredit Tanah)</h4><div class="grid grid-cols-3 gap-2 text-xs"><label class="text-slate-500">DP (%)<input id="kptDp" type="number" min="10" max="80" value="20" oninput="updateKPTCalc(${item.price})" class="mt-1 w-full px-2 py-1 font-mono bg-white text-black border border-black rounded" /></label><label class="text-slate-500">Tenor (thn)<input id="kptTenor" type="number" min="1" max="20" value="10" oninput="updateKPTCalc(${item.price})" class="mt-1 w-full px-2 py-1 font-mono bg-white text-black border border-black rounded" /></label><label class="text-slate-500">Bunga (%)<input id="kptRate" type="number" min="1" max="20" step="0.1" value="8.5" oninput="updateKPTCalc(${item.price})" class="mt-1 w-full px-2 py-1 font-mono bg-white text-black border border-black rounded" /></label></div><div id="kptResult" class="bg-slate-50 p-2.5 rounded-xl border border-slate-100"></div></div><p class="text-sm text-slate-700">${escapeHTML(item.description)}</p></div>`;
-        updateKPTCalc(item.price);
+          `${renderTanahKitaGallery(item, isCustom)}<div class="p-4 space-y-4"><div><div class="text-2xl font-extrabold font-mono text-brand-800">${formatIDR(item.price)}</div><h2 class="text-lg font-extrabold text-slate-900 mt-1">${escapeHTML(item.title)}</h2><p class="text-xs text-slate-600 mt-1">${escapeHTML(item.address)}</p></div>${renderStreetViewSlot(item.lat, item.lng, "h-48")}<div class="grid grid-cols-2 gap-2 bg-slate-50 p-3 rounded-xl text-xs"><div><div class="text-slate-400">Luas</div><div class="font-bold font-mono">${Number(item.area).toLocaleString("id-ID")} m²</div></div><div><div class="text-slate-400">Zonasi</div><div class="font-bold">${escapeHTML(item.zoning || item.landType)}</div></div><div><div class="text-slate-400">Akses Jalan</div><div class="font-bold">${escapeHTML(item.roadAccess || "—")}</div></div><div><div class="text-slate-400">Penjual</div><div class="font-bold">${escapeHTML(item.seller?.name || "—")}</div></div>${polygonAreaM2 > 0 ? `<div class="col-span-2 pt-2 border-t border-slate-200/70"><div class="text-slate-400">Luas Poligon Peta</div><div class="font-bold font-mono text-brand-700">${formatAreaBoth(polygonAreaM2)}</div></div>` : ""}</div><div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 space-y-2"><h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Estimasi Biaya Transaksi</h4><div class="flex justify-between text-xs"><span class="text-slate-600">Est. BPHTB (5%)</span><span class="font-bold font-mono text-slate-800">${formatIDR(bphtbEst)}</span></div><div class="flex justify-between text-xs"><span class="text-slate-600">Est. AJB / Notaris (~1%)</span><span class="font-bold font-mono text-slate-800">${formatIDR(notaryEst)}</span></div></div><p class="text-sm text-slate-700">${escapeHTML(item.description)}</p></div>`;
         document.getElementById("drawerFooter").innerHTML =
           `<button type="button" onclick="openSurveyModal('${escapeHTML(id)}')" class="py-2.5 rounded-xl border border-slate-200 text-xs font-bold">Jadwalkan Survei</button><a href="https://wa.me/${encodeURIComponent(item.seller.phone)}" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-xl bg-brand-700 text-white text-xs font-bold text-center">WhatsApp</a>`;
         document
